@@ -141,7 +141,7 @@ export function WeeklyReportView() {
             {t("Next week")}
           </button>
         </div>
-        <p className="hint">{t("From {from} to {to}.", { from: longDate(window_.from), to: longDate(window_.to) })}</p>
+        <p className="hint">{t("From {from} to {to}", { from: longDate(window_.from), to: longDate(window_.to) })}</p>
 
         <fieldset className="wr-unit">
           <legend>{t("Unit for blood sugar and cholesterol")}</legend>
@@ -230,7 +230,7 @@ function cholesterolText(reading: CholesterolReading, unit: GlucoseUnit, t: (tex
     .concat(` ${unit}`);
 }
 
-function ReportSheet({ report, unit, name, notes, sample }: { report: WeeklyReport; unit: GlucoseUnit; name: string; notes: string; sample: boolean }) {
+export function ReportSheet({ report, unit, name, notes, sample }: { report: WeeklyReport; unit: GlucoseUnit; name: string; notes: string; sample: boolean }) {
   const { t, longDate, dayLabel, readingDay, number } = useFormats();
   const bp = report.bloodPressure;
   const glucose = (value: number) => glucoseFromMgdl(value, unit);
@@ -238,11 +238,11 @@ function ReportSheet({ report, unit, name, notes, sample }: { report: WeeklyRepo
 
   return (
     <article className="card wr-sheet" aria-labelledby="wr-title">
-      <header className="wr-sheetHead">
+      <div className="wr-sheetHead">
         <div>
           <p className="wr-brand">LifeZoi</p>
           <h2 id="wr-title">{t("Weekly health report")}</h2>
-          <p className="wr-period">{t("From {from} to {to}.", { from: longDate(report.from), to: longDate(report.to) })}</p>
+          <p className="wr-period">{t("From {from} to {to}", { from: longDate(report.from), to: longDate(report.to) })}</p>
         </div>
         <dl className="wr-meta">
           {name ? (
@@ -254,7 +254,7 @@ function ReportSheet({ report, unit, name, notes, sample }: { report: WeeklyRepo
           <dt>{t("Made on")}</dt>
           <dd>{longDate(localISODate())}</dd>
         </dl>
-      </header>
+      </div>
 
       {sample ? <p className="wr-sampleTag">{t("Sample visitor: made-up numbers, not a real person.")}</p> : null}
 
@@ -399,14 +399,14 @@ function ReportSheet({ report, unit, name, notes, sample }: { report: WeeklyRepo
         </section>
       ) : null}
 
-      <footer className="wr-foot">
+      <div className="wr-foot">
         <p>
           {t("Sources: blood pressure, blood sugar, and cholesterol from the LifeZoi health diary; sleep, mood, and energy from My Day; how I felt from LifeZoi Daily. A dash means nothing was noted that day, not a zero.")}
         </p>
         <p>
           {t("General information only, not a diagnosis or treatment advice. Individual targets differ; ask your doctor what numbers are right for you. Do not change any medicine because of this report.")}
         </p>
-      </footer>
+      </div>
     </article>
   );
 }
