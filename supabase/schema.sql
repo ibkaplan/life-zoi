@@ -912,6 +912,63 @@ create index if not exists encyclopedia_articles_status_idx on public.encycloped
 alter table public.encyclopedia_articles enable row level security;
 revoke all on table public.encyclopedia_articles from public, anon, authenticated;
 
+-- Daily tip by email or Telegram. Also in
+-- supabase/migrations/20261127180100_daily_tip_subscriptions.sql.
+create table if not exists public.daily_tip_subscriptions (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  email_enabled boolean not null default false,
+  telegram_enabled boolean not null default false,
+  telegram_chat_id bigint,
+  telegram_link_code text check (telegram_link_code ~ '^[A-Za-z0-9]{6,32}$'),
+  telegram_code_expires_at timestamptz,
+  locale text not null default 'en' check (locale in ('en', 'uk', 'ru', 'el')),
+  send_hour smallint not null default 8 check (send_hour between 6 and 21),
+  time_zone text not null default 'UTC' check (char_length(time_zone) between 1 and 64),
+  last_sent_on date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists daily_tip_subscriptions_active
+  on public.daily_tip_subscriptions (user_id)
+  where email_enabled or telegram_enabled;
+
+alter table public.daily_tip_subscriptions enable row level security;
+
+revoke all on table public.daily_tip_subscriptions from public, anon;
+grant select, insert, update, delete on table public.daily_tip_subscriptions to authenticated;
+
+drop policy if exists daily_tip_subscriptions_own_rows on public.daily_tip_subscriptions;
+create policy daily_tip_subscriptions_own_rows on public.daily_tip_subscriptions
+  for all
+  using (auth.uid() = user_id and public.auth_session_may_use_rows())
+  with check (auth.uid() = user_id and public.auth_session_may_use_rows());
+-- 7-day email challenge (also in migrations/20261127180000_email_challenge.sql). Server (service role) only.
+create table if not exists public.challenge_signups (
+  id uuid primary key,
+  email text not null unique check (char_length(email) between 3 and 254 and email = lower(email) and position('@' in email) > 1),
+  user_id uuid unique references auth.users (id) on delete cascade,
+  locale text not null default 'en' check (locale in ('en', 'uk', 'ru', 'el')),
+  time_zone text not null default 'UTC' check (char_length(time_zone) between 1 and 64),
+  consent_version text not null check (char_length(consent_version) between 1 and 20),
+  consented_at timestamptz not null,
+  status text not null default 'pending' check (status in ('pending', 'active')),
+  confirm_token uuid not null unique,
+  confirm_sent_at timestamptz,
+  confirmed_at timestamptz,
+  unsubscribe_token uuid not null unique,
+  last_sent_day smallint not null default 0 check (last_sent_day between 0 and 7),
+  last_sent_on date,
+  created_at timestamptz not null default now(),
+  constraint challenge_signups_active_confirmed check (status <> 'active' or confirmed_at is not null)
+);
+
+create index if not exists challenge_signups_status_idx on public.challenge_signups (status, created_at);
+
+alter table public.challenge_signups enable row level security;
+
+-- No policies: only the server's service role (which bypasses row level security) uses this table.
+revoke all on table public.challenge_signups from public, anon, authenticated;
 -- Invite a Friend: the 7-day Together challenge and friend badges.
 --
 -- Also in supabase/migrations/20261125120000_friend_challenge.sql, which the
