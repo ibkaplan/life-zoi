@@ -1,7 +1,10 @@
 /**
- * Installable-app settings (PWA). lifeZoi can be added to a phone's home screen,
- * but nothing personal is kept for offline use: the service worker stores only the
- * offline page, the app icons and the manifest, never a member's page or an API answer.
+ * Installable-app settings (PWA). lifeZoi can be added to a phone's home screen, and
+ * a few pages open without internet. The service worker keeps the offline page, the
+ * app icons, the manifest, Next's public build files, and the page frames in
+ * OFFLINE_PAGES. A page frame is the same for every member and holds no answers;
+ * it is removed on sign-out. API and Supabase answers are never kept.
+ * See docs/claude-migration/INSTALLABLE_APP.md.
  */
 
 export const APP_NAME = "lifeZoi";
@@ -30,6 +33,36 @@ export const PRECACHE_FILES = [
   "/icons/maskable-512.png",
   "/icons/apple-touch-icon.png",
 ] as const;
+
+/** Cache names used by `public/sw.js`. Page frames live in PAGES_CACHE and are removed on sign-out. */
+export const SHELL_CACHE = "lifezoi-shell-v2";
+export const STATIC_CACHE = "lifezoi-static-v1";
+export const PAGES_CACHE = "lifezoi-pages-v1";
+
+/** Next's build files: public, named by their content, and the same for everyone. */
+export const STATIC_PREFIX = "/_next/static/";
+
+/**
+ * Members' pages whose frame the service worker keeps so they open offline: home,
+ * My Health and the diary, breathing, guided sessions, focus, and My Day. Every one
+ * renders its content in the browser; the server sends the same frame to every
+ * member. Add a page here only if that is true for it. `service-worker.test.ts`
+ * checks that `public/sw.js` uses exactly this list.
+ */
+export const OFFLINE_PAGES = [
+  "/",
+  "/my-health",
+  "/my-health/diary",
+  "/breathe",
+  "/breathe/practice",
+  "/guided",
+  "/focus",
+  "/my-day",
+] as const;
+
+/** Messages a page sends to the service worker. */
+export const WARM_PAGES_MESSAGE = "lifezoi:warm-pages";
+export const CLEAR_PAGES_MESSAGE = "lifezoi:clear-pages";
 
 /** Saved in this browser only: when the person closed the install hint. Never health information. */
 export const INSTALL_HINT_KEY = "lifezoi.install-hint.closed.v1";

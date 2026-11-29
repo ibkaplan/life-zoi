@@ -23,6 +23,7 @@ import {
   type Period,
 } from "@/lib/health-diary/series";
 import { useHealthDiary, type DiaryApi } from "@/lib/health-diary/store";
+import { readOfflineOwner } from "@/lib/pwa/offline-data";
 import {
   GLUCOSE_CONTEXTS,
   READING_KINDS,
@@ -142,7 +143,12 @@ export function HealthDiaryView() {
   const account = useAccount();
   const { sample } = useSession();
   const userId = account.phase === "ready" ? account.userId : null;
-  const diary = useHealthDiary(userId, sample);
+  const [offlineOwner, setOfflineOwner] = useState<string | null>(null);
+  useEffect(() => {
+    const owner = readOfflineOwner();
+    queueMicrotask(() => setOfflineOwner(owner));
+  }, [userId]);
+  const diary = useHealthDiary(userId, sample, offlineOwner);
   const [kind, setKind] = useState<ReadingKind>("blood_pressure");
   const [unit, setUnitState] = useState<GlucoseUnit>(locale === "en" ? "mg/dL" : "mmol/L");
   const [reminders, setRemindersState] = useState<ReminderPrefs | null>(null);
@@ -178,7 +184,7 @@ export function HealthDiaryView() {
   if (!mounted) return <p className="hint">{t("Loading your diary…")}</p>;
 
   const due = reminders && (diary.status === "account" || diary.status === "sample") ? dueReminders(reminders, diary.readings) : [];
-  const canSave = diary.status === "account";
+  const canSave = diary.status === "account" || diary.status === "device";
 
   return (
     <div className="stack-lg hd-page">
@@ -211,7 +217,9 @@ export function HealthDiaryView() {
 
       <EntryForm key={kind} kind={kind} unit={unit} setUnit={setUnit} canSave={canSave} sample={diary.status === "sample"} onSave={diary.add} />
 
-      <KindOverview key={kind} kind={kind} readings={diary.readings} unit={unit} canDelete={canSave} onDelete={diary.remove} />
+      {diary.pending.length > 0 ? <PendingList diary={diary} unit={unit} /> : null}
+
+      <KindOverview key={kind} kind={kind} readings={diary.readings} unit={unit} canDelete={diary.status === "account"} onDelete={diary.remove} />
 
       <References kind={kind} />
 
@@ -243,6 +251,7 @@ function StatusNote({ diary }: { diary: DiaryApi }) {
   const text: Record<DiaryApi["status"], string> = {
     loading: msg("Loading your diary…"),
     account: msg("Saved only in your own account. It is not kept in this browser, not shared, and not sent to any AI or other service."),
+    device: msg("You are offline. New readings are kept on this device for now and added to your diary when you are back online. Readings saved earlier show again once you are connected."),
     "not-ready": msg("Your account is signed in, but the diary storage is not set up yet, so readings cannot be saved. Nothing has been lost. Please try again later."),
     offline: msg("Your diary could not be reached just now. Nothing was saved."),
     sample: msg("You are looking at sample readings for the Sample visitor. They are made up, and nothing you type is saved while the sample is on."),
@@ -364,14 +373,18 @@ function EntryForm({
       return;
     }
     setBusy(true);
-    const ok = await onSave(result.reading);
+    const where = await onSave(result.reading);
     setBusy(false);
-    if (!ok) {
+    if (!where) {
       setMessage(t("This reading was not saved. Please try again."));
       return;
     }
     setSaved({ ...result.reading, id: "just-saved" } as HealthReading);
-    setMessage(t("Reading saved to your diary."));
+    setMessage(
+      where === "device"
+        ? t("Saved on this device. It will be added to your diary when you are back online.")
+        : t("Reading saved to your diary."),
+    );
     setForm((current) => ({ kind, ...nowParts(), context: current.context, note: "" }));
   };
 
@@ -489,6 +502,36 @@ function shownValue(reading: HealthReading, unit: GlucoseUnit, t: Translate, n: 
     .map((part) => `${t(LIPID_LABELS[part])} ${n(lipidFromMgdl(reading[part] as number, unit, part))}`)
     .join(" · ")
     .concat(` ${unit}`);
+}
+
+/** Readings typed offline that have not reached the account yet. */
+function PendingList({ diary, unit }: { diary: DiaryApi; unit: GlucoseUnit }) {
+  const { t, when, number } = useFormats();
+  return (
+    <section className="card stack no-print" aria-labelledby="hd-pending-title">
+      <h2 id="hd-pending-title">{t("Waiting to be sent ({count})", { count: diary.pending.length })}</h2>
+      <p className="hint">
+        {t("These readings are kept only on this device until LifeZoi can reach your account. They are sent on their own when you are back online. Signing out removes them from this device, so stay signed in until they are sent.")}
+      </p>
+      <ul className="hd-pending">
+        {diary.pending.map((reading) => (
+          <li key={reading.id}>
+            <span>
+              <strong>{t(KIND_LABELS[reading.kind])}</strong> · {when(reading.measuredAt)} · {shownValue(reading, unit, t, number)}
+            </span>
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => diary.removePending(reading.id)}>
+              {t("Remove")}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {diary.status === "account" ? (
+        <button type="button" className="btn btn-secondary btn-small" onClick={diary.retry}>
+          {t("Send now")}
+        </button>
+      ) : null}
+    </section>
+  );
 }
 
 function KindOverview({

@@ -1,0 +1,11 @@
+{
+ "You are offline. New readings are kept on this device for now and added to your diary when you are back online. Readings saved earlier show again once you are connected.": "Δεν υπάρχει σύνδεση. Οι νέες μετρήσεις φυλάσσονται προς το παρόν σε αυτή τη συσκευή και προστίθενται στο ημερολόγιο όταν επανέλθει η σύνδεση. Οι μετρήσεις που αποθηκεύσατε νωρίτερα θα εμφανιστούν ξανά μόλις συνδεθείτε.",
+ "Saved on this device. It will be added to your diary when you are back online.": "Αποθηκεύτηκε σε αυτή τη συσκευή. Θα προστεθεί στο ημερολόγιο όταν επανέλθει η σύνδεση.",
+ "Waiting to be sent ({count})": "Σε αναμονή αποστολής ({count})",
+ "These readings are kept only on this device until LifeZoi can reach your account. They are sent on their own when you are back online. Signing out removes them from this device, so stay signed in until they are sent.": "Αυτές οι μετρήσεις φυλάσσονται μόνο σε αυτή τη συσκευή μέχρι το LifeZoi να μπορέσει να συνδεθεί με τον λογαριασμό σας. Αποστέλλονται αυτόματα όταν επανέλθει η σύνδεση. Η αποσύνδεση από τον λογαριασμό τις διαγράφει από τη συσκευή, οπότε μείνετε συνδεδεμένοι μέχρι να σταλούν.",
+ "Send now": "Αποστολή τώρα",
+ "You are back online.": "Η σύνδεση επανήλθε.",
+ "Diary readings that waited on this device are sent to your account.": "Οι μετρήσεις του ημερολογίου που περίμεναν σε αυτή τη συσκευή στέλνονται στον λογαριασμό σας.",
+ "You are offline.": "Δεν υπάρχει σύνδεση.",
+ "Pages you used here before still open. New diary readings wait on this device until you are back online.": "Οι σελίδες που έχετε ήδη χρησιμοποιήσει εδώ ανοίγουν. Οι νέες μετρήσεις του ημερολογίου περιμένουν σε αυτή τη συσκευή μέχρι να επανέλθει η σύνδεση."
+}

@@ -51,6 +51,7 @@ const STATUS_TEXT: Record<DiaryStatus, string> = {
   account: msg("Made from your own account on this device. Nothing is sent to LifeZoi staff, an AI, or any other service."),
   "not-ready": msg("Your account is signed in, but the diary storage is not set up yet, so blood pressure, sugar, and cholesterol cannot be shown."),
   offline: msg("Your diary could not be reached just now. The report shows only sleep and mood."),
+  device: msg("Your diary could not be reached just now. The report shows only sleep and mood."),
   sample: msg("You are looking at the Sample visitor. Every number on this report is made up."),
   "signed-out": msg("Sign in to make a report from your own diary."),
 };
@@ -86,7 +87,7 @@ export function WeeklyReportView() {
   const window_ = reportWindow(endDay || today, today);
   const days = sample ? sampleDays(today) : companion.state;
   const report = buildWeeklyReport(diary.readings, days, window_);
-  const isError = diary.status === "not-ready" || diary.status === "offline";
+  const isError = diary.status === "not-ready" || diary.status === "offline" || diary.status === "device";
 
   const chooseUnit = (next: GlucoseUnit) => {
     setUnit(next);

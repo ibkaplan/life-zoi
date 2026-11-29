@@ -16,6 +16,9 @@
   img { width: 64px; height: 64px; border-radius: 16px; }
   h1 { font-family: Georgia, "Noto Serif", serif; color: var(--heading); font-size: 1.75rem; line-height: 1.2; margin: 16px 0 8px; }
   p { margin: 0 0 12px; color: var(--muted); }
+  ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--heading); font-weight: 700; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
   button { margin-top: 8px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
   button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 </style>
@@ -24,17 +27,24 @@
 <main>
   <img src="/icons/icon-192.png" alt="">
   <h1 id="t">You are offline</h1>
-  <p id="b">lifeZoi needs an internet connection to open your pages. Nothing you saved is lost.</p>
+  <p id="b">This page is not saved on this device yet, so it needs an internet connection. Nothing you saved is lost.</p>
+  <p id="p">These open without internet once you have used them here while connected:</p>
+  <ul>
+    <li><a id="l1" href="/my-health/diary">Health diary</a></li>
+    <li><a id="l2" href="/breathe">Breathing</a></li>
+    <li><a id="l3" href="/guided">Guided sessions</a></li>
+    <li><a id="l4" href="/my-day">My Day</a></li>
+  </ul>
   <p id="h">Check your Wi-Fi or mobile data, then try again.</p>
   <button id="r" type="button">Try again</button>
 </main>
 <script>
 (function () {
   var text = {
-    en: ["You are offline", "lifeZoi needs an internet connection to open your pages. Nothing you saved is lost.", "Check your Wi-Fi or mobile data, then try again.", "Try again", "Offline"],
-    uk: ["Немає з’єднання з інтернетом", "Щоб відкрити ваші сторінки, lifeZoi потрібен інтернет. Усе, що ви зберегли, нікуди не зникло.", "Перевірте Wi-Fi або мобільний інтернет і спробуйте ще раз.", "Спробувати ще раз", "Немає з’єднання"],
-    ru: ["Нет подключения к интернету", "Чтобы открыть ваши страницы, lifeZoi нужен интернет. Всё, что вы сохранили, на месте.", "Проверьте Wi-Fi или мобильный интернет и попробуйте ещё раз.", "Попробовать ещё раз", "Нет подключения"],
-    el: ["Δεν υπάρχει σύνδεση", "Το lifeZoi χρειάζεται σύνδεση στο διαδίκτυο για να ανοίξει τις σελίδες σας. Ό,τι έχετε αποθηκεύσει δεν χάνεται.", "Ελέγξτε το Wi-Fi ή τα δεδομένα κινητής και δοκιμάστε ξανά.", "Δοκιμάστε ξανά", "Εκτός σύνδεσης"]
+    en: ["You are offline", "This page is not saved on this device yet, so it needs an internet connection. Nothing you saved is lost.", "Check your Wi-Fi or mobile data, then try again.", "Try again", "Offline", "These open without internet once you have used them here while connected:", "Health diary", "Breathing", "Guided sessions", "My Day"],
+    uk: ["Немає з’єднання з інтернетом", "Ця сторінка ще не збережена на цьому пристрої, тому їй потрібен інтернет. Усе, що ви зберегли, нікуди не зникло.", "Перевірте Wi-Fi або мобільний інтернет і спробуйте ще раз.", "Спробувати ще раз", "Немає з’єднання", "Ці сторінки відкриваються без інтернету, якщо ви вже відкривали їх тут із підключенням:", "Щоденник здоров’я", "Дихання", "Сесії з голосом", "Мій день"],
+    ru: ["Нет подключения к интернету", "Эта страница ещё не сохранена на этом устройстве, поэтому ей нужен интернет. Всё, что вы сохранили, на месте.", "Проверьте Wi-Fi или мобильный интернет и попробуйте ещё раз.", "Попробовать ещё раз", "Нет подключения", "Эти страницы открываются без интернета, если вы уже открывали их здесь с подключением:", "Дневник здоровья", "Дыхание", "Сессии с голосом", "Мой день"],
+    el: ["Δεν υπάρχει σύνδεση", "Αυτή η σελίδα δεν έχει αποθηκευτεί ακόμη σε αυτή τη συσκευή, οπότε χρειάζεται σύνδεση στο διαδίκτυο. Ό,τι έχετε αποθηκεύσει δεν χάνεται.", "Ελέγξτε το Wi-Fi ή τα δεδομένα κινητής και δοκιμάστε ξανά.", "Δοκιμάστε ξανά", "Εκτός σύνδεσης", "Αυτές ανοίγουν χωρίς διαδίκτυο, αφού τις έχετε χρησιμοποιήσει εδώ με σύνδεση:", "Ημερολόγιο υγείας", "Αναπνοή", "Καθοδηγούμενες συνεδρίες", "Η μέρα μου"]
   };
   var lang = "en";
   try {
@@ -55,6 +65,8 @@
   document.getElementById("b").textContent = t[1];
   document.getElementById("h").textContent = t[2];
   document.getElementById("r").textContent = t[3];
+  document.getElementById("p").textContent = t[5];
+  for (var k = 1; k <= 4; k++) document.getElementById("l" + k).textContent = t[5 + k];
   document.getElementById("r").addEventListener("click", function () { location.reload(); });
   window.addEventListener("online", function () { location.reload(); });
 })();

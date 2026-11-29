@@ -2,17 +2,32 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isPublicPath } from "@/lib/auth/public-paths";
-import { MANIFEST_PATH, OFFLINE_PATH, PRECACHE_FILES, SERVICE_WORKER_PATH } from "@/lib/pwa/config";
+import {
+  CLEAR_PAGES_MESSAGE,
+  MANIFEST_PATH,
+  OFFLINE_PAGES,
+  OFFLINE_PATH,
+  PAGES_CACHE,
+  PRECACHE_FILES,
+  SERVICE_WORKER_PATH,
+  SHELL_CACHE,
+  STATIC_CACHE,
+  STATIC_PREFIX,
+  WARM_PAGES_MESSAGE,
+} from "@/lib/pwa/config";
 import manifest from "@/app/manifest";
 
 const PUBLIC = join(process.cwd(), "public");
 const sw = readFileSync(join(PUBLIC, "sw.js"), "utf8");
 
-function swPrecacheList(): string[] {
-  const match = sw.match(/const PRECACHE_FILES = (\[[\s\S]*?\]);/);
-  expect(match, "public/sw.js declares PRECACHE_FILES").not.toBeNull();
+function swList(name: string): string[] {
+  const match = sw.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\]);`));
+  expect(match, `public/sw.js declares ${name}`).not.toBeNull();
   return JSON.parse(match![1].replace(/,\s*\]$/, "]"));
 }
+const swPrecacheList = () => swList("PRECACHE_FILES");
+
+const APP = join(process.cwd(), "src", "app");
 
 describe("installable app: the service worker keeps nothing private", () => {
   it("precaches exactly the public shell files listed in config", () => {
@@ -28,15 +43,47 @@ describe("installable app: the service worker keeps nothing private", () => {
     expect(PRECACHE_FILES.some((path) => path.startsWith("/api"))).toBe(false);
   });
 
-  it("never writes a response into the cache at run time", () => {
-    // Only install() fills the cache, with PRECACHE_FILES. No page or API answer is stored.
-    expect(sw).not.toMatch(/\.put\(/);
+  it("uses the cache names and offline pages listed in config", () => {
+    expect(sw).toContain(`const SHELL_CACHE = "${SHELL_CACHE}"`);
+    expect(sw).toContain(`const STATIC_CACHE = "${STATIC_CACHE}"`);
+    expect(sw).toContain(`const PAGES_CACHE = "${PAGES_CACHE}"`);
+    expect(sw).toContain(`const STATIC_PREFIX = "${STATIC_PREFIX}"`);
+    expect(swList("OFFLINE_PAGES")).toEqual([...OFFLINE_PAGES]);
+    expect(sw).toContain(`"${WARM_PAGES_MESSAGE}"`);
+    expect(sw).toContain(`"${CLEAR_PAGES_MESSAGE}"`);
+  });
+
+  it("writes only page frames and Next build files at run time, never an API answer", () => {
+    // The only cache.put calls are in keepStatic (STATIC_CACHE) and keepPage (PAGES_CACHE).
+    const puts = [...sw.matchAll(/\.put\(/g)];
+    expect(puts).toHaveLength(2);
+    expect(sw).toMatch(/caches\.open\(STATIC_CACHE\);\s*await cache\.put\(request, response\)/);
+    expect(sw).toMatch(/caches\.open\(PAGES_CACHE\);\s*await cache\.put\(pathname, response\)/);
+    // A page frame is kept only for a listed page, and never when it was a redirect (for example to sign-in).
+    expect(sw).toContain("OFFLINE_PAGES.includes(pathname) && isKeepablePage(response, pathname)");
+    expect(sw).toContain("response.redirected");
+    expect(sw).not.toMatch(/\/api\/|supabase/i);
     expect(sw).toContain("cache.addAll(PRECACHE_FILES");
+  });
+
+  it("keeps only members' pages whose frame holds no personal data", () => {
+    for (const path of OFFLINE_PAGES) {
+      expect(path.startsWith("/api"), path).toBe(false);
+      if (path === "/") continue; // the members' home, src/app/home/page.tsx
+      const page = join(APP, "(members)", ...path.split("/").filter(Boolean), "page.tsx");
+      const code = readFileSync(page, "utf8");
+      // The page is a frame: it reads no cookie, header, or account on the server.
+      expect(code, path).not.toMatch(/cookies\(|headers\(|memberFromCookies|supabase/i);
+      expect(code, path).not.toMatch(/^\s*["']use server["']/m);
+    }
+    const home = readFileSync(join(APP, "home", "page.tsx"), "utf8");
+    expect(home).not.toMatch(/cookies\(|headers\(|supabase/i);
   });
 
   it("answers page loads from the network, with the offline page only as a fallback", () => {
     expect(sw).toContain('request.mode === "navigate"');
-    expect(sw).toMatch(/fetch\(request\)\.catch\(/);
+    expect(sw).toContain("await fetch(event.request)");
+    expect(sw).toMatch(/catch \{\s*if \(OFFLINE_PAGES\.includes\(pathname\)\)/);
     expect(sw).toContain(`const OFFLINE_PATH = "${OFFLINE_PATH}"`);
   });
 
@@ -69,5 +116,9 @@ describe("installable app: the service worker keeps nothing private", () => {
     const html = readFileSync(join(PUBLIC, "offline.html"), "utf8");
     for (const lang of ["en:", "uk:", "ru:", "el:"]) expect(html).toContain(lang);
     expect(html).not.toMatch(/fetch\(|supabase|\/api\//i);
+    for (const link of html.matchAll(/href="(\/[^"]*)"/g)) {
+      if (link[1].startsWith("/icons/")) continue;
+      expect(OFFLINE_PAGES as readonly string[]).toContain(link[1]);
+    }
   });
 });

@@ -57,6 +57,7 @@ Migration documentation landed in pull request #2 (`c9f003a`) and was refreshed 
 | [HEALTH_DIARY.md](HEALTH_DIARY.md) | Blood pressure, sugar & cholesterol diary at `/my-health/diary`: what the site cannot measure, ranges and sources, safety notes, health_readings table, export and delete |
 | [WEEKLY_REPORT.md](WEEKLY_REPORT.md) | Weekly one-page report for a doctor at `/my-health/report`: diary readings plus sleep and mood, print, CSV, not a diagnosis |
 | [FREE_TOOLS.md](FREE_TOOLS.md) | Free public calculators under `/free`: calories, water, sleep, blood pressure ranges; sources, SEO, the shared hub list |
+| [INSTALLABLE_APP.md](INSTALLABLE_APP.md) | Installable app and offline use: what the service worker keeps, offline pages, offline notice, sign-out clearing |
 | [REMINDERS.md](REMINDERS.md) | My reminders at `/my-health/reminders`: timed reminders for blood pressure, blood sugar, and daily habits; banner and optional browser notification; browser storage only, no migration |
 | [DAILY_TIP.md](DAILY_TIP.md) | Daily tip by email or Telegram at `/daily/tip`: tip bank in four languages, choices, Telegram linking, messaging adapter, dry-run send, and what must be set up before anything is sent |
 | [CALORIE_COUNTER.md](CALORIE_COUNTER.md) | Nutrition calorie counter: food search, photo of a plate through the free Gemini tier, its conditions, storage, and what is not done yet |

@@ -29,6 +29,7 @@ import {
   resetRedirectUrl,
   validateNewPassword,
 } from "@/lib/password-recovery";
+import { clearOfflineData, rememberOfflineOwner, warmOfflinePages } from "@/lib/pwa/offline-data";
 import { loadStoredSession } from "@/lib/session";
 import { getBrowserSupabase, moveLegacyBrowserSession } from "@/lib/supabase-browser";
 import { emptySession, type UserSession } from "@/lib/types";
@@ -83,6 +84,11 @@ function emit() {
 
 function publish(next: AccountSnapshot) {
   snapshot = next;
+  if (next.phase === "ready" && next.userId) {
+    // Lets the diary queue a reading for this account while offline, and keeps the offline pages fresh.
+    rememberOfflineOwner(next.userId);
+    warmOfflinePages();
+  }
   emit();
 }
 
@@ -105,6 +111,10 @@ export function subscribeAccount(listener: () => void) {
     started = true;
     window.addEventListener("pagehide", () => {
       if (pending) void flush();
+    });
+    // Offline, Supabase cannot confirm the sign-in. Ask again when the connection is back.
+    window.addEventListener("online", () => {
+      if (snapshot.phase !== "ready" && snapshot.phase !== "off") queueRefresh();
     });
     void boot();
   }
@@ -524,6 +534,8 @@ export async function signOutAccount(): Promise<void> {
   pending = null;
   const supabase = getBrowserSupabase();
   publish(signedOut());
+  // Nothing kept for offline use stays behind after signing out on a shared device.
+  await clearOfflineData();
   if (supabase) await supabase.auth.signOut();
   // Members' pages need a sign-in, so go back to the public landing page.
   if (typeof window !== "undefined") window.location.assign("/");
@@ -537,6 +549,7 @@ export async function deleteSignedInAccount(): Promise<string | null> {
   generation += 1;
   pending = null;
   writeBrowserStore(emptySession(), false);
+  await clearOfflineData();
   await supabase.auth.signOut();
   publish(signedOut());
   if (typeof window !== "undefined") window.location.assign("/");
