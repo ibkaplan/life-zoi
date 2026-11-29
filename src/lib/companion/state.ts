@@ -5,6 +5,7 @@ import { emptyFocus, isEmptyFocus, sanitizeFocus, type FocusState } from "@/lib/
 import { emptyCourses, isEmptyCourses, sanitizeCourses, type CoursesState } from "@/lib/courses/courses";
 import { emptyHabitChallenge, isEmptyHabitChallenge, sanitizeHabitChallenge, type HabitChallengeState } from "@/lib/habit-challenge/challenge";
 import { defaultDisplay, sanitizeDisplay, type DisplayPrefs } from "@/lib/display-prefs";
+import { emptyWaterSteps, isEmptyWaterSteps, sanitizeWaterSteps, type WaterStepsState } from "@/lib/water-steps/water-steps";
 import { addGuidedRecord, emptyGuided, EXERCISE_KINDS, isEmptyGuided, recordMinutes, sanitizeGuided, type GuidedRecord, type GuidedState } from "@/lib/guided/history";
 
 /**
@@ -275,6 +276,8 @@ export type CompanionState = {
   habitChallenge: HabitChallengeState;
   /** Voice-guided sessions (Pilates, yoga, meditation, and others) the person finished. */
   guided: GuidedState;
+  /** Water & steps counter on My Health Day: the person's own daily numbers and goals. */
+  waterSteps: WaterStepsState;
   /** Reading comfort: text size and the calm layout, so the choice follows the person to another device. */
   display: DisplayPrefs;
 };
@@ -346,6 +349,7 @@ export function emptyCompanion(): CompanionState {
     courses: emptyCourses(),
     habitChallenge: emptyHabitChallenge(),
     guided: emptyGuided(),
+    waterSteps: emptyWaterSteps(),
     display: defaultDisplay(),
   };
 }
@@ -393,6 +397,7 @@ export function isEmptyCompanion(state: CompanionState): boolean {
     isEmptyCourses(state.courses) &&
     isEmptyHabitChallenge(state.habitChallenge) &&
     isEmptyGuided(state.guided) &&
+    isEmptyWaterSteps(state.waterSteps) &&
     !state.display.updatedAt
   );
 }
@@ -710,6 +715,7 @@ export function sanitizeCompanion(input: unknown): CompanionState {
     courses: sanitizeCourses(record.courses),
     habitChallenge: sanitizeHabitChallenge(record.habitChallenge),
     guided: sanitizeGuided(record.guided),
+    waterSteps: sanitizeWaterSteps(record.waterSteps),
     display: sanitizeDisplay(record.display),
   };
 }
