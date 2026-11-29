@@ -176,3 +176,285 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Water & steps counter ---------- */
+
+.ws {
+  gap: 1rem;
+}
+
+.ws-head {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.ws h3,
+.ws h4,
+.ws p {
+  margin: 0;
+}
+
+.ws h4 {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: var(--deep);
+}
+
+.ws-today {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ws-box {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.ws-water {
+  background: color-mix(in srgb, var(--surface) 88%, #6aa9d8);
+}
+
+.ws-steps {
+  background: color-mix(in srgb, var(--surface) 88%, var(--sage-brand, #a8bfae));
+}
+
+.ws-count {
+  font-size: 1.35rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.ws-bar {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 60%, var(--line));
+  overflow: hidden;
+}
+
+.ws-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #2f6f9f;
+  transition: width 0.25s ease;
+}
+
+.ws-bar-steps > span {
+  background: var(--teal, #1b5e58);
+}
+
+.ws-glasses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.ws-glass {
+  width: 1.1rem;
+  height: 1.5rem;
+  border: 2px solid #2f6f9f;
+  border-top-width: 1px;
+  border-radius: 0 0 0.35rem 0.35rem;
+  background: var(--surface);
+}
+
+.ws-glass-full {
+  background: linear-gradient(to top, #6aa9d8 75%, var(--surface) 75%);
+}
+
+.ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--deep);
+  background: var(--surface);
+  color: var(--deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ws-btn-main {
+  background: var(--deep);
+  color: #fff;
+}
+
+.ws-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ws-form,
+.ws-goals {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ws-form label,
+.ws-goals label {
+  font-weight: 700;
+}
+
+.ws-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ws-form input,
+.ws-goals input {
+  min-height: 2.75rem;
+  min-width: 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.ws-form input {
+  flex: 1 1 8rem;
+}
+
+.ws-goals input {
+  max-width: 12rem;
+}
+
+.ws-error {
+  color: var(--danger, #8a2f28);
+  font-weight: 700;
+}
+
+.ws-done {
+  font-weight: 700;
+  color: var(--teal, #1b5e58);
+}
+
+.ws-week {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ws-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-day {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+  min-width: 0;
+}
+
+.ws-cols {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 100%;
+  height: 5.5rem;
+  padding: 0.3rem 0.2rem 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.ws-col {
+  display: flex;
+  align-items: flex-end;
+  width: min(1rem, 40%);
+  height: 100%;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: color-mix(in srgb, var(--surface) 70%, var(--line));
+}
+
+.ws-col > span {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.ws-col-water > span {
+  background: #2f6f9f;
+}
+
+.ws-col-steps > span {
+  background: var(--teal, #1b5e58);
+}
+
+.ws-day-name {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.ws-day-today .ws-day-name {
+  font-weight: 800;
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ws-day-today .ws-cols {
+  border-bottom-color: var(--deep);
+}
+
+.ws-legend {
+  font-size: 1rem;
+  color: var(--muted, inherit);
+}
+
+.ws-key {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-inline: 0.4rem 0.2rem;
+  border-radius: 0.2rem;
+  vertical-align: -0.05rem;
+}
+
+.ws-key:first-child {
+  margin-inline-start: 0;
+}
+
+.ws-key-water {
+  background: #2f6f9f;
+}
+
+.ws-key-steps {
+  background: var(--teal, #1b5e58);
+}
+
+.ws-goals-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 720px) {
+  .ws-today {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
