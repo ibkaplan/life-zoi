@@ -251,6 +251,7 @@ export const uk: Messages = {
     "/daily": "LifeZoi на кожен день",
     "/daily/tip": "Порада дня на пошту або в Telegram",
     "/courses": "Міні-курси на 7 днів",
+    "/habit-challenge": "Звичка за 21 день",
     "/my-day": "Мій день",
     "/plan": "Мій план",
     "/progress": "Прогрес",

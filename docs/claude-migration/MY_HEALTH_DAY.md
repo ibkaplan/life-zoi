@@ -8,6 +8,7 @@ Requested by the owner on 2026-11-24. A block on the members' home (`src/compone
 - Movement: today's walking plus exercise minutes and movement breaks from the companion day log.
 - Breathing: today's Breathe for Life sessions and their minutes.
 - Food: items, and the kcal total the calorie counter already shows, for today only. No target, no judgement. Empty when nothing is recorded.
+- Water & steps counter, below the tiles: glasses of water and steps the person notes, their own daily goal, and the last 7 days ([WATER_STEPS.md](WATER_STEPS.md)).
 - Fact of the Day from the Health Encyclopedia (`factOfTheDay`). Facts are still English only, so it is marked `lang="en"`.
 - At most one gentle reminder, picked by time of day and what is still open. Never a warning, streak, or target.
 

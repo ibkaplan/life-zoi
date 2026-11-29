@@ -4,6 +4,7 @@ import "@/components/health-day/health-day.css";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { FeelingMatches } from "@/components/health-day/feeling-matches";
+import { WaterStepsCounter } from "@/components/health-day/water-steps";
 import { GuidedDayPicks } from "@/components/guided/guided-launch";
 import { useT } from "@/components/locale-provider";
 import { getCalorieServerSnapshot, getCalorieSnapshot, subscribeCalories } from "@/lib/calories/store";
@@ -100,6 +101,8 @@ export function MyHealthDay() {
           </span>
         </Link>
       </div>
+
+      <WaterStepsCounter />
 
       <article className="lzd-card hd-guided" aria-labelledby="hd-guided-title">
         <p className="hd-match-kind">

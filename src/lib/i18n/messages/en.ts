@@ -253,6 +253,7 @@ export const en = {
     "/daily": "LifeZoi Daily",
     "/daily/tip": "Daily tip by email or Telegram",
     "/courses": "7-day mini-courses",
+    "/habit-challenge": "21-day habit challenge",
     "/my-day": "My Day",
     "/plan": "My Plan",
     "/progress": "Progress",

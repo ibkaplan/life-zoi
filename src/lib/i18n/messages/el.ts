@@ -251,6 +251,7 @@ export const el: Messages = {
     "/daily": "LifeZoi κάθε μέρα",
     "/daily/tip": "Συμβουλή της ημέρας με email ή Telegram",
     "/courses": "Μίνι μαθήματα 7 ημερών",
+    "/habit-challenge": "Πρόκληση συνήθειας 21 ημερών",
     "/my-day": "Η μέρα μου",
     "/plan": "Το πλάνο μου",
     "/progress": "Πρόοδος",
