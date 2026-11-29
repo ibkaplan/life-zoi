@@ -3,6 +3,7 @@ import { emptyBreathe, isEmptyBreathe, sanitizeBreathe, type BreatheState } from
 import { emptyBrainProgress, isEmptyBrain, sanitizeBrain, type BrainProgress } from "@/lib/brain-quiz/progress";
 import { emptyFocus, isEmptyFocus, sanitizeFocus, type FocusState } from "@/lib/focus/progress";
 import { emptyCourses, isEmptyCourses, sanitizeCourses, type CoursesState } from "@/lib/courses/courses";
+import { emptyHabitChallenge, isEmptyHabitChallenge, sanitizeHabitChallenge, type HabitChallengeState } from "@/lib/habit-challenge/challenge";
 import { defaultDisplay, sanitizeDisplay, type DisplayPrefs } from "@/lib/display-prefs";
 import { addGuidedRecord, emptyGuided, EXERCISE_KINDS, isEmptyGuided, recordMinutes, sanitizeGuided, type GuidedRecord, type GuidedState } from "@/lib/guided/history";
 
@@ -270,6 +271,8 @@ export type CompanionState = {
   daily: DailyState;
   /** 7-day mini-courses: the course in progress and the days marked done. */
   courses: CoursesState;
+  /** 21-day habit challenge: the habit under way, its check-in days, and earlier habits. */
+  habitChallenge: HabitChallengeState;
   /** Voice-guided sessions (Pilates, yoga, meditation, and others) the person finished. */
   guided: GuidedState;
   /** Reading comfort: text size and the calm layout, so the choice follows the person to another device. */
@@ -341,6 +344,7 @@ export function emptyCompanion(): CompanionState {
     womensCare: emptyWomensCare(),
     daily: emptyDaily(),
     courses: emptyCourses(),
+    habitChallenge: emptyHabitChallenge(),
     guided: emptyGuided(),
     display: defaultDisplay(),
   };
@@ -387,6 +391,7 @@ export function isEmptyCompanion(state: CompanionState): boolean {
     state.daily.skipped.length === 0 &&
     state.daily.explored.length === 0 &&
     isEmptyCourses(state.courses) &&
+    isEmptyHabitChallenge(state.habitChallenge) &&
     isEmptyGuided(state.guided) &&
     !state.display.updatedAt
   );
@@ -703,6 +708,7 @@ export function sanitizeCompanion(input: unknown): CompanionState {
     womensCare: sanitizeWomensCare(record.womensCare),
     daily: sanitizeDaily(record.daily),
     courses: sanitizeCourses(record.courses),
+    habitChallenge: sanitizeHabitChallenge(record.habitChallenge),
     guided: sanitizeGuided(record.guided),
     display: sanitizeDisplay(record.display),
   };

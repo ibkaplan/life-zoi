@@ -251,6 +251,7 @@ export const ru: Messages = {
     "/daily": "LifeZoi на каждый день",
     "/daily/tip": "Совет дня на почту или в Telegram",
     "/courses": "Мини-курсы на 7 дней",
+    "/habit-challenge": "Привычка за 21 день",
     "/my-day": "Мой день",
     "/plan": "Мой план",
     "/progress": "Прогресс",

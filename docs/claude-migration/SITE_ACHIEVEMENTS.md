@@ -25,7 +25,7 @@ Only records the person already saved. Nothing is inferred.
 | Quizzes and brain training | Brain & Habit Quiz day marks and dailies, brain games, focus sessions |
 | Meals | Calorie counter days with at least one item |
 | Learning | Training Academy learning days and challenges, 7-day mini-course days |
-| Check-ins | LifeZoi Daily feeling taps, weekly check-ins |
+| Check-ins | LifeZoi Daily feeling taps, weekly check-ins, 21-day habit check-ins (walking, stretching, and standing habits count under Movement, calm breathing under Breathing and calm) |
 
 Dates after today are left out.
 
@@ -33,7 +33,7 @@ Dates after today are left out.
 
 - "Days in a row now" counts back from today. If today has nothing yet, the run up to yesterday still shows, with "Today is still open, with no rush." After a pause the page says "Welcome back", never "lost", "missed", or "broken".
 - Longest run, active days this week (Monday to Sunday), total active days, and a 12-week calendar where an empty day is "a rest day".
-- 31 badges: per area first day, 7 days, 30 days (on any days); 3, 7, 14, 30 days in a row; 10, 50, 100 active days; Explorer (4 areas), All-round care (all 7), A full week (5 active days in one week). Each shows the date its rule was first met, or "x of y so far".
+- 32 badges: per area first day, 7 days, 30 days (on any days); 3, 7, 14, 30 days in a row; 10, 50, 100 active days; Explorer (4 areas), All-round care (all 7), A full week (5 active days in one week), 21-day habit (the 21st check-in of a 21-day habit, see HABIT_CHALLENGE.md). Each shows the date its rule was first met, or "x of y so far".
 - A run badge stays after the run ends, because it records the day the run first reached that length.
 - The 7-day mini-courses and My Health Day still show no streaks of their own; their days only add to this page.
 - The Training Academy and My Brain Journey keep their own achievements; the page links to them.

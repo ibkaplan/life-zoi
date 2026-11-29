@@ -9,6 +9,7 @@ import { LoadingState } from "@/components/sources";
 import { formatDay, useToday } from "@/components/growth-academy/shared";
 import { useAccount } from "@/lib/account-store";
 import { activityDays, anyActiveDays, AREAS, currentRun, daysThisWeek, runHistory, weekGrid, type AreaInfo } from "@/lib/achievements/activity";
+import { finishDates } from "@/lib/habit-challenge/challenge";
 import { badgeStatuses, nextBadges, recentBadges, type BadgeStatus } from "@/lib/achievements/badges";
 import { getCalorieServerSnapshot, getCalorieSnapshot, subscribeCalories } from "@/lib/calories/store";
 import { useCompanion } from "@/lib/companion/store";
@@ -40,7 +41,8 @@ export function AchievementsView() {
   const run = currentRun(all, today);
   const { longest } = runHistory(all);
   const week = daysThisWeek(all, today);
-  const statuses = badgeStatuses(days);
+  const habit = companion.state.habitChallenge;
+  const statuses = badgeStatuses(days, { habitFinishes: finishDates(habit), habitCheckIns: habit.current?.checkIns.length ?? 0 });
   const earned = statuses.filter((badge) => badge.earnedOn);
   const recent = recentBadges(statuses);
   const next = nextBadges(statuses);
