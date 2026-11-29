@@ -10,6 +10,8 @@ import { SessionProvider } from "@/components/session-provider";
 import { VoiceRouteGuard } from "@/components/voice/voice-route-guard";
 import { GuidedProvider } from "@/components/guided/guided-provider";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
+import { OfflineNotice } from "@/components/pwa/offline-notice";
+import { PendingDiarySync } from "@/components/pwa/pending-diary-sync";
 import { LOOK_BOOT_SCRIPT } from "@/lib/appearance";
 import { DISPLAY_BOOT_SCRIPT } from "@/lib/display-prefs";
 import { LOCALE_BOOT_SCRIPT } from "@/lib/i18n/boot-script";
@@ -79,6 +81,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SkipLink />
           <TitleSync />
           <ServiceWorkerRegister />
+          <OfflineNotice />
+          <PendingDiarySync />
           <Suspense fallback={null}>
             <VoiceRouteGuard />
           </Suspense>

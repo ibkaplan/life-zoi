@@ -1,0 +1,21 @@
+/* Offline notice: a calm bar at the bottom of the screen, above the phone's home bar. */
+.offline-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(44rem, calc(100% - 2rem));
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--heading);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.offline-notice p { margin: 0; }
+@media (max-width: 640px) { .offline-notice { padding: 0.6rem 0.8rem; font-size: 0.95em; line-height: 1.4; } }
+.offline-notice strong { color: var(--heading); }
+.offline-notice.is-online { border-left-color: var(--primary); }
+@media print { .offline-notice { display: none; } }

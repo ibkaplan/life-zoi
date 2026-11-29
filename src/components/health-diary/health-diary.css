@@ -95,3 +95,8 @@
   .hd-print-only table { margin-bottom: 1rem; }
   .hd-print-only th, .hd-print-only td { border: 1px solid #999; padding: 4px 6px; }
 }
+
+/* Readings typed offline, waiting to be sent. */
+.hd-pending { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.hd-pending li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.75rem; border: 1px dashed var(--line); border-radius: var(--radius); }
+.hd-pending li span { min-width: 0; overflow-wrap: anywhere; }

@@ -5,8 +5,9 @@ import { LIMITS } from "./validate";
 /**
  * Reads and writes the person's own rows in `health_readings`
  * (supabase/migrations/20261125000000_health_readings.sql). Row level security
- * limits every call to rows whose user_id is the signed-in person. Readings are
- * never written to localStorage, never sent to an AI, and never sent to any
+ * limits every call to rows whose user_id is the signed-in person. Readings from
+ * the account are never written to localStorage (only unsent offline readings wait
+ * there, see pending.ts), never sent to an AI, and never sent to any
  * other service.
  */
 export const HEALTH_TABLE = "health_readings";
@@ -134,6 +135,28 @@ export async function loadReadings(client: SupabaseClient, userId: string): Prom
 
 export async function insertReading(client: SupabaseClient, userId: string, reading: NewReading): Promise<RepoResult<HealthReading>> {
   const { data, error } = await client.from(HEALTH_TABLE).insert(readingToRow(reading, userId)).select(COLUMNS).single();
+  if (error || !data) return { ok: false, missingTable: isMissingTable(error) };
+  const saved = rowToReading(data as HealthRow);
+  return saved ? { ok: true, value: saved } : { ok: false, missingTable: false };
+}
+
+/**
+ * Sends a reading that waited offline. It keeps the id it was given on the device, so
+ * if an earlier try reached the account but the answer was lost, the second try finds
+ * the same row (unique id, 23505) instead of adding a copy.
+ */
+export async function insertPendingReading(
+  client: SupabaseClient,
+  userId: string,
+  id: string,
+  reading: NewReading,
+): Promise<RepoResult<HealthReading>> {
+  const { data, error } = await client.from(HEALTH_TABLE).insert({ id, ...readingToRow(reading, userId) }).select(COLUMNS).single();
+  if (error?.code === "23505") {
+    const existing = await client.from(HEALTH_TABLE).select(COLUMNS).eq("user_id", userId).eq("id", id).maybeSingle();
+    const row = existing.data ? rowToReading(existing.data as HealthRow) : null;
+    return row ? { ok: true, value: row } : { ok: false, missingTable: false };
+  }
   if (error || !data) return { ok: false, missingTable: isMissingTable(error) };
   const saved = rowToReading(data as HealthRow);
   return saved ? { ok: true, value: saved } : { ok: false, missingTable: false };

@@ -38,7 +38,16 @@ Safety notes appear for blood pressure above 180 or 120 (wait a minute, measure 
 ## Storage and privacy
 
 - Table `public.health_readings`, migration `supabase/migrations/20261125000000_health_readings.sql` (also in `schema.sql`, `verify.sql`, and policy tests in `supabase/test/policies.sql`). One row per reading; typed columns with CHECK constraints and a shape check per kind; index on (user_id, measured_at). Row level security `health_readings_own_rows`, the same rule as `academy_state`. Additive only: no existing table or row changes.
-- Readings are only in the account. Unlike other pages, no copy is kept in localStorage, so nothing is left on a shared computer. Until the migration runs, the page says storage is not set up and saves nothing.
+- Readings are only in the account. Unlike other pages, no copy of the account's readings is kept in localStorage, so nothing is left on a shared computer. Until the migration runs, the page says storage is not set up and saves nothing. The one exception is a reading typed offline, below.
+
+### Readings typed offline (added 2026-11-29)
+
+- When the device is offline, the diary page says so and saves a new reading on this device instead (`src/lib/health-diary/pending.ts`, localStorage key `lifezoi.diary.pending.v1`). It shows under "Waiting to be sent" with a Remove button.
+- The queue is for one account (the id of the member who last signed in here, `lifezoi.offline.owner.v1`). A queue left by another account is never shown or sent, and is replaced. At most 100 readings. Every reading is checked again with the diary's limits when it is read back.
+- When the member is signed in and online again, the readings are sent oldest first (`src/lib/health-diary/sync.ts`), on the diary page or any other page (`PendingDiarySync`). Each reading keeps the id it got on the device as its row id, so a second try after a lost answer finds the row (unique violation 23505) instead of adding a copy. Each is removed from the device as soon as the account has it.
+- Signing out, deleting the account, "Delete all readings" and "Clear my data" remove the queue. The page warns that signing out removes readings that were not sent yet.
+- Readings already in the account are not available offline: no copy of them is kept, so the list and charts show again once connected.
+
 - Readings are never sent to an AI, an analytics tool, or any other service.
 
 ## Not checked

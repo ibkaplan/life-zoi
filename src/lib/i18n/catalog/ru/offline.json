@@ -1,0 +1,11 @@
+{
+ "You are offline. New readings are kept on this device for now and added to your diary when you are back online. Readings saved earlier show again once you are connected.": "Нет подключения к интернету. Новые измерения пока хранятся на этом устройстве и добавятся в дневник, когда интернет вернётся. Ранее сохранённые измерения снова появятся после подключения.",
+ "Saved on this device. It will be added to your diary when you are back online.": "Сохранено на этом устройстве. Измерение добавится в дневник, когда интернет вернётся.",
+ "Waiting to be sent ({count})": "Ждут отправки ({count})",
+ "These readings are kept only on this device until LifeZoi can reach your account. They are sent on their own when you are back online. Signing out removes them from this device, so stay signed in until they are sent.": "Эти измерения хранятся только на этом устройстве, пока LifeZoi не сможет связаться с вашим аккаунтом. Они отправятся сами, когда интернет вернётся. Если выйти из аккаунта, они будут удалены с устройства, поэтому не выходите, пока они не отправлены.",
+ "Send now": "Отправить сейчас",
+ "You are back online.": "Интернет снова есть.",
+ "Diary readings that waited on this device are sent to your account.": "Измерения из дневника, которые ждали на этом устройстве, отправляются в ваш аккаунт.",
+ "You are offline.": "Нет подключения к интернету.",
+ "Pages you used here before still open. New diary readings wait on this device until you are back online.": "Страницы, которыми вы уже пользовались здесь, открываются. Новые измерения из дневника ждут на этом устройстве, пока интернет не вернётся."
+}
