@@ -30,7 +30,6 @@
   "I did it yesterday too, but forgot to check in": "Вчера я тоже это сделал(а), но забыл(а) отметить",
   "Today is still open, with no rush.": "Сегодняшний день ещё впереди, спешить некуда.",
   "On a hard day:": "В трудный день:",
-  "Started on {date}.": "Начато {date}.",
   "Undo yesterday's check-in": "Отменить отметку за вчера",
   "Choose a different habit": "Выбрать другую привычку",
   "Choose one habit": "Выберите одну привычку",
@@ -80,5 +79,6 @@
   "My own habit": "Моя собственная привычка",
   "Choose one small, kind habit of your own. Small enough to do on a busy day.": "Выберите свою маленькую добрую привычку — такую, чтобы она получалась и в загруженный день.",
   "Doing a smaller version still counts.": "И уменьшенный вариант считается.",
-  "General wellness ideas, not medical advice. If you have a health condition, check with your doctor before changing your routine.": "Общие идеи для хорошего самочувствия, а не медицинский совет. Если у вас есть заболевание, посоветуйтесь с врачом, прежде чем менять распорядок."
+  "General wellness ideas, not medical advice. If you have a health condition, check with your doctor before changing your routine.": "Общие идеи для хорошего самочувствия, а не медицинский совет. Если у вас есть заболевание, посоветуйтесь с врачом, прежде чем менять распорядок.",
+  "Started on {date}": "Начато {date}"
 }

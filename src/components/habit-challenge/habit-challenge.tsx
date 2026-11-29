@@ -309,7 +309,7 @@ function CurrentRun({
             <strong>{t("On a hard day:")}</strong> {t(habit.tiny)}
           </p>
           {habit.care ? <p className="hc-note">{t(habit.care)}</p> : null}
-          <p className="hc-note">{t("Started on {date}.", { date: formatDay(run.startedOn, locale) })}</p>
+          <p className="hc-note">{t("Started on {date}", { date: formatDay(run.startedOn, locale) })}</p>
           <div className="hc-link-row">
             {habit.href ? <Link href={habit.href}>{t(habit.linkLabel)}</Link> : null}
             {run.checkIns.includes(yesterday) ? (

@@ -30,7 +30,6 @@
   "I did it yesterday too, but forgot to check in": "Το έκανα και χθες, αλλά ξέχασα να το σημειώσω",
   "Today is still open, with no rush.": "Η σημερινή ημέρα είναι ακόμη ανοιχτή, χωρίς βιασύνη.",
   "On a hard day:": "Σε μια δύσκολη ημέρα:",
-  "Started on {date}.": "Ξεκίνησε στις {date}.",
   "Undo yesterday's check-in": "Αναίρεση της χθεσινής σημείωσης",
   "Choose a different habit": "Επιλογή άλλης συνήθειας",
   "Choose one habit": "Διαλέξτε μία συνήθεια",
@@ -80,5 +79,6 @@
   "My own habit": "Δική μου συνήθεια",
   "Choose one small, kind habit of your own. Small enough to do on a busy day.": "Διαλέξτε μια δική σας μικρή, ευγενική συνήθεια. Αρκετά μικρή για να γίνεται και σε φορτωμένη ημέρα.",
   "Doing a smaller version still counts.": "Ακόμη και μια μικρότερη εκδοχή μετράει.",
-  "General wellness ideas, not medical advice. If you have a health condition, check with your doctor before changing your routine.": "Γενικές ιδέες ευεξίας, όχι ιατρική συμβουλή. Αν έχετε κάποιο πρόβλημα υγείας, ρωτήστε τον γιατρό σας πριν αλλάξετε τη ρουτίνα σας."
+  "General wellness ideas, not medical advice. If you have a health condition, check with your doctor before changing your routine.": "Γενικές ιδέες ευεξίας, όχι ιατρική συμβουλή. Αν έχετε κάποιο πρόβλημα υγείας, ρωτήστε τον γιατρό σας πριν αλλάξετε τη ρουτίνα σας.",
+  "Started on {date}": "Ξεκίνησε στις {date}"
 }

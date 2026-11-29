@@ -39,5 +39,5 @@ A `habitChallenge` field inside the existing companion state (`src/lib/companion
 
 ## Not checked
 
-- Screenshots were taken locally with a temporary sign-in bypass that was not committed, with browser storage. Check on the pull request's preview while signed in, on a phone and a computer.
+- Screenshots (project files folder `habit-challenge/`) were taken locally with a temporary sign-in bypass that was not committed, with browser storage. Check on the pull request's preview while signed in, on a phone and a computer.
 - uk, ru, and el text was written by Claude and needs a read by a native speaker. The Russian and Ukrainian "I did it yesterday too" line uses (а)/(-ла) for both genders.
