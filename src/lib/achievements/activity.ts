@@ -2,6 +2,7 @@ import type { CalorieLog } from "@/lib/calories/types";
 import type { CompanionState } from "@/lib/companion/state";
 import { addIsoDays, isRealISODate, localISODate, mondayOf } from "@/lib/dates";
 import type { AcademyState } from "@/lib/growth-academy/progress";
+import { checkInDaysByArea } from "@/lib/habit-challenge/challenge";
 import type { HealthReading } from "@/lib/health-diary/types";
 import { msg } from "@/lib/i18n/translate";
 
@@ -24,7 +25,7 @@ export const AREAS: readonly AreaInfo[] = [
   { id: "quiz", icon: "🧩", title: msg("Quizzes and brain training"), text: msg("Days with the Brain & Habit Quiz, a brain game, or a focus session."), href: "/brain-quiz", cta: msg("Try today's quiz") },
   { id: "meals", icon: "🥗", title: msg("Meals"), text: msg("Days with food noted in the calorie counter."), href: "/academy/meals#calorie-counter", cta: msg("Note a meal") },
   { id: "learning", icon: "📚", title: msg("Learning"), text: msg("Days with a Training Academy lesson or challenge, or a mini-course day."), href: "/training-academy", cta: msg("Continue learning") },
-  { id: "checkin", icon: "🌤️", title: msg("Check-ins"), text: msg("Days you noted how you feel, or saved a weekly check-in."), href: "/daily", cta: msg("Check in today") },
+  { id: "checkin", icon: "🌤️", title: msg("Check-ins"), text: msg("Days you noted how you feel, saved a weekly check-in, or checked in on your 21-day habit."), href: "/daily", cta: msg("Check in today") },
 ];
 
 export type ActivitySources = {
@@ -96,6 +97,10 @@ export function activityDays(sources: ActivitySources, today: string): ActivityD
 
   for (const date of Object.keys(companion.daily.feelings)) sets.checkin.add(date);
   for (const review of companion.reviews) sets.checkin.add(localDayOf(review.savedAt) || review.weekStart);
+
+  // 21-day habit check-ins count toward the area the habit belongs to.
+  const habitDays = checkInDaysByArea(companion.habitChallenge);
+  for (const area of ["movement", "breathing", "checkin"] as const) for (const date of habitDays[area]) sets[area].add(date);
 
   const result = {} as ActivityDays;
   for (const id of AREA_IDS) result[id] = sorted(sets[id], today);

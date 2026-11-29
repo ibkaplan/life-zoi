@@ -25,7 +25,15 @@ export type Badge = {
 
 export type BadgeStatus = Badge & { earnedOn: string; progress: number };
 
-type Rule = Badge & { check: (days: ActivityDays) => { progress: number; earnedOn: string } };
+/** Records that are not activity days but still earn a badge. */
+export type BadgeExtras = {
+  /** The days each 21-day habit was finished, sorted. */
+  habitFinishes?: readonly string[];
+  /** Check-ins of the 21-day habit under way, for the "x of 21" line. */
+  habitCheckIns?: number;
+};
+
+type Rule = Badge & { check: (days: ActivityDays, extras: BadgeExtras) => { progress: number; earnedOn: string } };
 
 /** The date the n-th distinct day in a sorted list was reached. */
 function nthDay(dates: readonly string[], n: number): { progress: number; earnedOn: string } {
@@ -139,11 +147,23 @@ const TOGETHER: Rule[] = [
   { id: "explorer", group: "together", icon: "🧭", title: msg("Explorer"), text: msg("You tried four different parts of LifeZoi."), goal: 4, check: (days) => areasTried(days, 4) },
   { id: "all-round", group: "together", icon: "🌈", title: msg("All-round care"), text: msg("You tried every part of LifeZoi counted here."), goal: AREA_IDS.length, check: (days) => areasTried(days, AREA_IDS.length) },
   { id: "full-week", group: "together", icon: "📅", title: msg("A full week"), text: msg("Five active days within one week, Monday to Sunday."), goal: 5, check: (days) => fullWeek(days, 5) },
+  {
+    id: "habit-21",
+    group: "together",
+    icon: "🏅",
+    title: msg("21-day habit"),
+    text: msg("You checked in on one habit on 21 days."),
+    goal: 21,
+    check: (_days, extras) => {
+      const finishes = extras.habitFinishes ?? [];
+      return finishes.length > 0 ? { progress: 21, earnedOn: finishes[0] } : { progress: Math.min(20, extras.habitCheckIns ?? 0), earnedOn: "" };
+    },
+  },
 ];
 
 /** Every badge with its earned date ("" when not yet) and progress toward it. */
-export function badgeStatuses(days: ActivityDays): BadgeStatus[] {
-  return [...TOGETHER, ...areaRules()].map(({ check, ...badge }) => ({ ...badge, ...check(days) }));
+export function badgeStatuses(days: ActivityDays, extras: BadgeExtras = {}): BadgeStatus[] {
+  return [...TOGETHER, ...areaRules()].map(({ check, ...badge }) => ({ ...badge, ...check(days, extras) }));
 }
 
 /** Earned badges, newest first. */

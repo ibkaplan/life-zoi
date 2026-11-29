@@ -1,0 +1,318 @@
+/*
+ * 21-day habit challenge. Phone first, large type and tap targets, strong
+ * contrast. Everything is sized in rem so the Large and Extra large text
+ * choices grow it. Progress is 21 calm cells: filled for days checked in,
+ * outlined for days still ahead. Nothing is red, and nothing counts down.
+ */
+
+.hc {
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.hc h1,
+.hc h2,
+.hc p {
+  margin: 0;
+}
+
+.hc-head,
+.hc-run,
+.hc-reward {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.hc-card,
+.hc-dash {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.hc-dash {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242, 182, 93, 0.2), transparent 60%),
+    var(--surface);
+}
+
+.hc-kicker {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-size: 0.95rem;
+}
+
+.hc-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.hc-title-row h2 {
+  overflow-wrap: anywhere;
+}
+
+.hc-icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex: none;
+}
+
+.hc-count {
+  color: var(--deep);
+  font-weight: 650;
+}
+
+.hc-count {
+  font-size: 1.25rem;
+}
+
+.hc-cells {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 2.4rem));
+  gap: 0.4rem;
+}
+
+.hc-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 2px solid var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--deep);
+  background: var(--surface);
+}
+
+.hc-cell[data-done="true"] {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.hc-cell:nth-child(7n) {
+  border-style: dashed;
+}
+
+.hc-cell[data-done="true"]:nth-child(7n) {
+  border-style: solid;
+}
+
+.hc-today {
+  border-radius: 14px;
+  background: var(--lavender);
+  padding: 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hc-actions .btn {
+  min-height: 48px;
+}
+
+.hc-big {
+  font-size: 1.1rem;
+  min-width: min(100%, 14rem);
+}
+
+.hc-text-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  min-height: 44px;
+  font: inherit;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  text-align: left;
+}
+
+.hc-note {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.hc-kind {
+  color: var(--deep);
+  font-weight: 650;
+}
+
+.hc-milestone {
+  border-left: 4px solid var(--gold);
+  padding-left: 0.7rem;
+}
+
+.hc-tiny {
+  color: var(--ink);
+}
+
+.hc-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.2rem;
+}
+
+.hc-link-row a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Reward */
+
+.hc-reward {
+  justify-items: start;
+}
+
+.hc-medal {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.hc-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+/* Choosing a habit */
+
+.hc-choices {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .hc-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hc-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem 0.9rem;
+  cursor: pointer;
+  min-height: 48px;
+  background: var(--surface);
+}
+
+.hc-choice[data-picked="true"] {
+  border-color: var(--primary);
+  background: var(--sky);
+}
+
+.hc-choice:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hc-choice input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.35rem;
+  accent-color: var(--primary);
+  flex: none;
+}
+
+.hc-choice-text {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.hc-choice-title {
+  font-weight: 700;
+}
+
+.hc-own {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.hc-own input {
+  font: inherit;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.hc-own input:focus {
+  border-color: var(--primary);
+}
+
+.hc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Earlier habits */
+
+.hc-past {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hc-past-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+}
+
+.hc-past-item > div {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.hc-past-item[data-done="true"] {
+  background: var(--sky);
+}
+
+.hc-past-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

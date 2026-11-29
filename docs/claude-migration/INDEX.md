@@ -44,6 +44,7 @@ Migration documentation landed in pull request #2 (`c9f003a`) and was refreshed 
 | [BRAIN_QUIZ_DAILY.md](BRAIN_QUIZ_DAILY.md) | Brain & Habit Quiz daily training: fresh five a day in local time, rotation, built Logic/Numbers puzzles, My Brain Journey history and milestones, saved in companion_state |
 | [LIFEZOI_DAILY.md](LIFEZOI_DAILY.md) | LifeZoi Daily: one idea a day from the assessment, optional feeling tap, three separate progress indicators, weekly report |
 | [MINI_COURSES.md](MINI_COURSES.md) | 7-day mini-courses on the dashboard: three courses, one short practice a day, gentle progress with no streaks |
+| [HABIT_CHALLENGE.md](HABIT_CHALLENGE.md) | 21-day habit challenge at `/habit-challenge`: pick one habit, check in on any 21 days, medal and badge at the end, counts toward My Streaks & Achievements, saved in companion_state |
 | [TRAINING_ACADEMY.md](TRAINING_ACADEMY.md) | Training Academy: five personal-growth courses, 50 lessons, practice feedback, achievements, My Growth Journey, academy_state storage, voice |
 | [SITE_ACHIEVEMENTS.md](SITE_ACHIEVEMENTS.md) | My Streaks & Achievements at `/progress/achievements`: site-wide active days, gentle runs, 31 badges, read from existing records with no migration |
 | [TRAINING_ACADEMY_TRANSLATION_REVIEW.md](TRAINING_ACADEMY_TRANSLATION_REVIEW.md) | Training Academy lessons in Russian, Ukrainian, Greek: phrases a native speaker should check |
