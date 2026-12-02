@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import { Award, BookOpenCheck, CalendarCheck, CalendarDays, Clock3, Flame, Headphones, ListChecks, PlayCircle, Sparkles } from "lucide-react";
+import "@/components/imagery/imagery.css";
+import { LzPhoto } from "@/components/imagery/lz-photo";
 import { useT } from "@/components/locale-provider";
 import { LoadingState } from "@/components/sources";
 import { CourseCover, courseStyle } from "@/components/growth-academy/course-cover";
@@ -32,13 +36,22 @@ export function AcademyHome() {
 
   const hero = (
     <section className="ga-hero" aria-labelledby="ga-title">
-      <p className="ga-kicker">{t("Personal Growth & Training Academy")}</p>
-      <h1 id="ga-title">{t("LifeZoi Training Academy")}</h1>
-      <p className="ga-tagline">{t("Grow Your Confidence. Strengthen Your Mind. Develop Your Potential.")}</p>
-      <p className="ga-welcome">
-        {t("Welcome to LifeZoi Training Academy! This is your personal space to learn, practice, grow, and discover new strengths. Take each lesson at your own pace. Every small step brings you closer to becoming the person you want to be.")}
-      </p>
-      <AcademyNote />
+      <div className="ga-hero-text">
+        <p className="ga-kicker">{t("Personal Growth & Training Academy")}</p>
+        <h1 id="ga-title">{t("LifeZoi Training Academy")}</h1>
+        <p className="ga-tagline">{t("Grow Your Confidence. Strengthen Your Mind. Develop Your Potential.")}</p>
+        <p className="ga-welcome">
+          {t("Welcome to LifeZoi Training Academy! This is your personal space to learn, practice, grow, and discover new strengths. Take each lesson at your own pace. Every small step brings you closer to becoming the person you want to be.")}
+        </p>
+        <ul className="ga-hero-facts">
+          <li><BookOpenCheck aria-hidden="true" />{t("{count} lessons", { count: GROWTH_COURSES.reduce((sum, course) => sum + course.lessons.length, 0) })}</li>
+          <li><Headphones aria-hidden="true" />{t("Listening")}</li>
+        </ul>
+      </div>
+      <LzPhoto id="brain-reading" variant="inset" className="ga-hero-photo" />
+      <div className="ga-hero-note">
+        <AcademyNote />
+      </div>
     </section>
   );
 
@@ -68,14 +81,14 @@ export function AcademyHome() {
           <Link href={JOURNEY_PATH}>{t("Open My Growth Journey")}</Link>
         </div>
         <dl className="ga-stats">
-          <Stat label={t("Courses started")} value={summary.coursesStarted} />
-          <Stat label={t("Courses completed")} value={summary.coursesCompleted} />
-          <Stat label={t("Lessons completed")} value={summary.lessonsCompleted} />
-          <Stat label={t("Lessons remaining")} value={summary.lessonsRemaining} />
-          <Stat label={t("Total learning time")} value={formatDuration(t, summary.seconds)} />
-          <Stat label={t("Learning days in a row")} value={summary.streak} />
-          <Stat label={t("Achievements earned")} value={summary.achievements} />
-          <Stat label={t("Last activity")} value={summary.lastOn ? formatDay(summary.lastOn, locale) : t("Not yet")} />
+          <Stat icon={PlayCircle} label={t("Courses started")} value={summary.coursesStarted} />
+          <Stat icon={Award} label={t("Courses completed")} value={summary.coursesCompleted} />
+          <Stat icon={BookOpenCheck} label={t("Lessons completed")} value={summary.lessonsCompleted} />
+          <Stat icon={ListChecks} label={t("Lessons remaining")} value={summary.lessonsRemaining} />
+          <Stat icon={Clock3} label={t("Total learning time")} value={formatDuration(t, summary.seconds)} />
+          <Stat icon={Flame} label={t("Learning days in a row")} value={summary.streak} />
+          <Stat icon={Sparkles} label={t("Achievements earned")} value={summary.achievements} />
+          <Stat icon={CalendarDays} label={t("Last activity")} value={summary.lastOn ? formatDay(summary.lastOn, locale) : t("Not yet")} />
         </dl>
         {summary.continueAt ? (
           <p>
@@ -99,12 +112,16 @@ export function AcademyHome() {
       <section className="stack" aria-labelledby="ga-courses">
         <h2 id="ga-courses">{t("Courses")}</h2>
         <div className="ga-courses">
-          {GROWTH_COURSES.map((course) => {
+          {GROWTH_COURSES.map((course, index) => {
             const progress = courseProgress(state, course);
             const complete = progress.completed === progress.total;
             return (
               <article key={course.id} className="ga-course-card" style={courseStyle(course)} aria-labelledby={`ga-c-${course.id}`}>
-                <CourseCover course={course} />
+                <div className="ga-cover-wrap">
+                  <CourseCover course={course} />
+                  <span className="ga-cover-badge" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  {complete ? <span className="ga-cover-done"><Award aria-hidden="true" />{t("Completed")}</span> : null}
+                </div>
                 <div className="ga-course-body">
                   <h3 id={`ga-c-${course.id}`}>{t(course.title)}</h3>
                   <p>{t(course.description)}</p>
@@ -130,7 +147,7 @@ export function AcademyHome() {
       </section>
 
       <section className="ga-card ga-challenge" aria-labelledby="ga-challenge">
-        <p className="ga-kicker">{t("Optional")}</p>
+        <p className="ga-kicker ga-kicker-icon"><CalendarCheck aria-hidden="true" />{t("Optional")}</p>
         <h2 id="ga-challenge">{t("Daily Growth Challenge")}</h2>
         <p className="ga-challenge-text">{t(doneToday?.text ?? challenge.text)}</p>
         {doneToday ? (
@@ -157,7 +174,7 @@ export function AcademyHome() {
       </section>
 
       <section className="ga-card" aria-labelledby="ga-voice">
-        <h2 id="ga-voice">{t("Listening")}</h2>
+        <h2 id="ga-voice" className="ga-h-icon"><Headphones aria-hidden="true" />{t("Listening")}</h2>
         <p>{t("Every lesson has a Listen button for each part, using the same LifeZoi voice as the rest of the app. You can pause, resume, and replay. Turn it off to simply read.")}</p>
         <VoiceToggle />
       </section>
@@ -167,9 +184,10 @@ export function AcademyHome() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string | number }) {
+function Stat({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string | number }) {
   return (
     <div className="ga-stat">
+      <Icon className="ga-stat-icon" aria-hidden="true" />
       <dt>{label}</dt>
       <dd>{value}</dd>
     </div>

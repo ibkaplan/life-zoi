@@ -657,3 +657,243 @@
     break-inside: avoid;
   }
 }
+
+/* ---------- 2026-12 redesign, stage 4c: photo-led hero, icon stats, premium course cards ---------- */
+.ga-hero {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  background:
+    radial-gradient(circle at 96% 4%, rgba(242, 182, 93, 0.2), transparent 40%),
+    linear-gradient(135deg, var(--surface-tint), var(--surface) 60%, var(--sage-tint));
+  border-color: var(--card-line, var(--line));
+  border-radius: var(--radius-lg);
+}
+
+.ga-hero-text {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ga-hero-photo.lz-photo-inset {
+  width: 100%;
+  height: 13rem;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: var(--radius-lg);
+}
+
+.ga-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ga-hero-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--card-line, var(--line));
+  font-weight: 700;
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.ga-hero-facts svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--teal);
+}
+
+@media (min-width: 900px) {
+  .ga-hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .ga-hero-photo.lz-photo-inset {
+    height: 100%;
+    min-height: 17rem;
+  }
+
+  .ga-hero-note {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Journey numbers: a quiet tile with a coloured icon. */
+.ga-stat {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--card-line, var(--line));
+  border-radius: var(--radius);
+  padding: 0.85rem 0.95rem 0.85rem 3.4rem;
+  min-height: 4.6rem;
+  align-content: center;
+}
+
+.ga-stat-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0.35rem;
+  border-radius: 50%;
+  background: var(--surface-tint);
+  color: var(--primary);
+}
+
+.ga-stat:nth-child(4n + 2) .ga-stat-icon { background: var(--sage-tint); color: var(--teal); }
+.ga-stat:nth-child(4n + 3) .ga-stat-icon { background: var(--gold-tint); color: var(--gold-ink); }
+
+/* Course cards: a cover with a course number, a lift on hover. */
+.ga-course-card {
+  border-color: var(--card-line, var(--line));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.ga-course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ga-cover-wrap {
+  position: relative;
+}
+
+.ga-cover-wrap .ga-cover {
+  aspect-ratio: 16 / 8;
+}
+
+.ga-cover-badge {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.ga-cover-done {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.ga-cover-done svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.ga-course-body {
+  padding: 1.15rem 1.3rem 1.35rem;
+  gap: 0.7rem;
+}
+
+.ga-course-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.ga-course-body > p {
+  color: var(--muted);
+}
+
+.ga-meta li {
+  background: var(--surface-2);
+  border: 1px solid var(--card-line, var(--line));
+}
+
+.ga-meta li:first-child {
+  background: var(--ga-c2);
+  border-color: transparent;
+}
+
+@media (min-width: 1100px) {
+  /* Five courses: two wide cards, then three. */
+  .ga-courses {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ga-course-card {
+    grid-column: span 2;
+  }
+
+  .ga-course-card:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .ga-course-card:nth-child(-n + 2) .ga-cover {
+    aspect-ratio: 16 / 6;
+  }
+}
+
+.ga-kicker-icon,
+.ga-h-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ga-kicker-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ga-h-icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-course-card,
+  .ga-course-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+.ga-course-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.ga-course-body > .ga-row:last-child {
+  margin-top: auto;
+  padding-top: 0.3rem;
+}
+
+@media (max-width: 899px) {
+  .ga-hero-photo.lz-photo-inset {
+    order: -1;
+    height: 11rem;
+  }
+}

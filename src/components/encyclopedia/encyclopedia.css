@@ -322,3 +322,27 @@
 @media (prefers-reduced-motion: reduce) {
   .ency * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* ---------- 2026-12 redesign, stage 4c: editorial encyclopedia ---------- */
+.ency-hero {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  border-radius: var(--radius-lg);
+  border-color: var(--card-line, var(--line));
+  box-shadow: var(--shadow-sm);
+}
+.ency-hero-photo.lz-photo-inset { width: 100%; height: 100%; min-height: 15rem; max-height: none; aspect-ratio: auto; border-radius: var(--radius-lg); }
+.ency-card { border-radius: var(--radius-lg); border-color: var(--card-line, var(--line)); box-shadow: var(--shadow-sm); transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.ency-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.ency-card-art { background: linear-gradient(160deg, var(--surface-tint), var(--sage-tint)); }
+.ency-card-body { gap: 0.6rem; padding: 1.15rem 1.3rem 1.3rem; }
+.ency-card-body h3 { font-family: var(--font-display); font-size: 1.22rem; line-height: 1.3; }
+.ency-card-body > p { color: var(--muted); }
+.ency-card-meta { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--text-sm); }
+.ency-entry, .ency-cat { border-radius: var(--radius-lg); }
+@media (max-width: 760px) {
+  .ency-hero { grid-template-columns: minmax(0, 1fr); }
+  .ency-hero-photo.lz-photo-inset { order: -1; min-height: 0; height: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ency-card, .ency-card:hover { transition: none; transform: none; }
+}

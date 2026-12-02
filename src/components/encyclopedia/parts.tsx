@@ -139,11 +139,11 @@ export function ArticleCard({ article, onOpen, compact = false }: { article: Art
         <h3 lang="en">{article.title}</h3>
         <p lang="en">{article.easySummary}</p>
         {onOpen ? (
-          <button className="btn btn-primary" type="button" onClick={() => onOpen(article.slug)}>
+          <button className="btn btn-secondary" type="button" onClick={() => onOpen(article.slug)}>
             {t("Read Full Article")}
           </button>
         ) : (
-          <Link className="btn btn-primary" href={`/encyclopedia/articles/${article.slug}`}>
+          <Link className="btn btn-secondary" href={`/encyclopedia/articles/${article.slug}`}>
             {t("Read Full Article")}
           </Link>
         )}
