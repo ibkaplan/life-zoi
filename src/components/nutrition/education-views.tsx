@@ -67,6 +67,7 @@ function Photo({ card, wide = false }: { card: { image: string; alt: string; wid
         alt={t(card.alt)}
         width={card.width ?? (wide ? 1152 : 1024)}
         height={card.height ?? (wide ? 864 : 1024)}
+        sizes="(min-width: 720px) 50vw, 100vw"
       />
     </div>
   );

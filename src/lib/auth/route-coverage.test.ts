@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PUBLIC_APIS, PUBLIC_PAGE_PREFIXES, PUBLIC_PAGES, PUBLIC_PREFIXES } from "@/lib/auth/public-paths";
@@ -70,9 +70,42 @@ describe("every page and API is members-only unless it is on the public list", (
     }
   });
 
-  it("matches the proxy on every page and API, leaving out only build files and landing images", () => {
+  it("matches the proxy on every page and API, leaving out only build files, public images, and install files", () => {
     const proxy = readFileSync(join(process.cwd(), "src", "proxy.ts"), "utf8");
     expect(proxy).toContain("export async function proxy");
-    expect(proxy).toContain('"/((?!_next/static|_next/image|__nextjs|icon\\\\.svg|favicon\\\\.ico|home/).*)"');
+    expect(proxy).toContain(
+      '"/((?!_next/static|_next/image|__nextjs|icon\\\\.svg|favicon\\\\.ico|home/|icons/|pages/|imagery/|nutrition/|voice/|sw\\\\.js$|manifest\\\\.webmanifest$|offline\\\\.html$).*)"',
+    );
+  });
+
+  it("has no page under a folder the proxy skips", () => {
+    const skipped = ["home", "icons", "pages", "imagery", "nutrition", "voice"];
+    const app = join(process.cwd(), "src", "app");
+    const groups = readdirSync(app, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name.startsWith("("))
+      .map((entry) => join(app, entry.name));
+    for (const dir of [app, ...groups]) {
+      for (const name of skipped) {
+        // "/home" itself is the members' home page; only "/home/..." is skipped, and it has no sub-pages.
+        const top = join(dir, name);
+        if (!existsSync(top)) continue;
+        expect(name, top).toBe("home");
+        const nested = readdirSync(top, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+        expect(nested.map((entry) => entry.name), top).toEqual([]);
+      }
+    }
+  });
+
+  it("keeps the proxy on members-only files and every page or API", () => {
+    const proxy = readFileSync(join(process.cwd(), "src", "proxy.ts"), "utf8");
+    const source = /"(\/\(\(\?!.*\)\.\*\))"/.exec(proxy)?.[1];
+    expect(source).toBeTruthy();
+    const matcher = new RegExp(`^${source!.replace(/\\\\/g, "\\")}$`);
+    for (const path of ["/", "/home", "/dashboard", "/api/account", "/library/pdfs/guide.pdf", "/audio/library/a.mp3", "/sign-in", "/robots.txt"]) {
+      expect(matcher.test(path), path).toBe(true);
+    }
+    for (const path of ["/nutrition/oats.jpg", "/pages/nature.webp", "/imagery/sleep.webp", "/icons/icon-192.png", "/voice/piper-worker.js", "/sw.js", "/manifest.webmanifest", "/offline.html"]) {
+      expect(matcher.test(path), path).toBe(false);
+    }
   });
 });

@@ -71,7 +71,9 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except Next's own build files, the tab icon, and the landing-page images.
-    "/((?!_next/static|_next/image|__nextjs|icon\\.svg|favicon\\.ico|home/).*)",
+    // Everything except Next's own build files, the tab icon, the public photo and icon
+    // folders (PUBLIC_ASSET_PREFIXES), and the install files. Skipping them saves a proxy run
+    // per file and lets browsers cache them. /library/ and /audio/ still go through the gate.
+    "/((?!_next/static|_next/image|__nextjs|icon\\.svg|favicon\\.ico|home/|icons/|pages/|imagery/|nutrition/|voice/|sw\\.js$|manifest\\.webmanifest$|offline\\.html$).*)",
   ],
 };
