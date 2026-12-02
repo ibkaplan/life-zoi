@@ -235,7 +235,7 @@ function Visual({ item }: { item: FoodVisual }) {
     <div>
       {item.image ? (
         <div className="nz-photoFrame">
-          <Image src={item.image} alt={t(item.alt)} width={1024} height={768} />
+          <Image src={item.image} alt={t(item.alt)} width={1024} height={768} sizes="(min-width: 720px) 50vw, 100vw" />
         </div>
       ) : item.draw ? (
         <FoodDraw kind={item.draw} label={t(item.alt)} />

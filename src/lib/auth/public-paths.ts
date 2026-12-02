@@ -31,8 +31,13 @@ export const PUBLIC_APIS = [
  */
 export const PUBLIC_PREFIXES = ["/free"] as const;
 
-/** Images the public landing page shows, and the installable-app icons. */
-export const PUBLIC_ASSET_PREFIXES = ["/home/", "/icons/"] as const;
+/**
+ * Folders in public/ that hold only stock photos, icons, or the voice worker: nothing
+ * personal. The proxy skips them (see the matcher in src/proxy.ts) so browsers can
+ * cache them (docs/claude-migration/CDN_USAGE.md). /library/ and /audio/ are not here:
+ * the exercise PDFs and audio stay members-only (owner decision, 2026-12-02).
+ */
+export const PUBLIC_ASSET_PREFIXES = ["/home/", "/icons/", "/pages/", "/imagery/", "/nutrition/", "/voice/"] as const;
 
 /**
  * Files a phone fetches to install lifeZoi as an app. The browser asks for the manifest
