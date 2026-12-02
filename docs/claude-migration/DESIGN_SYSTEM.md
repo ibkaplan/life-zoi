@@ -29,6 +29,12 @@ The owner asked for a premium, modern wellness look (60% luxury wellness, 30% he
 - The "Listen to this page" control on every page is a slim row instead of a lavender box.
 - New strings are under `dashboard` in all four message files (`helloMorning` and the rest, `journeyLine`, `assistantArea`, `today*`). The UK, RU, and EL text was written by Claude and still needs a native speaker's read.
 
+**Stage 4 (internal pages).**
+
+- Page banners are now light and editorial instead of large purple-to-teal gradients with white text. This covers `.lz-hello` (My Day, My Music, Breathe for Life, the Wellness Library, games, books, food, the weekly view), `.hero-panel` (Brain & Habit Quiz, Health Library, Focus), the Wellness Assistant header, and the Movement studio banners. Each one is a white card with a soft lavender and sage wash (warm gold for Daily Movement, teal for Focus and Chair Yoga), with plum headings, teal kickers, muted text, and the standard buttons. The rules are in the "stage 4" block of `globals.css`, scoped to `.app-main` so the public pages are untouched.
+- Checked with a Playwright contrast scan of every text element inside those banners on 15 members' pages: every one is WCAG AA or better (the old white text is gone).
+- Fixed an older React warning on every members' page: the wide section row and the phone section list shared one key.
+
 Later stages ( Home and Dashboard, internal pages, phones, accessibility and languages, full test) are listed in the Stage 0 plan and add to this section as they land.
 
 ## Before the 2026-12 redesign
