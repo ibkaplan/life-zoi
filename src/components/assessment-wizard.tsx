@@ -311,6 +311,17 @@ export function AssessmentWizard() {
         >
           <span style={{ width: `${((session.draftStep + 1) / STEP_IDS.length) * 100}%` }} />
         </div>
+        <ol className="qz-steps" aria-label={t("Assessment progress")}>
+          {STEP_IDS.map((id, index) => {
+            const state = index < session.draftStep ? "done" : index === session.draftStep ? "current" : "next";
+            return (
+              <li key={id} className={`qz-step qz-step-${state}`} aria-current={state === "current" ? "step" : undefined}>
+                <span className="qz-step-num" aria-hidden="true">{state === "done" ? "✓" : index + 1}</span>
+                <span className="qz-step-name">{t(stepCopy[id].title)}</span>
+              </li>
+            );
+          })}
+        </ol>
       </div>
       {sample ? (
         <p className="banner banner-sample">

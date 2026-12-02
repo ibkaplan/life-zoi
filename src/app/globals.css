@@ -4541,3 +4541,39 @@ input:not([type]), input[type="text"], input[type="number"], input[type="date"],
 .lzd-big-icon { width: 3rem; height: 3rem; font-size: 1.6rem; background: var(--surface-tint); color: var(--royal); }
 .lzd-big-advice .lzd-big-icon { background: #E3F1EE; color: var(--teal); }
 .lzd-big-progress .lzd-big-icon { background: #E5F0F9; color: #1D5C8C; }
+
+/* ---------- 2026-12 redesign, stage 4d: a visible "speaking" state on the voice bar ---------- */
+.voice-bar {
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.voice-bar-active {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px var(--sage-tint), var(--shadow-sm);
+}
+
+.voice-bar-active .voice-play {
+  position: relative;
+}
+
+.voice-bar-active .voice-play::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--surface);
+  animation: lz-voice-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes lz-voice-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-bar-active .voice-play::after { animation: none; }
+}
