@@ -41,7 +41,7 @@
   right: calc(var(--vc-right) + 68px);
   bottom: calc(var(--vc-bottom) + 16px);
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
@@ -70,7 +70,7 @@
   display: grid;
   gap: 0.65rem;
   padding: 1rem 1.1rem;
-  border-radius: 22px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
@@ -87,12 +87,12 @@
 .vc-kicker { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .vc-who { display: block; font-size: 0.95rem; font-weight: 700; color: var(--royal); }
 .vc-panel-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
-.vc-heard { padding: 0.5rem 0.75rem; border-radius: 14px; background: var(--sky); }
-.vc-reply { padding: 0.5rem 0.75rem; border-radius: 14px; background: #eef7f5; }
+.vc-heard { padding: 0.5rem 0.75rem; border-radius: var(--radius); background: var(--sky); }
+.vc-reply { padding: 0.5rem 0.75rem; border-radius: var(--radius); background: #eef7f5; }
 .vc-crisis { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
-.vc-consent { padding: 0.75rem; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.vc-consent { padding: 0.75rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
 
-.vc-pill { display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--lavender); font-weight: 700; font-size: 0.95rem; }
+.vc-pill { display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.2rem 0.65rem; border-radius: var(--radius-pill); background: var(--lavender); font-weight: 700; font-size: 0.95rem; }
 .vc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--royal); }
 .vc-pill[data-status="listening"] .vc-dot { background: #b9433a; animation: vc-blink 1s ease-in-out infinite; }
 .vc-pill[data-status="speaking"] .vc-dot { background: var(--teal); }

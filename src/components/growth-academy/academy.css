@@ -105,7 +105,7 @@
 }
 
 .ga-stat {
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--sky);
   padding: 0.7rem 0.85rem;
   display: grid;
@@ -188,7 +188,7 @@
 .ga-meta li {
   font-size: 0.95rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.15rem 0.65rem;
   background: var(--ga-c2);
   color: var(--ink);
@@ -211,7 +211,7 @@
 
 .ga-bar {
   height: 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--ga-c2);
   overflow: hidden;
   border: 1px solid var(--line);
@@ -220,7 +220,7 @@
 .ga-bar > span {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(90deg, var(--ga-c1), color-mix(in srgb, var(--ga-c1) 70%, #fff));
   transition: width 0.4s ease;
 }
@@ -232,7 +232,7 @@
   gap: 0.3rem;
   font-size: 0.95rem;
   font-weight: 800;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.15rem 0.65rem;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -263,7 +263,7 @@
 
 .ga-lesson-item {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--surface);
   padding: 0.85rem 1rem;
   display: grid;
@@ -280,7 +280,7 @@
 .ga-num {
   width: 2.2rem;
   height: 2.2rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -325,7 +325,7 @@
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.35rem 0.8rem;
   font: inherit;
   font-size: 0.95rem;
@@ -381,7 +381,7 @@
   border: 1px solid #f0d7a0;
   background: #fff8e8;
   color: #4d3600;
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 0.8rem 1rem;
   font-size: 1rem;
 }
@@ -400,7 +400,7 @@
   font: inherit;
   width: 100%;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 0.6rem 0.75rem;
   background: var(--surface);
   color: var(--ink);
@@ -421,7 +421,7 @@
   text-align: left;
   font: inherit;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   padding: 0.65rem 0.85rem;
   color: var(--ink);
@@ -443,7 +443,7 @@
 .ga-feedback {
   border: 1px solid #b9dccd;
   background: #eef8f3;
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 0.85rem 1rem;
   display: grid;
   gap: 0.5rem;
@@ -521,7 +521,7 @@
 
 .ga-award {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 0.75rem 0.9rem;
   background: var(--surface);
   display: grid;
@@ -556,7 +556,7 @@
   margin-inline: auto;
   max-width: 30rem;
   z-index: 60;
-  border-radius: 16px;
+  border-radius: var(--radius);
   padding: 0.85rem 1rem;
   background: var(--ink);
   color: #fff;
@@ -571,7 +571,7 @@
   color: inherit;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.3rem 0.75rem;
   font: inherit;
   cursor: pointer;
@@ -604,7 +604,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   background: var(--sky);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 0.5rem 0.7rem;
 }
 
@@ -623,7 +623,7 @@
 /* Completion summary: prints cleanly on one page where possible. */
 .ga-certificate {
   border: 3px double var(--ga-c1);
-  border-radius: 18px;
+  border-radius: var(--radius);
   padding: clamp(1.25rem, 4vw, 2.5rem);
   background: var(--surface);
   display: grid;

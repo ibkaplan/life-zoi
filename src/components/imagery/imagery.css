@@ -7,8 +7,8 @@
   position: relative;
   margin: 0;
   overflow: hidden;
-  border-radius: 20px;
-  background: var(--lavender, #EFE5FA);
+  border-radius: var(--radius);
+  background: var(--lavender, var(--lavender));
 }
 .lz-photo img {
   display: block;
@@ -22,7 +22,7 @@
   bottom: 0.45rem;
   max-width: calc(100% - 1rem);
   padding: 0.12rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(23, 20, 46, 0.55);
   font-size: 0.8rem;
   line-height: 1.4;
@@ -134,7 +134,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-radius: 20px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #ffffff;
   border: 1px solid #E6DAF7;
@@ -160,25 +160,25 @@
   place-items: center;
   width: 2.4rem;
   height: 2.4rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--topic-soft, #F3ECFB);
-  color: var(--topic-ink, #52288A);
+  color: var(--topic-ink, var(--deep));
   border: 2px solid #ffffff;
   box-shadow: 0 4px 12px rgba(23, 37, 84, 0.12);
 }
 .lz-glyph { width: 1.35rem; height: 1.35rem; }
 
 .lz-topic-body { position: relative; display: grid; gap: 0.25rem; padding: 1.4rem 0.85rem 0.9rem; }
-.lz-topic-title { font-weight: 750; font-size: 1.08rem; color: var(--topic-ink, #52288A); line-height: 1.25; }
+.lz-topic-title { font-weight: 750; font-size: 1.08rem; color: var(--topic-ink, var(--deep)); line-height: 1.25; }
 .lz-topic-text { font-size: 0.98rem; color: var(--muted); line-height: 1.4; }
 @media (max-width: 420px) { .lz-topic-text { font-size: 0.95rem; } }
 
 .lz-topic-energy { --topic-soft: #FDF1DC; --topic-ink: #8A5A0B; }
 .lz-topic-nutrition { --topic-soft: #E8F1EA; --topic-ink: #2F5A44; }
-.lz-topic-movement { --topic-soft: #F1E8FC; --topic-ink: #52288A; }
+.lz-topic-movement { --topic-soft: #F1E8FC; --topic-ink: var(--deep); }
 .lz-topic-sleep { --topic-soft: #ECE9FA; --topic-ink: #3F3486; }
 .lz-topic-brain { --topic-soft: #F6E9F7; --topic-ink: #6D2F7A; }
-.lz-topic-heart { --topic-soft: #E3F2EF; --topic-ink: #1E625C; }
+.lz-topic-heart { --topic-soft: #E3F2EF; --topic-ink: var(--teal); }
 .lz-topic-longevity { --topic-soft: #FBF3E2; --topic-ink: #6A4A0E; }
 
 .lz-topics-credits { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }

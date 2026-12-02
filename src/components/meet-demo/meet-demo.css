@@ -21,7 +21,7 @@
   margin: 0;
   padding: 0.7rem 0.95rem;
   border-left: 4px solid var(--teal-brand);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--lavender);
   color: var(--ink);
   font-size: 0.98rem;
@@ -34,11 +34,11 @@
   justify-items: center;
   gap: 1rem;
   padding: 2rem 1.25rem 1.5rem;
-  border-radius: 28px;
+  border-radius: var(--radius-lg);
   color: #fff;
   background:
     radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
-    linear-gradient(150deg, #4A2380 0%, #6A3DA8 50%, #1B5E58 100%);
+    linear-gradient(150deg, var(--heading) 0%, var(--royal) 50%, var(--teal) 100%);
   box-shadow: 0 18px 44px rgba(74, 35, 128, 0.28);
   overflow: hidden;
   min-width: 0;
@@ -53,8 +53,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 32% 28%, #fff 0%, #E9DDFB 30%, #B98EE5 100%);
-  color: #4A2380;
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #E9DDFB 30%, var(--lavender-brand) 100%);
+  color: var(--heading);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 10px 30px rgba(0, 0, 0, 0.25);
   animation: md-breathe 5s ease-in-out infinite;
 }
@@ -71,7 +71,7 @@
 .md-listening .md-ring { border-color: rgba(242, 182, 93, 0.7); }
 
 .md-bars { display: flex; align-items: center; gap: 4px; height: 36px; }
-.md-bars i { display: block; width: 6px; height: 10px; border-radius: 3px; background: #4A2380; }
+.md-bars i { display: block; width: 6px; height: 10px; border-radius: 3px; background: var(--heading); }
 .md-speaking .md-bars i { animation: md-bar 0.9s ease-in-out infinite; }
 .md-speaking .md-bars i:nth-child(2) { animation-delay: 0.15s; }
 .md-speaking .md-bars i:nth-child(3) { animation-delay: 0.3s; }
@@ -87,11 +87,11 @@
   align-content: center;
   gap: 0.35rem;
   padding: 1rem 1.15rem;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: rgba(15, 10, 40, 0.32);
   text-align: center;
 }
-.md-caption-who { font-size: 0.95rem; font-weight: 700; color: #F2B65D; }
+.md-caption-who { font-size: 0.95rem; font-weight: 700; color: var(--gold); }
 .md-caption-text { hyphens: manual; font-size: clamp(1.1rem, 1rem + 0.6vw, 1.35rem); line-height: 1.45; color: #fff; overflow-wrap: anywhere; }
 .md-caption-wait { color: #E4D8F8; font-style: italic; }
 
@@ -99,7 +99,7 @@
 .md-btn {
   min-height: 52px;
   padding: 0.7rem 1.3rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 2px solid rgba(255, 255, 255, 0.55);
   background: transparent;
   color: #fff;
@@ -109,16 +109,16 @@
   cursor: pointer;
 }
 .md-btn:hover { background: rgba(255, 255, 255, 0.12); }
-.md-btn-main { background: #F9F7F2; border-color: #F9F7F2; color: #4A2380; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+.md-btn-main { background: #F9F7F2; border-color: #F9F7F2; color: var(--heading); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
 .md-btn-main:hover { background: #fff; }
-.md-btn:focus-visible, .md-toggle input:focus-visible { outline: 3px solid #F2B65D; outline-offset: 3px; }
+.md-btn:focus-visible, .md-toggle input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .md-toggle { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.98rem; color: #F3ECFB; cursor: pointer; }
-.md-toggle input { width: 20px; height: 20px; accent-color: #F2B65D; }
+.md-toggle input { width: 20px; height: 20px; accent-color: var(--gold); }
 
 .md-progress { width: 100%; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
-.md-progress span { display: block; height: 100%; background: #F2B65D; transition: width 0.4s ease; }
+.md-progress span { display: block; height: 100%; background: var(--gold); transition: width 0.4s ease; }
 .md-count { margin: -0.5rem 0 0; font-size: 0.95rem; color: #E4D8F8; }
-.md-note { margin: 0; font-size: 0.98rem; color: #fff; background: rgba(0, 0, 0, 0.2); padding: 0.5rem 0.8rem; border-radius: 10px; text-align: center; }
+.md-note { margin: 0; font-size: 0.98rem; color: #fff; background: rgba(0, 0, 0, 0.2); padding: 0.5rem 0.8rem; border-radius: var(--radius-sm); text-align: center; }
 
 /* The conversation so far. */
 .md-chat { padding: 1rem; }
@@ -134,7 +134,7 @@
 .md-bubble {
   max-width: min(88%, 38rem);
   padding: 0.75rem 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius);
   display: grid;
   gap: 0.3rem;
   animation: md-in 0.35s ease-out;
@@ -149,7 +149,7 @@
   justify-self: start;
   margin-top: 0.2rem;
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   border: 1px solid var(--line);
   font-size: 0.95rem;

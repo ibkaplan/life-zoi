@@ -1,5 +1,20 @@
 # Design system: colours, type, and the desktop menu
 
+## 2026-12 redesign (owner brief, approved 2026-12-02)
+
+The owner asked for a premium, modern wellness look (60% luxury wellness, 30% health technology, 10% nature) built in seven stages. Approved choices: keep the brand palette (Royal Purple #6A3DA8, Lavender #B98EE5, Ivory #F9F7F2; Teal #2F8F83, Sage #A8BFAE, Sunrise Gold #F2B65D), Manrope headings with Inter body text in all four languages, a left sidebar on desktop, Lucide as the one icon set, and new photos only with a verified free licence and a credit.
+
+**Stage 1 (global design system).**
+
+- Fonts: Manrope (headings) and Inter (body) through `next/font`, Latin, Cyrillic, and Greek subsets. Fraunces and Noto Serif are no longer loaded, and the `:lang()` font switch is gone.
+- Tokens in `:root` of `src/app/globals.css`: spacing `--space-1` to `--space-10` (4px grid), type `--text-xs` to `--text-3xl` (body 1.125rem), corners `--radius-sm` 10px, `--radius` 16px, `--radius-lg` 24px, `--radius-pill`, shadows `--shadow-sm`, `--shadow`, `--shadow-lg`, control heights `--control-h` and `--control-h-lg`, and quiet surfaces `--surface-2`, `--surface-tint`, `--sage-tint`, `--gold-tint`, `--line-soft`.
+- Feature stylesheets now use the colour tokens instead of repeating the brand hex values, and every corner uses one of the four radius tokens. `--ivory`, `--sky`, and `--line` are left as literal values where they were, because the Calm Blue and Soft Rose backgrounds redefine those three and cards must not change colour with the backdrop.
+- Old teal text values #23706A and #1E625C now use `--teal` (#1B5E58), which has more contrast.
+
+Later stages (components and sidebar, Home and Dashboard, internal pages, phones, accessibility and languages, full test) are listed in the Stage 0 plan and add to this section as they land.
+
+## Before the 2026-12 redesign
+
 Owner request, 2026-11-25: keep the warm light look (ivory, Royal Purple, teal, navy, serif headings, large text, big phone buttons) but make it calmer and easier to read for younger and older members alike.
 
 ## Rules
@@ -7,7 +22,7 @@ Owner request, 2026-11-25: keep the warm light look (ivory, Royal Purple, teal, 
 - **Two accents.** Deep plum `--heading` (#4A2380) for every h1 and h2, and teal `--teal` (#1B5E58) for small labels (kickers), links, and the short brand lines. Royal Purple `--royal` stays for primary buttons, the logo, borders, and the current menu item. Gold is decoration only, never small text (`--gold-ink` #7A4F0B if gold text is ever needed).
 - **Text colours.** Body text is navy `--ink` (#172554). Secondary paragraphs use `--muted` (#2E3A66, was #3E4E80): at least 9:1 on the Ivory, Calm Blue and Soft Rose backgrounds and 7.7:1 on lavender panels.
 - **Banners.** Dark banners use one gradient (plum → Royal Purple → teal) with white text. Headings and kickers inside `.hero-panel` are white.
-- **Fonts.** Fraunces for English headings, Noto Serif (not Noto Serif Display) for Russian, Ukrainian, and Greek headings, Source Sans 3 for everything else. The handwritten Caveat script is no longer loaded; `.script` / `.brand-line` lines are plain teal text.
+- **Fonts (replaced in Stage 1 of the 2026-12 redesign).** Fraunces for English headings, Noto Serif (not Noto Serif Display) for Russian, Ukrainian, and Greek headings, Source Sans 3 for everything else. The handwritten Caveat script is no longer loaded; `.script` / `.brand-line` lines are plain teal text.
 - **Capitals.** Only the small kicker labels are set in capitals, by CSS. Titles, buttons, and slogans are written in normal case in all four languages (English source text and the RU/UK/EL catalogues were changed together). The branded Health Library PDFs keep their printed capitals.
 - **Size floor.** No reading text below 0.95rem (15.2px). The only smaller items are the language code badge and the photo credit on a photo.
 - **Desktop menu.** All eleven sections fit on one line from 1000px up in every language, using `messages.sectionsShort` (for example "Food", "Library", "Reviews", "Profile"). The full name is the link's tooltip and is still used in the phone menu, the section row, page titles, and the footer.

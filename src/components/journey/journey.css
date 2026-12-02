@@ -143,7 +143,7 @@
 
 .jr-facts > div {
   padding: 0.9rem 1rem;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--sky);
   border: 1px solid var(--line);
 }
@@ -163,7 +163,7 @@
 /* What the answers show */
 .jr-group {
   padding: 1rem 1.1rem;
-  border-radius: 14px;
+  border-radius: var(--radius);
   border-left: 6px solid var(--line);
   background: var(--ivory);
 }
@@ -211,7 +211,7 @@
 
 .jr-chips li {
   padding: 0.5rem 0.95rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--lavender);
   color: var(--deep);
   font-weight: 600;

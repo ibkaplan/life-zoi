@@ -173,7 +173,7 @@
   text-align: left;
   min-height: 5.25rem;
   padding: 1rem 1.25rem;
-  border-radius: 20px;
+  border-radius: var(--radius);
   border: 2px solid transparent;
   color: #fff;
   font: inherit;
@@ -267,7 +267,7 @@
   gap: 0.75rem;
   min-height: 4.25rem;
   padding: 0.75rem 1.25rem;
-  border-radius: 18px;
+  border-radius: var(--radius);
   border: 2px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -322,7 +322,7 @@
   display: grid;
   gap: 0.6rem;
   padding: 1rem;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--sky);
 }
 
@@ -345,7 +345,7 @@
   align-items: start;
   padding: 0.9rem;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 
 .lzd-more-item h4 {
@@ -402,7 +402,7 @@
 .lzd-note {
   margin: 0;
   padding: 0.9rem 1.1rem;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--sky);
   color: var(--ink);
 }
@@ -472,7 +472,7 @@
 
 .lzd-chips li {
   padding: 0.35rem 0.85rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--lavender);
   color: var(--deep);
   font-weight: 700;

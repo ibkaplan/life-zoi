@@ -18,7 +18,7 @@
 .qz-instructions {
   background: var(--sky);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 0.8rem 1rem;
   font-size: 1.05rem;
   color: var(--ink);
@@ -55,7 +55,7 @@
   color: var(--ink);
   background: var(--qz-input-bg);
   border: 2px solid var(--qz-border);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   box-shadow: inset 0 2px 4px rgba(82, 40, 138, 0.1);
   caret-color: var(--royal);
   cursor: text;
@@ -69,9 +69,9 @@
 .qz .qz-input:hover { border-color: var(--royal); background: #f3ebfd; }
 .qz .qz-input:focus,
 .qz .qz-input:focus-visible {
-  outline: 3px solid #6a3da8;
+  outline: 3px solid var(--royal);
   outline-offset: 0;
-  border-color: #6a3da8;
+  border-color: var(--royal);
   background: #ffffff;
   box-shadow: 0 0 0 7px rgba(106, 61, 168, 0.2);
 }
@@ -84,7 +84,7 @@
   position: absolute;
   right: 0.5rem;
   padding: 0.25rem 0.6rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--sky);
   color: var(--deep);
   font-weight: 700;
@@ -108,7 +108,7 @@
   padding: 0.75rem 1rem;
   background: #ffffff;
   border: 2px solid var(--qz-border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   color: var(--ink);
   font-size: 1.15rem;
   line-height: 1.35;
@@ -180,14 +180,14 @@
 .qz-group.qz-invalid {
   padding: 0.9rem;
   border: 2px solid var(--danger);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--danger-bg);
 }
 
 .qz-summary {
   border: 2px solid var(--danger);
   background: var(--danger-bg);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 1rem 1.1rem;
   color: var(--danger);
 }

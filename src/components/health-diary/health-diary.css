@@ -3,7 +3,7 @@
 .hd-page input[type="time"] {
   width: 100%;
   min-height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: white;
   color: var(--ink);
@@ -15,7 +15,7 @@
   border: 2px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.55rem 1.05rem;
   font-weight: 650;
   font-size: 1rem;
@@ -35,7 +35,7 @@
 .hd-badges { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
 .hd-badge {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0.2rem 0.7rem;
   font-weight: 650;
   font-size: 0.95rem;
@@ -51,7 +51,7 @@
   border: 2px solid #efc9bb;
   background: var(--danger-bg);
   color: var(--ink);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 0.85rem 1rem;
 }
 .hd-safety p { margin: 0.35rem 0 0; }
@@ -81,7 +81,7 @@
 .hd-key svg circle, .hd-key svg rect { fill: var(--hd-color); }
 .hd-history td { vertical-align: top; }
 .hd-summary { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-.hd-summary li { border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; background: var(--surface); }
+.hd-summary li { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.9rem; background: var(--surface); }
 .hd-summary dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; margin: 0.35rem 0 0; }
 .hd-summary dt { color: var(--muted); }
 .hd-summary dd { margin: 0; font-weight: 650; }

@@ -9,7 +9,7 @@
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-.install-hint-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; }
+.install-hint-icon { flex: none; width: 44px; height: 44px; border-radius: var(--radius-sm); }
 .install-hint-text { flex: 1 1 auto; min-width: 0; }
 .install-hint-text p { margin: 0; color: var(--muted); }
 .install-hint-text .install-hint-title { color: var(--heading); font-weight: 700; }
