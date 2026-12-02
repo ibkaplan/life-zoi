@@ -3,6 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import {
+  Apple,
+  Brain,
+  ChevronDown,
+  Footprints,
+  HeartPulse,
+  House,
+  LayoutDashboard,
+  LibraryBig,
+  Menu,
+  Salad,
+  Star,
+  TrendingUp,
+  UserRound,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { HeaderMusicButton } from "@/components/background-music/header-button";
 import { DisplayButton } from "@/components/display-prefs";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -17,34 +34,40 @@ import {
   PHONE_QUICK_SECTIONS,
   sectionFor,
   type NavSection,
+  type SectionKey,
 } from "@/lib/navigation";
 
-/** Simple line icons for the phone tab bar. Decorative; the label is the name. */
+/** One Lucide icon per main section (design system 2026-12). Decorative: the label is the name. */
+const SECTION_ICONS: Record<SectionKey, LucideIcon> = {
+  home: House,
+  dashboard: LayoutDashboard,
+  myHealth: HeartPulse,
+  food: Salad,
+  nutrition: Apple,
+  movement: Footprints,
+  library: LibraryBig,
+  brain: Brain,
+  progress: TrendingUp,
+  reviews: Star,
+  profile: UserRound,
+};
+
+function SectionIcon({ section, size = 20 }: { section: NavSection; size?: number }) {
+  const Icon = SECTION_ICONS[section.key];
+  return <Icon className="nav-icon" size={size} strokeWidth={1.9} aria-hidden="true" focusable="false" />;
+}
+
+/** Line icons for the phone tab bar, from the same Lucide set as the sidebar. Decorative. */
 function TabIcon({ name }: { name: "home" | "dashboard" | "movement" | "menu" | "close" }) {
-  const paths: Record<typeof name, React.ReactNode> = {
-    home: <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z" />,
-    dashboard: (
-      <>
-        <rect x="4" y="4" width="7" height="8" rx="1.5" />
-        <rect x="13" y="4" width="7" height="5" rx="1.5" />
-        <rect x="13" y="11" width="7" height="9" rx="1.5" />
-        <rect x="4" y="14" width="7" height="6" rx="1.5" />
-      </>
-    ),
-    movement: (
-      <>
-        <circle cx="13.5" cy="4.5" r="2" />
-        <path d="m9 21 3-6.5 3 2.5v5M7.5 11.5 10 8l4 1 2.5 3.5M12 14.5l1-5.5" />
-      </>
-    ),
-    menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-    close: <path d="M6 6l12 12M18 6 6 18" />,
+  const icons: Record<typeof name, LucideIcon> = {
+    home: House,
+    dashboard: LayoutDashboard,
+    movement: Footprints,
+    menu: Menu,
+    close: X,
   };
-  return (
-    <svg className="tab-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      {paths[name]}
-    </svg>
-  );
+  const Icon = icons[name];
+  return <Icon className="tab-icon" size={26} strokeWidth={1.9} aria-hidden="true" focusable="false" />;
 }
 
 /** A small gold star beside Reviews & Feedback. Decorative; the label is the name. */
@@ -192,6 +215,63 @@ function WideSubnav({
 }
 
 /**
+ * Wide screens (design system 2026-12): a left sidebar with every main section and a Lucide icon.
+ * The current section opens to list its pages, so the top bars are no longer needed there.
+ * Phones and tablets keep the bottom tab bar and the fold-out menu (CSS decides which one shows).
+ */
+function SiteSidebar({
+  pathname,
+  current,
+  currentPage,
+}: {
+  pathname: string;
+  current: NavSection | null;
+  currentPage: string | null;
+}) {
+  const m = useMessages();
+  return (
+    <aside className="site-sidebar">
+      <div className="site-sidebar-brand">
+        <Logo />
+      </div>
+      <nav className="site-sidebar-nav" aria-label={m.shell.mainNav}>
+        <ul>
+          {NAV_SECTIONS.map((section) => {
+            const open = current?.key === section.key;
+            const pages = section.pages.length > 1 ? section.pages : [];
+            return (
+              <li key={section.key} data-open={open || undefined}>
+                <Link
+                  className="site-sidebar-section"
+                  href={section.href}
+                  data-section={section.key}
+                  aria-current={open ? (pathname === section.href ? "page" : "true") : undefined}
+                >
+                  <SectionIcon section={section} />
+                  <span>{m.sections[section.key]}</span>
+                  {pages.length > 0 ? <ChevronDown className="site-sidebar-chevron" size={16} aria-hidden="true" focusable="false" /> : null}
+                </Link>
+                {open && pages.length > 0 ? (
+                  <ul className="site-sidebar-pages">
+                    {pages.map((page) => (
+                      <li key={page.href}>
+                        <Link href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
+                          {navLabel(m, page)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </aside>
+  );
+}
+
+/**
  * One header for every page.
  * Wide screens: the eleven main sections on one line, with short labels (the full name is the
  * tooltip and is used everywhere else), in a bar that wraps instead of scrolling if it must.
@@ -235,6 +315,8 @@ export function SiteNav() {
   const currentPage = current ? currentPageIn(current, pathname) : null;
 
   return (
+    <>
+    <SiteSidebar pathname={pathname} current={current} currentPage={currentPage} />
     <header className="page site-header">
       <div className="site-brand">
         <Logo />
@@ -376,5 +458,6 @@ export function SiteNav() {
         </>
       ) : null}
     </header>
+    </>
   );
 }
