@@ -69,3 +69,8 @@ Owner request, 2026-11-25: keep the warm light look (ivory, Royal Purple, teal, 
 ## How it was checked
 
 A Playwright script measured the contrast of every visible text element on 30 members' pages in each of the three backgrounds (about 20,000 elements per run), including the colour stops of gradient banners. Before: 37 failures on plain backgrounds, more on banners (for example the Brain & Habit Quiz title, dark plum on purple), and about 1,170 text elements under 15px. After: no text below WCAG AA; the only remaining flags are decorative emoji and icons. `/mind` could not be measured headlessly (the page crashed the headless browser before and after this change). Text on photos was not measured.
+
+### Stage 4c: Training Academy and Encyclopedia
+
+- Training Academy home: the hero has a photo (`brain-reading`, already in the registry with its credit) beside the text, plus small fact chips. Learning Journey numbers each have a Lucide icon. Course cards show a course number on the cover, lift on hover, keep their buttons on one line at the bottom, and on wide screens lay out as two wide cards and three narrower ones. The five courses, fifty lessons, progress, and Continue Learning logic are unchanged.
+- Encyclopedia home: the hero uses the registered `longevity` photo instead of the microscope drawing. Article cards are softer, with a display-font title, muted summary, and a secondary "Read Full Article" button so the page is not a wall of purple buttons.

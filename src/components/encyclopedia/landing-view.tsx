@@ -7,6 +7,8 @@ import { useT } from "@/components/locale-provider";
 import { DidYouKnow } from "@/components/encyclopedia/facts-view";
 import { StoriesTeaser } from "@/components/encyclopedia/stories-view";
 import { Illustration } from "@/components/encyclopedia/illustrations";
+import "@/components/imagery/imagery.css";
+import { LzPhoto } from "@/components/imagery/lz-photo";
 import { ArticleCard, Disclaimer, EnglishOnlyNote, EvidenceLegend } from "@/components/encyclopedia/parts";
 import { useArticles, useRecentArticles } from "@/components/encyclopedia/use-encyclopedia";
 import { featuredArticles, findArticle, inCategory, recentlyUpdated, searchArticles } from "@/lib/encyclopedia/catalog";
@@ -121,7 +123,7 @@ export function EncyclopediaLanding() {
           <p className="ency-subtitle">{t(ENCYCLOPEDIA_SUBTITLE)}</p>
           <p>{t(ENCYCLOPEDIA_INTRO)}</p>
         </div>
-        <Illustration name="microscope" className="ency-hero-illustration" />
+        <LzPhoto id="longevity" variant="inset" className="ency-hero-photo" />
       </header>
 
       <EncyclopediaSearch />
