@@ -35,6 +35,12 @@ The owner asked for a premium, modern wellness look (60% luxury wellness, 30% he
 - Checked with a Playwright contrast scan of every text element inside those banners on 15 members' pages: every one is WCAG AA or better (the old white text is gone).
 - Fixed an older React warning on every members' page: the wide section row and the phone section list shared one key.
 
+**Stage 5 (phones).**
+
+- A Playwright crawl opened all 150 members' and public pages on a 320px phone in Russian and Greek and at 1024px in Greek. Before this stage almost every members' page scrolled sideways on a 320px phone (the header controls and the Listen button were 4–20px too wide with the wider Inter font and longer RU/UK/EL labels); afterwards 2 pages still do (`/food-plan` by 7px, the encyclopedia's fact badges in Russian by 5px).
+- On phones up to 420px the header controls sit on their own row under the logo; the visitor header stacks up to 640px and may wrap at any width. The Listen button and the music "add to favourites" button may wrap their label. The page column (`.app-main`, `.public-main`, and nested `.stack` grids) may shrink, so a wide table scrolls inside its own box instead of widening the page.
+- Known console messages that are older than the redesign and not changed here: "getServerSnapshot should be cached" on `/change-lab` and `/life-matters`, and a duplicate key on `/my-health/diary`.
+
 Later stages ( Home and Dashboard, internal pages, phones, accessibility and languages, full test) are listed in the Stage 0 plan and add to this section as they land.
 
 ## Before the 2026-12 redesign
