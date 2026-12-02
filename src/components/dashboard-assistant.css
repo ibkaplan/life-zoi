@@ -450,3 +450,172 @@
   .wa-topic { min-height: 5.5rem; padding: 0.95rem 1rem; }
   .ws-scale-labels { font-size: 0.95rem; }
 }
+
+/* =====================================================================================
+   Design system 2026-12, stage 3: the dashboard as a calm daily command centre.
+   Welcome with the assistant, eight daily-overview cards, quieter tiles, score and news.
+   ===================================================================================== */
+
+.dash { gap: var(--space-8); }
+
+.dash-section-head { display: grid; gap: var(--space-2); max-width: 44rem; }
+.dash-section-head .kicker { margin: 0; }
+.dash-section-head .muted { font-size: var(--text-md); }
+
+/* Welcome: greeting, one line about small steps, music, and the assistant beside it. */
+.dash-welcome {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(var(--space-6), 4vw, var(--space-9));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-line);
+  background:
+    radial-gradient(520px 300px at 100% 0%, rgba(185, 142, 229, 0.18), transparent 70%),
+    radial-gradient(420px 260px at 0% 100%, rgba(168, 191, 174, 0.22), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+@media (min-width: 1100px) {
+  .dash-welcome { grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 1fr); align-items: stretch; }
+}
+.dash-welcome-copy { display: grid; gap: var(--space-3); align-content: start; }
+.dash-welcome-copy .kicker { margin: 0; }
+.dash-welcome h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); color: var(--heading); }
+.dash-welcome-sub { font-size: var(--text-lg); color: var(--ink); font-weight: 500; max-width: 34rem; }
+.dash-welcome-note { font-size: var(--text-sm); color: var(--muted); max-width: 38rem; }
+.welcome-music { margin-top: var(--space-3); display: grid; gap: var(--space-2); }
+.welcome-music .morning-actions { gap: var(--space-3); }
+.welcome-music .morning-note { width: 2.75rem; height: 2.75rem; }
+.welcome-music-note { flex: 1 1 16rem; margin: 0; font-size: var(--text-sm); color: var(--muted); }
+
+.dash-assistant {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--surface-tint) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border: 1px solid var(--card-line);
+}
+.dash-assistant-stage {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.dash-assistant-mascot { width: 3.6rem; height: auto; }
+.dash-assistant-copy { display: grid; gap: var(--space-2); min-width: 0; }
+.dash-assistant-kicker { font-size: var(--text-sm); font-weight: 700; color: var(--royal); }
+.dash-assistant h2 { font-size: var(--text-xl); color: var(--heading); }
+.dash-assistant p { font-size: var(--text-md); color: var(--muted); }
+.dash-assistant .btn { justify-self: start; margin-top: var(--space-1); }
+.dash-assistant .dash-assistant-hint { font-size: var(--text-sm); }
+@media (max-width: 480px) {
+  .dash-assistant { grid-template-columns: 1fr; }
+  .dash-assistant .btn { justify-self: stretch; }
+}
+
+/* Daily overview: eight quiet cards, one soft colour each. */
+.dash-today { display: grid; gap: var(--space-5); }
+.dash-today-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.dash-today-grid li { margin: 0; display: flex; }
+.dash-today-card {
+  --area: var(--royal);
+  --area-tint: var(--surface-tint);
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  padding-right: var(--space-8);
+  border-radius: var(--radius);
+  border: 1px solid var(--card-line);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.dash-today-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--area-tint); }
+.dash-today-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--area-tint);
+  color: var(--area);
+  margin-bottom: var(--space-1);
+}
+.dash-today-title { font-family: var(--font-display-family), "Manrope", system-ui, sans-serif; font-weight: 700; font-size: var(--text-lg); line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
+.dash-today-text { font-size: var(--text-sm); color: var(--muted); line-height: 1.5; }
+.dash-today-arrow { position: absolute; top: var(--space-5); right: var(--space-5); color: var(--area); opacity: 0.7; transition: transform 0.15s var(--ease), opacity 0.15s var(--ease); }
+.dash-today-card:hover .dash-today-arrow { transform: translateX(3px); opacity: 1; }
+.dash-today-card[data-area="movement"] { --area: #7A4F0B; --area-tint: #FBEFD9; }
+.dash-today-card[data-area="nutrition"] { --area: #3F6B52; --area-tint: #E8F1EA; }
+.dash-today-card[data-area="hydration"] { --area: #1D5C8C; --area-tint: #E5F0F9; }
+.dash-today-card[data-area="sleep"] { --area: var(--deep); --area-tint: #EEE8F8; }
+.dash-today-card[data-area="breathing"] { --area: var(--teal); --area-tint: #E3F1EE; }
+.dash-today-card[data-area="brain"] { --area: var(--royal); --area-tint: var(--surface-tint); }
+.dash-today-card[data-area="growth"] { --area: #8A4B12; --area-tint: #FCF0E3; }
+.dash-today-card[data-area="recommendations"] { --area: var(--teal); --area-tint: var(--sage-tint); }
+
+.dash-anchor { scroll-margin-top: var(--space-6); }
+
+/* Main tools: plain white tiles, no top stripe, the same soft edge as every card. */
+.dash-tiles { gap: var(--space-5); }
+.dash-tile {
+  padding: var(--space-6);
+  border: 1px solid var(--card-line);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.dash-tile::before { display: none; }
+.dash-tile:hover { box-shadow: var(--shadow); }
+.dash-tile-lab, .dash-tile-assessment, .dash-tile-whatif { background: var(--surface); }
+.dash-tile h2 { font-size: var(--text-xl); }
+.dash-tile-kicker { font-size: var(--text-sm); letter-spacing: 0.08em; }
+.dash-btn { min-height: var(--control-h); font-size: var(--text-md); border-radius: var(--radius-pill); }
+.dash-tile-lab .btn-primary { background: var(--royal); }
+.dash-tile-lab .btn-primary:hover { background: var(--deep); }
+
+/* Wellness score: white card, soft accents, lighter chart. Same numbers and rules. */
+.ws {
+  background:
+    radial-gradient(520px 260px at 100% 0%, rgba(168, 191, 174, 0.18), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--shadow);
+  gap: var(--space-6);
+}
+.ws-kicker { font-size: var(--text-sm); letter-spacing: 0.1em; }
+.ws-ring-track { stroke: #EFEAF6; stroke-width: 10; }
+.ws-ring-fill { stroke-width: 10; }
+.ws-compare-box { background: var(--surface-2); border-color: var(--card-line); }
+.ws-compare-now { background: var(--surface-tint); }
+.ws-chart { border-bottom: 1px solid var(--card-line); gap: var(--space-3); }
+.ws-bar-fill { border-radius: 8px 8px 3px 3px; }
+.ws-panel { padding: var(--space-5); }
+.ws-good { background: var(--sage-tint); border-color: #D3E2D6; }
+.ws-attention { background: var(--gold-tint); border-color: #F1DDB5; }
+.ws-next { background: var(--surface-tint); border-color: var(--card-line); }
+.ws-btn { min-height: var(--control-h); border-radius: var(--radius-pill); }
+.ws-checkins { background: var(--surface-2); border-color: var(--card-line); }
+@media (max-width: 480px) {
+  .welcome-music .morning-note { display: none; }
+  .welcome-music .morning-actions { flex-direction: column; align-items: stretch; }
+}

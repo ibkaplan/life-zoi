@@ -4,7 +4,8 @@ import "@/components/dashboard-assistant.css";
 import "@/components/imagery/imagery.css";
 import Link from "next/link";
 import { useLocale, useT } from "@/components/locale-provider";
-import { MorningWelcome } from "@/components/background-music/morning-welcome";
+import { Apple, ArrowRight, Brain, Droplets, Footprints, GraduationCap, MoonStar, Sparkles, Wind, type LucideIcon } from "lucide-react";
+import { useDayPart, WelcomeMusic } from "@/components/background-music/morning-welcome";
 import { NewsSections } from "@/components/news-sections";
 import { firstNameOf } from "@/lib/news/greeting";
 import { WellnessScoreCard } from "@/components/wellness-score-card";
@@ -22,12 +23,27 @@ import { ReviewInvitation } from "@/components/feedback/review-invitation";
 import { HabitChallenge } from "@/components/habit-challenge/habit-challenge";
 import { MiniCourses } from "@/components/courses/mini-courses";
 
+type TodayKey = "movement" | "nutrition" | "hydration" | "sleep" | "breathing" | "brain" | "growth" | "recommendations";
+
+/** The eight daily-overview cards. Each opens a page that already exists; none shows a number. */
+const TODAY: { key: TodayKey; href: string; icon: LucideIcon }[] = [
+  { key: "movement", href: "/academy/move/studio/daily-movement", icon: Footprints },
+  { key: "nutrition", href: "/academy/meals", icon: Apple },
+  { key: "hydration", href: "/#ws-title", icon: Droplets },
+  { key: "sleep", href: "/guided", icon: MoonStar },
+  { key: "breathing", href: "/breathe", icon: Wind },
+  { key: "brain", href: "/focus", icon: Brain },
+  { key: "growth", href: "/training-academy", icon: GraduationCap },
+  { key: "recommendations", href: "#recommendations", icon: Sparkles },
+];
+
 export function DashboardView() {
   const { ready, session, sample } = useSession();
   const { locale, messages: m } = useLocale();
   const t = useT();
   const d = m.dashboard;
   const l = m.labels;
+  const part = useDayPart();
   if (!ready) return <LoadingState label={m.common.loadingSession} />;
 
   const latest = session.history[0] ?? null;
@@ -36,28 +52,56 @@ export function DashboardView() {
   const monthCheckIns = session.checkIns.filter((item) => item.date.startsWith(month));
   const done = monthCheckIns.filter((item) => item.done).length;
   const name = latest?.answers.displayName || session.draft.displayName;
+  const first = sample ? undefined : firstNameOf(name);
+  const hello = first
+    ? fmt(part === "morning" ? d.helloMorningName : part === "afternoon" ? d.helloAfternoonName : d.helloEveningName, { name: first })
+    : part === "morning" ? d.helloMorning : part === "afternoon" ? d.helloAfternoon : d.helloEvening;
 
   return (
     <div className="stack-lg dash">
-      <MorningWelcome firstName={sample ? undefined : firstNameOf(name)} />
-      <section className="dash-hero">
-        <p className="kicker">{d.kicker}</p>
-        <h1>{name ? fmt(d.welcomeName, { name }) : d.welcome}</h1>
-        <p className="lede">{d.lede}</p>
+      <section className="dash-welcome" aria-labelledby="dash-welcome-title">
+        <div className="dash-welcome-copy">
+          <p className="kicker">{d.kicker}</p>
+          <h1 id="dash-welcome-title">{hello}</h1>
+          <p className="dash-welcome-sub">{d.journeyLine}</p>
+          <p className="dash-welcome-note">{d.lede}</p>
+          <WelcomeMusic />
+        </div>
+        <aside className="dash-assistant" aria-labelledby="dash-assistant-title">
+          <span className="dash-assistant-stage"><AssistantMascot className="dash-assistant-mascot" /></span>
+          <div className="dash-assistant-copy">
+            <p className="dash-assistant-kicker">{d.assistantArea}</p>
+            <h2 id="dash-assistant-title">{d.assistantTitle}</h2>
+            <p>{d.assistantText}</p>
+            <Link className="btn btn-primary" href="/ai-assistant">
+              {d.assistantOpen}
+            </Link>
+            <p className="dash-assistant-hint">{d.assistantHint}</p>
+          </div>
+        </aside>
+      </section>
+      <section className="dash-today" aria-labelledby="dash-today-title">
+        <header className="dash-section-head">
+          <p className="kicker">{d.todayKicker}</p>
+          <h2 id="dash-today-title">{d.todayTitle}</h2>
+          <p className="muted">{d.todayText}</p>
+        </header>
+        <ul className="dash-today-grid">
+          {TODAY.map(({ key, href, icon: Icon }) => (
+            <li key={key}>
+              <Link className="dash-today-card" data-area={key} href={href}>
+                <span className="dash-today-icon"><Icon size={22} strokeWidth={1.9} aria-hidden="true" focusable="false" /></span>
+                <span className="dash-today-title">{d.todayCards[key].title}</span>
+                <span className="dash-today-text">{d.todayCards[key].text}</span>
+                <ArrowRight className="dash-today-arrow" size={18} aria-hidden="true" focusable="false" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <WellnessScoreCard history={session.history} monthCheckIns={monthCheckIns} sample={sample} />
       {sample ? null : <ReviewInvitation />}
       <section className="dash-tiles" aria-label={t("Main tools")}>
-        <article className="dash-tile dash-tile-assistant">
-          <span className="dash-tile-stage"><AssistantMascot className="dash-tile-mascot" /></span>
-          <p className="dash-tile-kicker">{d.assistantKicker}</p>
-          <h2>{d.assistantTitle}</h2>
-          <p>{d.assistantText}</p>
-          <p className="hint">{d.assistantHint}</p>
-          <Link className="btn btn-primary dash-btn" href="/ai-assistant">
-            {d.assistantOpen}
-          </Link>
-        </article>
         <article className="dash-tile dash-tile-lab">
           <LzPhoto id="change-lab" variant="tile" />
           <p className="dash-tile-kicker">{d.labKicker}</p>
@@ -165,7 +209,9 @@ export function DashboardView() {
         )}
         <Link href="/progress">{d.goProgress}</Link>
       </section>
-      <RecommendationsPanel answers={latest?.answers ?? null} />
+      <div id="recommendations" className="dash-anchor">
+        <RecommendationsPanel answers={latest?.answers ?? null} />
+      </div>
     </div>
   );
 }
