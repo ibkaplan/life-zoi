@@ -4398,3 +4398,40 @@ input:not([type]), input[type="text"], input[type="number"], input[type="date"],
   .voice-page.voice-bar-compact .voice-options[open] { grid-column: 1 / -1; }
 }
 .voice-page .voice-options summary { color: var(--royal); }
+
+/* =====================================================================================
+   Design system 2026-12, stage 4: page banners are light and editorial, not large purple areas.
+   Covers .lz-hello (My Day, Music, Breathe, Library, games, food...), .hero-panel (quiz, Health
+   Library, Focus), the Wellness Assistant header, and the Movement studio banners.
+   Text is navy or plum on white, so every contrast ratio is higher than on the old gradient.
+   ===================================================================================== */
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) {
+  --hero-wash-a: rgba(185, 142, 229, 0.20);
+  --hero-wash-b: rgba(168, 191, 174, 0.26);
+  color: var(--ink);
+  background:
+    radial-gradient(560px 300px at 100% 0%, var(--hero-wash-a), transparent 70%),
+    radial-gradient(480px 280px at 0% 100%, var(--hero-wash-b), transparent 70%),
+    var(--surface) !important;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(var(--space-6), 3.5vw, var(--space-8));
+}
+:root .app-main :is(.dm-hero, .dm-banner) { --hero-wash-a: rgba(242, 182, 93, 0.30); --hero-wash-b: rgba(242, 182, 93, 0.12); }
+:root .app-main :is(.focus-hero, .cy-hero) { --hero-wash-a: rgba(47, 143, 131, 0.16); }
+
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(h1, h2, h3, .wa-hero-title) { color: var(--heading); }
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(.kicker, .wa-kicker, .brand-line, .script) { color: var(--teal); }
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(p, li, small, .hint, .muted, .wa-welcome) { color: var(--muted); }
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) a:not(.btn) { color: var(--royal); }
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(a, button).btn-primary {
+  background: var(--royal); border-color: var(--royal); color: #ffffff;
+}
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(a, button).btn-primary:hover { background: var(--deep); border-color: var(--deep); }
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(a, button).btn-secondary {
+  background: var(--neutral); border-color: transparent; color: var(--ink);
+}
+:root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(a, button).btn-secondary:hover { background: var(--neutral-hover); }
+:root .app-main .wa-hero-icon { background: var(--surface-tint); }
+:root .app-main .cy-banner { gap: var(--space-4); }

@@ -431,7 +431,7 @@ export function SiteNav() {
       {current && current.pages.length > 1 ? (
         <>
           <WideSubnav
-            key={current.key}
+            key={`wide-${current.key}`}
             label={sectionLabel(current)}
             ariaLabel={`${sectionLabel(current)}: ${m.shell.sectionPages}`}
             moreLabel={m.shell.morePages}
@@ -439,7 +439,7 @@ export function SiteNav() {
             currentPage={currentPage}
             pathname={pathname}
           />
-          <details key={current.key} className="site-subnav site-subnav-phone">
+          <details key={`phone-${current.key}`} className="site-subnav site-subnav-phone">
             <summary>
               <span className="site-subnav-label">{sectionLabel(current)}</span>
               <span className="site-subnav-current">
