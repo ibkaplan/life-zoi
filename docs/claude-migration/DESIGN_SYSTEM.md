@@ -41,6 +41,13 @@ The owner asked for a premium, modern wellness look (60% luxury wellness, 30% he
 - On phones up to 420px the header controls sit on their own row under the logo; the visitor header stacks up to 640px and may wrap at any width. The Listen button and the music "add to favourites" button may wrap their label. The page column (`.app-main`, `.public-main`, and nested `.stack` grids) may shrink, so a wide table scrolls inside its own box instead of widening the page.
 - Known console messages that are older than the redesign and not changed here: "getServerSnapshot should be cached" on `/change-lab` and `/life-matters`, and a duplicate key on `/my-health/diary`.
 
+**Stage 4b (Wellness Library, Find My Movement, members' home).**
+
+- Wellness Library: the 14 activities are white cards with one Lucide icon each (no emoji) in a soft colour circle, grouped by family colour; the chosen activity is outlined and tinted instead of filled purple. Video cards have a soft edge and a gentle photo zoom on hover (the YouTube thumbnails load from `i.ytimg.com` on the live site; the build machine cannot reach it, so local screenshots show the purple fallback).
+- Find My Movement: minutes, position, goal, and level sit in one filter panel with small labels and outlined chips; the safety note is a soft gold note. Filtering logic is unchanged.
+- Members' home: the three LifeZoi Daily choices are white tiles with a coloured icon instead of three saturated purple, green, and navy blocks; My Health Day tiles and Water & Steps use Lucide icons.
+- New photos: the lifestyle photo sources (Wikimedia Commons, Unsplash, Pexels) are blocked by this cloud environment's network policy, so no new photos were added; every page uses the licensed photos already in `src/lib/imagery/registry.ts`.
+
 Later stages ( Home and Dashboard, internal pages, phones, accessibility and languages, full test) are listed in the Stage 0 plan and add to this section as they land.
 
 ## Before the 2026-12 redesign

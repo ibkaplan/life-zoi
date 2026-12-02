@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Droplets, Footprints } from "lucide-react";
 import { useLocale, useT } from "@/components/locale-provider";
 import { commitCompanion, useCompanion } from "@/lib/companion/store";
 import { localISODate } from "@/lib/dates";
@@ -110,7 +111,7 @@ export function WaterStepsCounter() {
     <article className="lzd-card ws" aria-labelledby="ws-title">
       <div className="ws-head">
         <p className="hd-match-kind">
-          <span aria-hidden="true">💧👟 </span>
+          
           {t("Water & steps")}
         </p>
         <h3 id="ws-title">{t("Water and steps today")}</h3>
@@ -122,7 +123,7 @@ export function WaterStepsCounter() {
       <div className="ws-today">
         <section className="ws-box ws-water" aria-labelledby="ws-water-title">
           <h4 id="ws-water-title">
-            <span aria-hidden="true">💧 </span>
+            <Droplets className="ws-ico" size={18} aria-hidden="true" focusable="false" /> 
             {t("Water")}
           </h4>
           <p className="ws-count">
@@ -157,7 +158,7 @@ export function WaterStepsCounter() {
 
         <section className="ws-box ws-steps" aria-labelledby="ws-steps-title">
           <h4 id="ws-steps-title">
-            <span aria-hidden="true">👟 </span>
+            <Footprints className="ws-ico" size={18} aria-hidden="true" focusable="false" /> 
             {t("Steps")}
           </h4>
           <p className="ws-count">

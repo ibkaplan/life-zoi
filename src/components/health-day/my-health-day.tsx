@@ -1,6 +1,7 @@
 "use client";
 
 import "@/components/health-day/health-day.css";
+import { CircleCheck, Footprints, Salad, Wind } from "lucide-react";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { FeelingMatches } from "@/components/health-day/feeling-matches";
@@ -48,7 +49,7 @@ export function MyHealthDay() {
 
       <div className="hd-grid">
         <Link className="hd-tile" href="/academy/move/breaks">
-          <span className="hd-tile-icon" aria-hidden="true">✅</span>
+          <span className="hd-tile-icon" aria-hidden="true"><CircleCheck size={22} strokeWidth={1.9} focusable="false" /></span>
           <span className="hd-tile-title">{t("Small habits")}</span>
           <span className="hd-tile-value">
             {summary.habits.done > 0
@@ -59,7 +60,7 @@ export function MyHealthDay() {
         </Link>
 
         <Link className="hd-tile" href="/academy/move/library">
-          <span className="hd-tile-icon" aria-hidden="true">🚶</span>
+          <span className="hd-tile-icon" aria-hidden="true"><Footprints size={22} strokeWidth={1.9} focusable="false" /></span>
           <span className="hd-tile-title">{t("Movement")}</span>
           <span className="hd-tile-value">
             {summary.movement.minutes > 0
@@ -76,7 +77,7 @@ export function MyHealthDay() {
         </Link>
 
         <Link className="hd-tile" href="/breathe">
-          <span className="hd-tile-icon" aria-hidden="true">🌬️</span>
+          <span className="hd-tile-icon" aria-hidden="true"><Wind size={22} strokeWidth={1.9} focusable="false" /></span>
           <span className="hd-tile-title">{t("Breathing")}</span>
           <span className="hd-tile-value">
             {summary.breathing.sessions > 0
@@ -89,7 +90,7 @@ export function MyHealthDay() {
         </Link>
 
         <Link className="hd-tile" href="/academy/meals#calorie-counter">
-          <span className="hd-tile-icon" aria-hidden="true">🥗</span>
+          <span className="hd-tile-icon" aria-hidden="true"><Salad size={22} strokeWidth={1.9} focusable="false" /></span>
           <span className="hd-tile-title">{t("Food today")}</span>
           <span className="hd-tile-value">
             {summary.food ? t("About {kcal} kcal noted", { kcal: summary.food.kcal }) : t("No meals noted")}

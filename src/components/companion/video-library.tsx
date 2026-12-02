@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Activity, Armchair, Brain, Dumbbell, Flame, Flower2, HeartPulse, Leaf, Music2, PersonStanding, Scale, StretchHorizontal, Waves, Wind, type LucideIcon } from "lucide-react";
 import { AudioFocusClaim } from "@/components/background-music/use-audio-focus";
 import { useLocale, useT } from "@/components/locale-provider";
 import { addRecent, clearEntry, recordEntry } from "@/lib/companion/state";
@@ -21,21 +22,22 @@ import {
   type VideoLevel,
 } from "@/lib/wellness-library/video-library";
 
-const ICONS: Record<LibraryCategory, string> = {
-  pilates: "🧘‍♀️",
-  yoga: "🪷",
-  aerobics: "🏃",
-  dance: "💃",
-  "home-cardio": "❤️",
-  strength: "💪",
-  chair: "🪑",
-  stretching: "🤸",
-  "tai-chi": "☯️",
-  qigong: "🌿",
-  balance: "⚖️",
-  breathing: "🌬️",
-  "brain-training": "🧠",
-  meditation: "🕯️",
+/** One Lucide icon per activity (design system 2026-12). Decorative: the name is the label. */
+const ICONS: Record<LibraryCategory, LucideIcon> = {
+  pilates: PersonStanding,
+  yoga: Flower2,
+  aerobics: Activity,
+  dance: Music2,
+  "home-cardio": HeartPulse,
+  strength: Dumbbell,
+  chair: Armchair,
+  stretching: StretchHorizontal,
+  "tai-chi": Waves,
+  qigong: Leaf,
+  balance: Scale,
+  breathing: Wind,
+  "brain-training": Brain,
+  meditation: Flame,
 };
 
 const BALANCE_CATEGORIES: ReadonlySet<LibraryCategory> = new Set(["balance", "tai-chi", "qigong", "chair", "yoga"]);
@@ -387,7 +389,10 @@ export function VideoLibrary({ initialCategory = "pilates" }: { initialCategory?
               }}
             >
               <span className="vl-category-icon" aria-hidden="true">
-                {ICONS[value]}
+                {(() => {
+                  const Icon = ICONS[value];
+                  return <Icon size={24} strokeWidth={1.8} focusable="false" />;
+                })()}
               </span>
               <span className="vl-category-name">{t(CATEGORY_INFO[value].title)}</span>
               <span className="vl-category-count">{t("{count} of 6 lengths", { count: videoCount(value) })}</span>
@@ -397,8 +402,12 @@ export function VideoLibrary({ initialCategory = "pilates" }: { initialCategory?
       </section>
 
       <section ref={sectionRef} className="card stack vl-section" aria-labelledby="vl-step-2">
-        <p className="kicker">
-          {ICONS[category]} {activity}
+        <p className="kicker vl-kicker">
+          {(() => {
+            const Icon = ICONS[category];
+            return <Icon size={18} strokeWidth={1.9} aria-hidden="true" focusable="false" />;
+          })()}{" "}
+          {activity}
         </p>
         <h2 id="vl-step-2">{t("Step 2: Choose how long")}</h2>
         <p>{t(info.summary)}</p>

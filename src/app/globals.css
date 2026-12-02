@@ -4467,3 +4467,77 @@ input:not([type]), input[type="text"], input[type="number"], input[type="date"],
 :where(.stack, .stack-lg, .ency) { grid-template-columns: minmax(0, 1fr); }
 .ency-badge { white-space: normal; }
 @media (max-width: 400px) { .music-fav { flex: 1 1 100%; white-space: normal; } }
+
+/* =====================================================================================
+   Design system 2026-12, stage 4b: Wellness Library, Find My Movement, members' home.
+   ===================================================================================== */
+
+/* Wellness Library: activity cards with one Lucide icon in a soft circle; the chosen one is outlined. */
+.vl-categories { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--space-3); }
+.vl-category {
+  --cat: var(--royal);
+  --cat-tint: var(--surface-tint);
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.vl-category:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--cat-tint); }
+.vl-category:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.vl-category[aria-pressed="true"] { background: var(--cat-tint) !important; border: 2px solid var(--cat); color: var(--ink); box-shadow: var(--shadow); }
+.vl-category-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--cat-tint); color: var(--cat); font-size: 1rem; margin-bottom: var(--space-1); }
+.vl-category[aria-pressed="true"] .vl-category-icon { background: var(--surface); }
+.vl-category-name { font-family: var(--font-display-family), "Manrope", system-ui, sans-serif; font-size: var(--text-md); font-weight: 700; line-height: 1.25; }
+.vl-category-count { font-size: var(--text-sm); color: var(--muted); opacity: 1; }
+.vl-cat-dance, .vl-cat-aerobics, .vl-cat-home-cardio { --cat: #A3325F; --cat-tint: #FBEAF1; }
+.vl-cat-tai-chi, .vl-cat-qigong, .vl-cat-stretching { --cat: #3F6B52; --cat-tint: #E8F1EA; }
+.vl-cat-breathing, .vl-cat-meditation { --cat: #1D5C8C; --cat-tint: #E5F0F9; }
+.vl-cat-chair, .vl-cat-balance { --cat: #7A4F0B; --cat-tint: #FBEFD9; }
+.vl-cat-strength { --cat: var(--teal); --cat-tint: #E3F1EE; }
+.vl-kicker { display: inline-flex; align-items: center; gap: var(--space-2); }
+@media (max-width: 640px) { .vl-category { min-height: 0; padding: var(--space-3); } }
+
+/* Video cards across the library, Find My Movement and the studios: photo first, quiet body. */
+.cy-card, .vl-card { border: 1px solid var(--card-line); border-top-width: 1px; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.cy-thumb { border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+.cy-thumb img { transition: transform 0.3s var(--ease); }
+.cy-card:hover .cy-thumb img, .vl-card:hover .cy-thumb img { transform: scale(1.03); }
+
+/* Find My Movement: the four filters sit together in one panel. */
+.studio-filters {
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.studio-filter > p { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.studio-filter-row { gap: var(--space-2); }
+.studio-filter-row .btn { min-height: 2.5rem; padding: 0.4rem 1rem; font-size: var(--text-md); background: var(--surface-2); border: 1px solid var(--card-line); }
+.studio-filter-row .btn:hover { background: var(--surface-tint); }
+.studio-filter button[aria-pressed="true"] { background: var(--surface-tint); color: var(--royal); border: 2px solid var(--royal); box-shadow: none; }
+.studio-safety { border-radius: var(--radius); border: 1px solid #F1DDB5; border-left: 4px solid var(--gold); background: var(--gold-tint); }
+.studio-safety h2 { font-size: var(--text-lg); }
+@media (max-width: 640px) { .studio-filters { padding: var(--space-4); } .studio-filter-row .btn { min-height: 2.75rem; } }
+
+/* Members' home, LifeZoi Daily: the three choices are calm white tiles with a coloured icon. */
+.lzd-big {
+  color: var(--ink);
+  background: var(--surface) !important;
+  border: 1px solid var(--card-line);
+  box-shadow: var(--shadow-sm);
+}
+.lzd-big:hover { box-shadow: var(--shadow); }
+.lzd-big:focus-visible { outline: 3px solid var(--focus); }
+.lzd-big[aria-expanded="true"] { border: 2px solid var(--royal); box-shadow: var(--shadow); background: var(--surface-tint) !important; }
+.lzd-big-text { font-family: var(--font-display-family), "Manrope", system-ui, sans-serif; font-weight: 700; font-size: var(--text-lg); color: var(--ink); }
+.lzd-big-sub { color: var(--muted); font-size: var(--text-sm); opacity: 1; }
+.lzd-big-icon { width: 3rem; height: 3rem; font-size: 1.6rem; background: var(--surface-tint); color: var(--royal); }
+.lzd-big-advice .lzd-big-icon { background: #E3F1EE; color: var(--teal); }
+.lzd-big-progress .lzd-big-icon { background: #E5F0F9; color: #1D5C8C; }
