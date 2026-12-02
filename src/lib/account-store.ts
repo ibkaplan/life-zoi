@@ -144,6 +144,7 @@ async function boot() {
   await moveLegacyBrowserSession();
   supabase.auth.onAuthStateChange((event) => {
     if (event === "SIGNED_OUT") {
+      forgetAdminFlag();
       generation += 1;
       pending = null;
       publish(signedOut());
@@ -255,9 +256,55 @@ async function loadReady(
   await refreshAdmin(userId);
 }
 
+/**
+ * The admin flag only decides whether admin links are shown; every admin API checks
+ * the role again on the server. So one answer per tab is reused for a while instead of
+ * asking /api/account on every page load (docs/claude-migration/CDN_USAGE.md).
+ */
+const ADMIN_FLAG_KEY = "lifezoi.account.admin.v1";
+export const ADMIN_FLAG_TTL_MS = 30 * 60 * 1000;
+
+export function readAdminFlag(raw: string | null, userId: string, now: number): boolean | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as { userId?: unknown; isAdmin?: unknown; at?: unknown };
+    if (value.userId !== userId || typeof value.isAdmin !== "boolean" || typeof value.at !== "number") return null;
+    if (value.at > now || now - value.at >= ADMIN_FLAG_TTL_MS) return null;
+    return value.isAdmin;
+  } catch {
+    return null;
+  }
+}
+
+function rememberAdminFlag(userId: string, isAdmin: boolean) {
+  try {
+    window.sessionStorage.setItem(ADMIN_FLAG_KEY, JSON.stringify({ userId, isAdmin, at: Date.now() }));
+  } catch {
+    // Not kept: the next page load asks the server again.
+  }
+}
+
+function forgetAdminFlag() {
+  try {
+    window.sessionStorage.removeItem(ADMIN_FLAG_KEY);
+  } catch {
+    // Nothing to remove.
+  }
+}
+
 async function refreshAdmin(userId: string) {
   const supabase = getBrowserSupabase();
   if (!supabase || snapshot.userId !== userId || snapshot.phase !== "ready") return;
+  let kept: boolean | null = null;
+  try {
+    kept = readAdminFlag(window.sessionStorage.getItem(ADMIN_FLAG_KEY), userId, Date.now());
+  } catch {
+    kept = null;
+  }
+  if (kept !== null) {
+    publish({ ...snapshot, isAdmin: kept });
+    return;
+  }
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) return;
@@ -273,6 +320,7 @@ async function refreshAdmin(userId: string) {
     }
     const body = (await response.json()) as { isAdmin?: unknown };
     if (snapshot.userId !== userId || snapshot.phase !== "ready") return;
+    rememberAdminFlag(userId, body.isAdmin === true);
     publish({ ...snapshot, isAdmin: body.isAdmin === true });
   } catch {
     if (snapshot.userId === userId && snapshot.phase === "ready") {
@@ -534,6 +582,7 @@ export async function signOutAccount(): Promise<void> {
   pending = null;
   const supabase = getBrowserSupabase();
   publish(signedOut());
+  forgetAdminFlag();
   // Nothing kept for offline use stays behind after signing out on a shared device.
   await clearOfflineData();
   if (supabase) await supabase.auth.signOut();

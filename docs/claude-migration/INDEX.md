@@ -38,6 +38,7 @@ Migration documentation landed in pull request #2 (`c9f003a`) and was refreshed 
 | [AGENT_ARCHITECTURE.md](AGENT_ARCHITECTURE.md) | Cursor coordinator and agents that were visible |
 | [CLAUDE_WORKFLOW.md](CLAUDE_WORKFLOW.md) | Coordinator and worker workflow in Claude Code |
 | [AUTOMATIONS.md](AUTOMATIONS.md) | Schedules and triggers, including those that do not exist |
+| [CDN_USAGE.md](CDN_USAGE.md) | Vercel request and transfer baseline, and the rules that keep them low |
 | [CHAIR_YOGA_LIBRARY.md](CHAIR_YOGA_LIBRARY.md) | Chair Yoga Studio videos, what was verified, and how to add more |
 | [DAILY_MOVEMENT_LIBRARY.md](DAILY_MOVEMENT_LIBRARY.md) | Daily Movement videos, the morning and evening plan rules, and what was verified |
 | [WELLNESS_VIDEO_LIBRARY.md](WELLNESS_VIDEO_LIBRARY.md) | Wellness Library video collection (14 activities × 6 lengths), what was verified, missing lengths, and how to add videos |

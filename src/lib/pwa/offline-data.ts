@@ -13,8 +13,19 @@ import { CLEAR_PAGES_MESSAGE, PAGES_CACHE, WARM_PAGES_MESSAGE } from "./config";
 import { clearPendingReadings } from "@/lib/health-diary/pending";
 
 export const OFFLINE_OWNER_KEY = "lifezoi.offline.owner.v1";
-/** Set in sessionStorage once the offline pages were refreshed in this tab. */
-const WARMED_KEY = "lifezoi.offline.warmed.v1";
+/** When this device last asked for the offline pages (milliseconds, in localStorage). */
+const WARMED_KEY = "lifezoi.offline.warmed.v2";
+/** Older per-tab marker, removed on sign-out. */
+const OLD_WARMED_KEY = "lifezoi.offline.warmed.v1";
+/** The offline page frames hold no personal data, so refreshing them once a day is enough. */
+export const WARM_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+/** True when the frames were last refreshed less than a day ago (a time in the future counts as stale). */
+export function warmedRecently(lastWarmed: string | null, now: number): boolean {
+  const last = Number(lastWarmed);
+  if (!lastWarmed || !Number.isFinite(last) || last > now) return false;
+  return now - last < WARM_INTERVAL_MS;
+}
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -50,12 +61,19 @@ export function readOfflineOwner(storage: Storage | null = local()): string | nu
   }
 }
 
-/** Asks the service worker to refresh the offline page frames, once per tab while online. */
+/**
+ * Asks the service worker to refresh the offline page frames, at most once a day on
+ * this device while online. Each refresh fetches every offline page again, so doing it
+ * in every new tab was a large share of the site's requests (docs/claude-migration/CDN_USAGE.md).
+ */
 export function warmOfflinePages(): void {
   if (typeof window === "undefined" || isOffline() || !("serviceWorker" in navigator)) return;
+  const storage = local();
+  if (!storage) return;
   try {
-    if (window.sessionStorage.getItem(WARMED_KEY)) return;
-    window.sessionStorage.setItem(WARMED_KEY, "1");
+    const now = Date.now();
+    if (warmedRecently(storage.getItem(WARMED_KEY), now)) return;
+    storage.setItem(WARMED_KEY, String(now));
   } catch {
     return;
   }
@@ -74,7 +92,8 @@ export async function clearOfflineData(): Promise<void> {
   }
   clearPendingReadings(storage);
   try {
-    window.sessionStorage.removeItem(WARMED_KEY);
+    storage?.removeItem(WARMED_KEY);
+    window.sessionStorage.removeItem(OLD_WARMED_KEY);
   } catch {
     // Nothing to remove.
   }

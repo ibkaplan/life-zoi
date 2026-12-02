@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { HeaderMusicButton } from "@/components/background-music/header-button";
 import { DisplayButton } from "@/components/display-prefs";
+import { NavLink } from "@/components/nav-link";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useMessages } from "@/components/locale-provider";
 import { Logo } from "@/components/logo";
@@ -179,9 +180,9 @@ function WideSubnav({
     <nav ref={row} className="site-subnav site-subnav-wide" aria-label={ariaLabel}>
       <span className="site-subnav-label">{label}</span>
       {shown.map((page) => (
-        <Link key={page.href} href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
+        <NavLink key={page.href} href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
           {page.label}
-        </Link>
+        </NavLink>
       ))}
       {hidden.length > 0 ? (
         <details ref={more} className="site-subnav-more-list">
@@ -189,9 +190,9 @@ function WideSubnav({
           <ul>
             {hidden.map((page) => (
               <li key={page.href}>
-                <Link href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
+                <NavLink href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
                   {page.label}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -241,7 +242,7 @@ function SiteSidebar({
             const pages = section.pages.length > 1 ? section.pages : [];
             return (
               <li key={section.key} data-open={open || undefined}>
-                <Link
+                <NavLink
                   className="site-sidebar-section"
                   href={section.href}
                   data-section={section.key}
@@ -250,14 +251,14 @@ function SiteSidebar({
                   <SectionIcon section={section} />
                   <span>{m.sections[section.key]}</span>
                   {pages.length > 0 ? <ChevronDown className="site-sidebar-chevron" size={16} aria-hidden="true" focusable="false" /> : null}
-                </Link>
+                </NavLink>
                 {open && pages.length > 0 ? (
                   <ul className="site-sidebar-pages">
                     {pages.map((page) => (
                       <li key={page.href}>
-                        <Link href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
+                        <NavLink href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
                           {navLabel(m, page)}
-                        </Link>
+                        </NavLink>
                       </li>
                     ))}
                   </ul>
@@ -327,21 +328,21 @@ export function SiteNav() {
         <LanguageSwitcher />
         {signedIn ? (
           <>
-            <Link className="site-account-wide" href="/settings" aria-current={isCurrentLink(pathname, "/settings") ? "page" : undefined}>
+            <NavLink className="site-account-wide" href="/settings" aria-current={isCurrentLink(pathname, "/settings") ? "page" : undefined}>
               {m.common.account}
-            </Link>
+            </NavLink>
             <button className="site-account-wide" type="button" onClick={() => void signOutAccount()}>
               {m.common.signOut}
             </button>
           </>
         ) : account.phase === "needs-mfa" ? (
-          <Link className="site-signin" href="/sign-in">
+          <NavLink className="site-signin" href="/sign-in">
             {m.shell.finishSignIn}
-          </Link>
+          </NavLink>
         ) : account.phase === "loading" || account.phase === "off" ? null : (
-          <Link className="site-signin" href="/sign-in" aria-current={pathname === "/sign-in" ? "page" : undefined}>
+          <NavLink className="site-signin" href="/sign-in" aria-current={pathname === "/sign-in" ? "page" : undefined}>
             {m.common.signIn}
-          </Link>
+          </NavLink>
         )}
       </div>
 
@@ -349,7 +350,7 @@ export function SiteNav() {
         <ul className="site-nav-wide">
           {NAV_SECTIONS.map((section) => (
             <li key={section.key}>
-              <Link
+              <NavLink
                 href={section.href}
                 data-section={section.key}
                 title={shortLabel(section) !== sectionLabel(section) ? sectionLabel(section) : undefined}
@@ -357,7 +358,7 @@ export function SiteNav() {
               >
                 <SectionMark section={section} />
                 {shortLabel(section)}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -388,9 +389,9 @@ export function SiteNav() {
         <div id={menuId} className="site-menu" hidden={!menuOpen}>
           {signedIn ? (
             <div className="site-menu-account">
-              <Link href="/settings" aria-current={isCurrentLink(pathname, "/settings") ? "page" : undefined}>
+              <NavLink href="/settings" aria-current={isCurrentLink(pathname, "/settings") ? "page" : undefined}>
                 {m.common.account}
-              </Link>
+              </NavLink>
               <button type="button" onClick={() => void signOutAccount()}>
                 {m.common.signOut}
               </button>
@@ -400,7 +401,7 @@ export function SiteNav() {
           <ul className="site-menu-sections">
             {NAV_SECTIONS.map((section) => (
               <li key={section.key} className="site-menu-section" data-current={isCurrentSection(section) || undefined}>
-                <Link
+                <NavLink
                   className="site-menu-main"
                   href={section.href}
                   data-section={section.key}
@@ -408,16 +409,16 @@ export function SiteNav() {
                 >
                   <SectionMark section={section} />
                   {sectionLabel(section)}
-                </Link>
+                </NavLink>
                 {section.pages.length > 1 ? (
                   <ul className="site-menu-pages">
                     {section.pages
                       .filter((page) => page.href !== section.href)
                       .map((page) => (
                         <li key={page.href}>
-                          <Link href={page.href} aria-current={pathname === page.href ? "page" : undefined}>
+                          <NavLink href={page.href} aria-current={pathname === page.href ? "page" : undefined}>
                             {navLabel(m, page)}
-                          </Link>
+                          </NavLink>
                         </li>
                       ))}
                   </ul>
@@ -449,9 +450,9 @@ export function SiteNav() {
             </summary>
             <nav aria-label={`${sectionLabel(current)}: ${m.shell.sectionPages}`}>
               {current.pages.map((page) => (
-                <Link key={page.href} href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
+                <NavLink key={page.href} href={page.href} aria-current={currentPage === page.href ? "page" : undefined}>
                   {navLabel(m, page)}
-                </Link>
+                </NavLink>
               ))}
             </nav>
           </details>
