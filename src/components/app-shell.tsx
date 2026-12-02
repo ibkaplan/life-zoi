@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { NavLink } from "@/components/nav-link";
 import { usePathname } from "next/navigation";
 import { SittingReminder } from "@/components/movement-breaks/tracker";
 import { TimedReminderBanner } from "@/components/reminders/reminder-banner";
@@ -64,9 +64,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </p>
           <nav className="footer-links" aria-label={m.shell.allPages}>
             {FOOTER_LINKS.map((link) => (
-              <Link key={link.href} href={link.href}>
+              <NavLink key={link.href} href={link.href}>
                 {navLabel(m, link)}
-              </Link>
+              </NavLink>
             ))}
           </nav>
         </footer>

@@ -22,15 +22,21 @@ import "./globals.css";
  * Design system 2026-12 (docs/claude-migration/DESIGN_SYSTEM.md): Manrope for headings and Inter
  * for everything else. Both have Latin, Cyrillic, and Greek letters, so English, Ukrainian,
  * Russian, and Greek pages share one type family (Fraunces and Noto Serif are no longer loaded).
+ * `preload: false` stops every page from downloading all five alphabets of both fonts up front;
+ * the browser fetches only the alphabets a page's text uses (docs/claude-migration/CDN_USAGE.md).
  */
 const display = Manrope({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"],
   variable: "--font-display-family",
+  preload: false,
+  display: "swap",
 });
 
 const sans = Inter({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"],
   variable: "--font-sans-family",
+  preload: false,
+  display: "swap",
 });
 
 export const metadata: Metadata = {
