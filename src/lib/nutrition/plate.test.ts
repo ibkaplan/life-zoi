@@ -157,6 +157,8 @@ describe("nutrition plate", () => {
     expect(Object.keys(packageJson.dependencies).sort()).toEqual([
       "@supabase/ssr",
       "@supabase/supabase-js",
+      // Free, open-licence (ISC) icon set; the owner approved it as the one icon family on 2026-12-02.
+      "lucide-react",
       "next",
       "react",
       "react-dom",

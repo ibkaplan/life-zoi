@@ -4161,3 +4161,216 @@ body::before {
 .blog-share-title { margin: 0; font-weight: 650; }
 .blog-share-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .blog-join { max-width: 44rem; }
+
+/* =====================================================================================
+   Design system 2026-12, stage 2: sidebar navigation and shared components.
+   See docs/claude-migration/DESIGN_SYSTEM.md. Later rules here win over the older ones above.
+   ===================================================================================== */
+
+:root {
+  --sidebar-w: 17rem;
+  --neutral: #F2EFEA;          /* light neutral for secondary buttons */
+  --neutral-hover: #E9E5DE;
+  --card-line: #E8E2EF;        /* soft card edge, quieter than --line */
+}
+
+/* ---------- Sidebar (wide screens) ---------- */
+.site-sidebar { display: none; }
+
+@media (min-width: 1000px) {
+  body { padding-left: var(--sidebar-w); }
+
+  .site-sidebar {
+    position: fixed;
+    z-index: 30;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-3) var(--space-6);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-right: 1px solid var(--card-line);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .site-sidebar-brand { padding: 0 var(--space-3) var(--space-2); }
+  .site-sidebar-brand .wordmark { font-size: 1.4rem; }
+
+  .site-sidebar-nav > ul,
+  .site-sidebar-pages { list-style: none; margin: 0; padding: 0; }
+  .site-sidebar-nav > ul { display: grid; gap: 2px; }
+  .site-sidebar-nav li { margin: 0; }
+
+  .site-sidebar-section {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: 0.45rem var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+  }
+  .site-sidebar-section .nav-icon { flex: none; color: var(--muted); }
+  .site-sidebar-section[data-section="reviews"] .nav-icon { color: var(--gold-ink); }
+  .site-sidebar-section span { flex: 1 1 auto; min-width: 0; }
+  .site-sidebar-chevron { flex: none; color: var(--muted); opacity: 0.6; transform: rotate(-90deg); transition: transform 0.15s var(--ease); }
+  .site-sidebar-section:hover { background: var(--surface-tint); }
+  .site-sidebar-section[aria-current] { background: var(--surface-tint); color: var(--royal); font-weight: 700; }
+  .site-sidebar-section[aria-current] .nav-icon { color: var(--royal); }
+  li[data-open] > .site-sidebar-section .site-sidebar-chevron { transform: none; opacity: 1; color: var(--royal); }
+
+  .site-sidebar-pages {
+    display: grid;
+    gap: 1px;
+    margin: 2px 0 var(--space-2) calc(var(--space-3) + 10px);
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--card-line);
+  }
+  .site-sidebar-pages a {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0.35rem var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .site-sidebar-pages a:hover { background: var(--surface-tint); color: var(--ink); }
+  .site-sidebar-pages a[aria-current="page"] { color: var(--royal); font-weight: 700; background: var(--surface-tint); box-shadow: inset 3px 0 0 var(--royal); }
+
+  /* The sidebar replaces the top bars: the header keeps only the account and display controls. */
+  .site-header { grid-template-areas: "account account"; padding-top: var(--space-4); }
+  .site-header .site-brand,
+  .site-header .site-nav,
+  .site-header .site-subnav { display: none !important; }
+}
+
+/* Larger text: the sidebar grows with the text (rem), so it appears a step later, as the old menu did. */
+@media (min-width: 1000px) and (max-width: 1124.98px) {
+  :root[data-text="large"] body { padding-left: 0; }
+  :root[data-text="large"] .site-sidebar { display: none; }
+  :root[data-text="large"] .site-header { grid-template-areas: "brand account" "nav nav" "sub sub"; }
+  :root[data-text="large"] .site-header .site-brand { display: block !important; }
+  :root[data-text="large"] .site-header .site-nav { display: block !important; }
+  :root[data-text="large"] .site-header .site-subnav-phone { display: block !important; }
+}
+@media (min-width: 1000px) and (max-width: 1249.98px) {
+  :root[data-text="extra"] body { padding-left: 0; }
+  :root[data-text="extra"] .site-sidebar { display: none; }
+  :root[data-text="extra"] .site-header { grid-template-areas: "brand account" "nav nav" "sub sub"; }
+  :root[data-text="extra"] .site-header .site-brand { display: block !important; }
+  :root[data-text="extra"] .site-header .site-nav { display: block !important; }
+  :root[data-text="extra"] .site-header .site-subnav-phone { display: block !important; }
+}
+
+/* ---------- Header controls ---------- */
+.site-account a, .site-account button {
+  border-color: var(--card-line);
+  font-weight: 600;
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.site-account a:hover, .site-account button:hover { background: var(--surface-tint); }
+.site-account .lang-button, .site-account .display-button { background: var(--surface); border-color: var(--card-line); }
+
+/* ---------- Phone tab bar and menu ---------- */
+.site-nav-quick .tab-icon { color: var(--muted); }
+.site-nav-quick a { gap: 0.4rem; }
+@media (max-width: 999px) {
+  .site-nav-quick { border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: 0 -6px 24px rgba(23, 37, 84, 0.08); }
+  .site-nav-quick a, .site-nav-quick .site-menu-button { font-weight: 600; }
+  .site-nav-quick a[aria-current], .site-nav-quick .site-menu-button[aria-expanded="true"] {
+    background: var(--surface-tint);
+    box-shadow: none;
+  }
+  .site-nav-quick a[aria-current] .tab-icon, .site-nav-quick .site-menu-button[aria-expanded="true"] .tab-icon { color: var(--royal); }
+}
+.site-menu-section { background: var(--surface-2); }
+.site-menu-section[data-current] { background: var(--surface-tint); box-shadow: inset 3px 0 0 var(--royal); }
+.site-nav a[aria-current], .site-subnav a[aria-current="page"] { background: var(--surface-tint); color: var(--royal); box-shadow: none; }
+.site-nav a:hover, .site-subnav a:hover { background: var(--surface-tint); }
+.site-subnav, .site-nav-quick, .site-menu { border-color: var(--card-line); }
+
+/* ---------- Buttons: primary, secondary, tertiary, danger ---------- */
+.btn {
+  min-height: var(--control-h);
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.1s var(--ease);
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary { background: var(--royal); border-color: var(--royal); box-shadow: 0 1px 2px rgba(74, 35, 128, 0.18), 0 6px 16px rgba(106, 61, 168, 0.18); }
+.btn-primary:hover { background: var(--deep); border-color: var(--deep); }
+.btn-secondary { background: var(--neutral); border-color: transparent; color: var(--ink); }
+.btn-secondary:hover { background: var(--neutral-hover); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--royal); padding-inline: 0.75rem; }
+.btn-ghost:hover { background: var(--surface-tint); }
+.btn-danger { border-color: transparent; }
+.btn:disabled { opacity: 0.55; box-shadow: none; border-style: solid; }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 640px) { .btn { min-height: var(--control-h-lg); } }
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(var(--space-5), 2.4vw, var(--space-7));
+}
+.card-quiet { box-shadow: none; }
+/* The coloured top stripe on every card is gone (too many borders); the department colour stays in
+   headings, tiles, and accents. */
+.app-main .card { border-top: 1px solid var(--card-line); }
+
+/* ---------- Notes and banners above the page ---------- */
+.banner {
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.banner-sample { background: var(--gold-tint); border-color: #F1DDB5; color: var(--ink); }
+.alert { border-radius: var(--radius); }
+.alert-ok { background: var(--sage-tint); border-color: #D3E2D6; }
+
+/* ---------- Forms ---------- */
+input:not([type]), input[type="text"], input[type="number"], input[type="date"], input[type="email"], input[type="password"], input[type="search"], input[type="tel"], input[type="time"], textarea, select {
+  min-height: var(--control-h-lg);
+  border: 1px solid #D8D1E3;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 0.65rem 0.9rem;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+:is(input, textarea, select):hover { border-color: var(--lavender-brand); }
+:is(input, textarea, select):focus-visible { outline: none; border-color: var(--royal); box-shadow: 0 0 0 4px rgba(106, 61, 168, 0.18); }
+.field { gap: var(--space-2); }
+.field legend, .field > span:first-child { font-weight: 600; color: var(--ink); }
+
+/* ---------- Kickers and page rhythm ---------- */
+.kicker { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.1em; color: var(--teal); }
+.stack-lg { gap: var(--space-6); }
+.app-main { padding-top: var(--space-2); padding-bottom: var(--space-9); }
+.footer-note { color: var(--muted); font-size: var(--text-sm); }
+
+/* Calm layout: a plain, solid sidebar. */
+:root[data-calm="on"] .site-sidebar { backdrop-filter: none; background: var(--surface); }

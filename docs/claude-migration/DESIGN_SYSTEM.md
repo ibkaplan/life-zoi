@@ -11,7 +11,17 @@ The owner asked for a premium, modern wellness look (60% luxury wellness, 30% he
 - Feature stylesheets now use the colour tokens instead of repeating the brand hex values, and every corner uses one of the four radius tokens. `--ivory`, `--sky`, and `--line` are left as literal values where they were, because the Calm Blue and Soft Rose backgrounds redefine those three and cards must not change colour with the backdrop.
 - Old teal text values #23706A and #1E625C now use `--teal` (#1B5E58), which has more contrast.
 
-Later stages (components and sidebar, Home and Dashboard, internal pages, phones, accessibility and languages, full test) are listed in the Stage 0 plan and add to this section as they land.
+**Stage 2 (navigation and shared components).**
+
+- Desktop (1000px and wider at normal text size): a fixed left sidebar (`SiteSidebar` in `src/components/site-nav.tsx`, 17rem) lists the eleven sections with their full names and a Lucide icon each. The current section opens to show all its pages, so the one-line top menu and the section row with its "More" list are hidden there. The header keeps music, text size, language, Account, and Sign out. With Large or Extra large text the sidebar starts at 1125px or 1250px, as the old menu did, and below that the tab bar and fold-out menu are used.
+- Phones and tablets keep the bottom tab bar and fold-out menu; their icons now come from Lucide too (`lucide-react`, the one icon set). Emoji inside content are unchanged for now.
+- Buttons: one pill shape at `--control-h` (52px on phones). Primary is Royal Purple, secondary a light neutral (`--neutral`), `.btn-ghost` is the text-style tertiary button, plus danger. Hover, focus ring, pressed, and disabled states are shared.
+- Cards: 24px corners, a soft edge (`--card-line`), a very light shadow, and more inner space. The 5px coloured stripe on top of every members' card was removed.
+- Status notes above a page are quiet white notes; the sample-data note is a soft gold.
+- Inputs: 52px tall, clearer border, a purple focus ring.
+- The rules are in the "Design system 2026-12, stage 2" block at the end of `globals.css`.
+
+Later stages ( Home and Dashboard, internal pages, phones, accessibility and languages, full test) are listed in the Stage 0 plan and add to this section as they land.
 
 ## Before the 2026-12 redesign
 
