@@ -4577,3 +4577,12 @@ input:not([type]), input[type="text"], input[type="number"], input[type="date"],
 @media (prefers-reduced-motion: reduce) {
   .voice-bar-active .voice-play::after { animation: none; }
 }
+
+/* Small phones: the four bottom tabs must fit 320px in every language. */
+.site-nav-quick { box-sizing: border-box; max-width: 100vw; }
+.site-nav-quick > * { min-width: 0; }
+@media (max-width: 360px) {
+  .site-nav-quick a, .site-nav-quick .site-menu-button { font-size: 0.86rem; padding-inline: 0.1rem; }
+}
+/* A search input's built-in minimum width pushed one card past 320px. */
+.field input { min-width: 0; }
