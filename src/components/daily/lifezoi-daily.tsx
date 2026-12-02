@@ -1,6 +1,7 @@
 "use client";
 
 import "@/components/daily/daily.css";
+import { ChartNoAxesColumn, Sprout } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Art } from "@/components/companion/art";
@@ -157,14 +158,14 @@ export function LifeZoiDaily({ variant }: { variant: "home" | "page" }) {
         </button>
         <button type="button" className="lzd-big lzd-big-advice" aria-expanded={panel === "advice"} aria-controls="lzd-panel-advice" onClick={() => toggle("advice")}>
           <span className="lzd-big-icon" aria-hidden="true">
-            🌿
+            <Sprout size={26} strokeWidth={1.8} focusable="false" />
           </span>
           <span className="lzd-big-text">{t("Give Me Today's Advice")}</span>
           <span className="lzd-big-sub">{t("One idea, and more if you like")}</span>
         </button>
         <button type="button" className="lzd-big lzd-big-progress" aria-expanded={panel === "progress"} aria-controls="lzd-panel-progress" onClick={() => toggle("progress")}>
           <span className="lzd-big-icon" aria-hidden="true">
-            📈
+            <ChartNoAxesColumn size={26} strokeWidth={1.8} focusable="false" />
           </span>
           <span className="lzd-big-text">{t("Show My Progress")}</span>
           <span className="lzd-big-sub">{t("Three simple views")}</span>
