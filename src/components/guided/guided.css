@@ -72,7 +72,7 @@
   right: 0.75rem;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -125,7 +125,7 @@
 
 .gs-bar {
   height: 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--sky);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -283,7 +283,7 @@
   min-height: 2.9rem;
   margin-top: 0.35rem;
   padding: 0 1.1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 0;
   background: var(--primary);
   color: #fff;

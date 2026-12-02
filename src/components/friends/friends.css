@@ -43,7 +43,7 @@
 
 .fr-progress span {
   height: 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--line);
 }
 

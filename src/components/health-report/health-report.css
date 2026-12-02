@@ -14,8 +14,8 @@
 .wr-meta { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; margin: 0; align-content: start; }
 .wr-meta dt { color: var(--muted); }
 .wr-meta dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
-.wr-notice { margin: 0; border-left: 5px solid var(--primary); background: var(--surface); padding: 0.6rem 0.85rem; border-radius: 8px; }
-.wr-sampleTag { margin: 0; font-weight: 700; color: #6b4a00; background: #fff6e0; border: 1px solid #f0d79a; border-radius: 8px; padding: 0.4rem 0.7rem; }
+.wr-notice { margin: 0; border-left: 5px solid var(--primary); background: var(--surface); padding: 0.6rem 0.85rem; border-radius: var(--radius-sm); }
+.wr-sampleTag { margin: 0; font-weight: 700; color: #6b4a00; background: #fff6e0; border: 1px solid #f0d79a; border-radius: var(--radius-sm); padding: 0.4rem 0.7rem; }
 .wr-empty { margin: 0; font-weight: 650; }
 .wr-block { display: grid; gap: 0.5rem; break-inside: avoid; }
 .wr-block h3 { margin: 0; font-size: 1.15rem; }

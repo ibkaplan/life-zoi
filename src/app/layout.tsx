@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Fraunces, Noto_Serif, Source_Sans_3 } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import { AppearanceSync } from "@/components/appearance";
 import { DisplaySync } from "@/components/display-prefs";
 import { BackgroundMusicProvider } from "@/components/background-music/provider";
@@ -18,24 +18,18 @@ import { LOCALE_BOOT_SCRIPT } from "@/lib/i18n/boot-script";
 import { APP_NAME, THEME_COLOR } from "@/lib/pwa/config";
 import "./globals.css";
 
-const display = Fraunces({
-  subsets: ["latin"],
+/**
+ * Design system 2026-12 (docs/claude-migration/DESIGN_SYSTEM.md): Manrope for headings and Inter
+ * for everything else. Both have Latin, Cyrillic, and Greek letters, so English, Ukrainian,
+ * Russian, and Greek pages share one type family (Fraunces and Noto Serif are no longer loaded).
+ */
+const display = Manrope({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"],
   variable: "--font-display-family",
 });
 
-/**
- * Fraunces has no Cyrillic or Greek letters. Ukrainian, Russian, and Greek pages use this
- * open-licence serif for headings instead (see `:lang()` rules in globals.css).
- * Noto Serif (not Noto Serif Display) since 2026-11-25: its thin strokes are heavier, so
- * Cyrillic and Greek headings read as clearly as the English ones.
- */
-const displayIntl = Noto_Serif({
-  subsets: ["cyrillic", "greek", "latin"],
-  variable: "--font-display-intl-family",
-});
-
-const sans = Source_Sans_3({
-  subsets: ["latin", "cyrillic", "greek"],
+const sans = Inter({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"],
   variable: "--font-sans-family",
 });
 
@@ -68,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${display.variable} ${displayIntl.variable} ${sans.variable}`}
+      className={`${display.variable} ${sans.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOT_SCRIPT }} />

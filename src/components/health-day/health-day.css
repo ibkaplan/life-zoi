@@ -35,7 +35,7 @@
   padding: 0.85rem 1rem;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 82%, #a8bfae);
+  background: color-mix(in srgb, var(--surface) 82%, var(--sage-brand));
 }
 
 .hd-grid {
@@ -99,7 +99,7 @@
   padding: 0.9rem 1rem;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 90%, #b98ee5);
+  background: color-mix(in srgb, var(--surface) 90%, var(--lavender-brand));
 }
 
 .hd-match h3,
@@ -140,7 +140,7 @@
   align-items: center;
   min-height: 2.75rem;
   padding: 0.4rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--deep);
   background: var(--surface);
   color: var(--deep);
@@ -222,7 +222,7 @@
 }
 
 .ws-steps {
-  background: color-mix(in srgb, var(--surface) 88%, var(--sage-brand, #a8bfae));
+  background: color-mix(in srgb, var(--surface) 88%, var(--sage-brand, var(--sage-brand)));
 }
 
 .ws-count {
@@ -233,7 +233,7 @@
 
 .ws-bar {
   height: 0.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--surface) 60%, var(--line));
   overflow: hidden;
 }
@@ -247,7 +247,7 @@
 }
 
 .ws-bar-steps > span {
-  background: var(--teal, #1b5e58);
+  background: var(--teal, var(--teal));
 }
 
 .ws-glasses {
@@ -281,7 +281,7 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.4rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--deep);
   background: var(--surface);
   color: var(--deep);
@@ -344,7 +344,7 @@
 
 .ws-done {
   font-weight: 700;
-  color: var(--teal, #1b5e58);
+  color: var(--teal, var(--teal));
 }
 
 .ws-week {
@@ -399,7 +399,7 @@
 }
 
 .ws-col-steps > span {
-  background: var(--teal, #1b5e58);
+  background: var(--teal, var(--teal));
 }
 
 .ws-day-name {
@@ -442,7 +442,7 @@
 }
 
 .ws-key-steps {
-  background: var(--teal, #1b5e58);
+  background: var(--teal, var(--teal));
 }
 
 .ws-goals-line {
