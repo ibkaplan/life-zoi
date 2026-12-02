@@ -83,7 +83,7 @@
 .ency-lang-note { padding: 0.65rem 1rem; border-radius: var(--radius-sm); background: var(--gold-tint); color: var(--ink); }
 
 /* Evidence */
-.ency-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.65rem; border-radius: var(--radius-pill); font-size: 0.95rem; font-weight: 700; white-space: nowrap; }
+.ency-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.65rem; border-radius: var(--radius-pill); font-size: 0.95rem; font-weight: 700; white-space: normal; max-width: 100%; }
 .ency-badge-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; }
 .ency-badge-strong { background: #e3f2ee; color: #1d5e57; }
 .ency-badge-promising { background: #ede6fa; color: var(--heading); }
