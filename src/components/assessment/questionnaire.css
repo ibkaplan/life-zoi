@@ -254,3 +254,92 @@
 @media (prefers-reduced-motion: reduce) {
   .qz-input, .qz-option { transition: none; }
 }
+
+/* ---------- 2026-12 redesign, stage 4d: numbered steps under the progress bar ---------- */
+.qz-steps {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.qz-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.qz-step-num {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: var(--text-sm);
+  background: var(--surface);
+  border: 1.5px solid var(--card-line, var(--line));
+  color: var(--muted);
+  flex: none;
+}
+
+.qz-step-done .qz-step-num {
+  background: var(--sage-tint);
+  border-color: transparent;
+  color: var(--teal);
+}
+
+.qz-step-current .qz-step-num {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--surface-tint);
+}
+
+/* Only the current step shows its name; the others keep it for screen readers. */
+.qz-step:not(.qz-step-current) .qz-step-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.qz-step-current .qz-step-name {
+  font-weight: 700;
+  color: var(--ink);
+  padding-right: 0.4rem;
+}
+
+.qz .progress-track {
+  height: 0.5rem;
+  background: var(--surface-tint);
+}
+
+.qz .progress-track span {
+  background: linear-gradient(90deg, var(--teal), var(--primary));
+  border-radius: inherit;
+}
+
+.qz-form.card {
+  border-radius: var(--radius-lg);
+  padding: clamp(1.15rem, 3vw, 2rem);
+}
+
+@media (max-width: 520px) {
+  .qz-steps { gap: 0.3rem; }
+  .qz-step-num { width: 1.85rem; height: 1.85rem; }
+  .qz-step-current .qz-step-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

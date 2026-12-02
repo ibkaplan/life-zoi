@@ -74,3 +74,8 @@ A Playwright script measured the contrast of every visible text element on 30 me
 
 - Training Academy home: the hero has a photo (`brain-reading`, already in the registry with its credit) beside the text, plus small fact chips. Learning Journey numbers each have a Lucide icon. Course cards show a course number on the cover, lift on hover, keep their buttons on one line at the bottom, and on wide screens lay out as two wide cards and three narrower ones. The five courses, fifty lessons, progress, and Continue Learning logic are unchanged.
 - Encyclopedia home: the hero uses the registered `longevity` photo instead of the microscope drawing. Article cards are softer, with a display-font title, muted summary, and a secondary "Read Full Article" button so the page is not a wall of purple buttons.
+
+### Stage 4d: Assessment and voice bar
+
+- Lifestyle assessment: numbered step circles under the progress bar (done steps show a check, the current one is filled and named; on phones only the numbers show). They are a visual list with `aria-current="step"`, not links, so validation still runs between steps. The progress bar uses a teal-to-royal fill.
+- Voice bar: while LifeZoi is reading aloud (`voice-bar-active`), the bar gets a teal ring and the play button a small pulsing gold dot; the pulse stops under reduced motion. No voice logic changed.
