@@ -4435,3 +4435,35 @@ input:not([type]), input[type="text"], input[type="number"], input[type="date"],
 :root .app-main :is(.lz-hello, .hero-panel, .wa-hero, .cy-banner) :is(a, button).btn-secondary:hover { background: var(--neutral-hover); }
 :root .app-main .wa-hero-icon { background: var(--surface-tint); }
 :root .app-main .cy-banner { gap: var(--space-4); }
+
+/* ---------- Stage 5: small phones. The header controls get their own row under the logo when the
+   two do not fit side by side, so nothing runs off the screen (Inter is a little wider than the old
+   body font, and Russian, Ukrainian and Greek labels are longer). ---------- */
+@media (max-width: 420px) {
+  .site-header, .public-header { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "account" "nav" "sub"; }
+  .site-account { justify-content: flex-start; flex-wrap: wrap; row-gap: var(--space-2); }
+  .public-header .site-account a { white-space: normal; }
+}
+/* The visitor header has two extra links (Free tools, Health tips), so it stacks a little earlier. */
+@media (max-width: 640px) {
+  .public-header { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "account"; }
+  .public-header .site-account { justify-content: flex-start; flex-wrap: wrap; row-gap: var(--space-2); }
+}
+.public-header .site-account { flex-wrap: wrap; row-gap: var(--space-2); min-width: 0; }
+/* Small phones: the Listen button may wrap its label instead of pushing past the screen edge. */
+@media (max-width: 400px) {
+  .voice-buttons .btn { flex: 1 1 100%; white-space: normal; text-align: center; }
+  .voice-page.voice-bar-compact { border-radius: var(--radius); }
+}
+/* One column that may shrink: a wide table or long word inside a page can no longer widen the
+   whole page (and the notes above it) past a phone screen. */
+.app-main, .public-main { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 400px) {
+  .app-main .voice-page { flex-wrap: wrap; }
+  .app-main .voice-page .voice-buttons { flex: 1 1 100%; min-width: 0; }
+  .app-main .voice-page .voice-buttons .btn { flex: 1 1 100%; min-width: 0; max-width: 100%; white-space: normal; }
+}
+/* Nested page stacks shrink too (zero specificity, so a component's own columns still win). */
+:where(.stack, .stack-lg, .ency) { grid-template-columns: minmax(0, 1fr); }
+.ency-badge { white-space: normal; }
+@media (max-width: 400px) { .music-fav { flex: 1 1 100%; white-space: normal; } }
