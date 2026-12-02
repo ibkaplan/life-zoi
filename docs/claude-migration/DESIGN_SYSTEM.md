@@ -21,6 +21,14 @@ The owner asked for a premium, modern wellness look (60% luxury wellness, 30% he
 - Inputs: 52px tall, clearer border, a purple focus ring.
 - The rules are in the "Design system 2026-12, stage 2" block at the end of `globals.css`.
 
+**Stage 3 (Dashboard).**
+
+- Welcome card: a short greeting by time of day ("Good morning, {name}!" with the first name from the person's own assessment, never for sample data), the line "Your wellness journey starts with small steps every day.", the existing note that lifeZoi does not diagnose or predict, and the music control (`WelcomeMusic` in `background-music/morning-welcome.tsx`). The LifeZoi Wellness Assistant sits beside it on wide screens and below it on phones; it opens the same `/ai-assistant` page as before.
+- "Your day at a glance": eight cards with a Lucide icon and a soft colour each: Today's movement (`/academy/move/studio/daily-movement`), Nutrition (`/academy/meals`), Hydration (the water counter on the members' home, `/#ws-title`), Sleep & rest (`/guided`), Breathing (`/breathe`), Brain training (`/focus`), Personal growth (`/training-academy`), and Daily recommendations (the panel at the bottom of the dashboard, `#recommendations`). They are links only and show no number.
+- The tiles, Wellness Score card and chart, and news stories got the quieter card style. Every calculation and data source is unchanged.
+- The "Listen to this page" control on every page is a slim row instead of a lavender box.
+- New strings are under `dashboard` in all four message files (`helloMorning` and the rest, `journeyLine`, `assistantArea`, `today*`). The UK, RU, and EL text was written by Claude and still needs a native speaker's read.
+
 Later stages ( Home and Dashboard, internal pages, phones, accessibility and languages, full test) are listed in the Stage 0 plan and add to this section as they land.
 
 ## Before the 2026-12 redesign

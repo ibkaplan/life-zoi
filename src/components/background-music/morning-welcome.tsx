@@ -14,6 +14,43 @@ function subscribeClock(onChange: () => void) {
 const currentPart = (): DayPart => dayPartFor(new Date().getHours());
 const morning = (): DayPart => "morning";
 
+/** The time of day on the visitor's own clock (the server renders morning). */
+export function useDayPart(): DayPart {
+  return useSyncExternalStore(subscribeClock, currentPart, morning);
+}
+
+/**
+ * The music part of the dashboard welcome on its own: the short note and the PLAY MUSIC control.
+ * Used inside the redesigned dashboard welcome (design system 2026-12). Music never starts on its own.
+ */
+export function WelcomeMusic() {
+  const { messages: m } = useLocale();
+  const music = useBackgroundMusic();
+  const part = useDayPart();
+  const off = music.ready && music.prefs.choice === "off";
+  const showStatus = music.ready && !off && music.status !== "idle";
+  return (
+    <div className="welcome-music">
+      {off ? (
+        <p className="hint">{m.music.welcomeOff}</p>
+      ) : (
+        <div className="morning-actions">
+          <span className="morning-note" aria-hidden="true">
+            <MusicNoteIcon size={22} />
+          </span>
+          <PlayPauseButton label={part === "morning" ? m.music.playMorning : m.music.playMusic} className="btn morning-play" />
+          <p className="welcome-music-note">{m.music.welcomeLede}</p>
+        </div>
+      )}
+      {showStatus ? (
+        <p className="hint" role="status">
+          {statusText(m, music.status, music.holdReason)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 /** The dashboard greeting with the optional PLAY MORNING MUSIC control. Music never starts on its own here. */
 export function MorningWelcome({ firstName }: { firstName?: string }) {
   const { messages: m } = useLocale();

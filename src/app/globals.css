@@ -4374,3 +4374,27 @@ input:not([type]), input[type="text"], input[type="number"], input[type="date"],
 
 /* Calm layout: a plain, solid sidebar. */
 :root[data-calm="on"] .site-sidebar { backdrop-filter: none; background: var(--surface); }
+
+/* ---------- Stage 3: news as editorial cards ---------- */
+.news-card { border-top: 1px solid var(--card-line); }
+.news-health { background: var(--surface); }
+.news-list { gap: var(--space-3); }
+.news-story {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition: background-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.news-story:hover { background: var(--surface); box-shadow: var(--shadow-sm); }
+.news-story h3 { font-family: var(--font-display-family), "Manrope", system-ui, sans-serif; font-weight: 700; font-size: var(--text-lg); letter-spacing: -0.01em; }
+.news-byline { font-size: var(--text-sm); }
+
+/* ---------- Stage 3: the "Listen to this page" bar is a quiet row, not a lavender box ---------- */
+.voice-bar { background: var(--surface); border-color: var(--card-line); box-shadow: var(--shadow-sm); }
+.voice-page.voice-bar-compact { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); }
+@media (min-width: 561px) {
+  .voice-page.voice-bar-compact { grid-auto-flow: column; align-items: center; justify-content: start; gap: var(--space-4); }
+  .voice-page.voice-bar-compact .voice-options[open] { grid-column: 1 / -1; }
+}
+.voice-page .voice-options summary { color: var(--royal); }
