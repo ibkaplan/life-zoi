@@ -1,5 +1,6 @@
 "use client";
 
+import { FindMovementHero } from "@/components/premium/section-bands";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AudioFocusClaim } from "@/components/background-music/use-audio-focus";
@@ -201,14 +202,15 @@ export function FindMyMovement() {
 
   return (
     <div className="studio stack-lg">
-      <p className="kicker">{t("Movement Studio")}</p>
-      <h1>{t("Find My Movement")}</h1>
-      <p className="lede">{t("Choose your activity and start moving!")}</p>
-      <p>
-        {t(
-          "Pick minutes, position, goal, and level. Every filter works together, and the videos below change as you choose. Press Play video to start here on LifeZoi.",
-        )}
-      </p>
+      <FindMovementHero
+        text={
+          <p>
+            {t(
+              "Pick minutes, position, goal, and level. Every filter works together, and the videos below change as you choose. Press Play video to start here on LifeZoi.",
+            )}
+          </p>
+        }
+      />
       <aside className="studio-safety" role="note">
         <h2>{t("Safety")}</h2>
         <p>{t(SAFETY_LINE)}</p>
@@ -240,6 +242,10 @@ export function FindMyMovement() {
           options={[any, ...FIND_LEVELS.map((level) => ({ value: level, label: t(FIND_LEVEL_TEXT[level]) }))]}
           onChange={(value) => set("level", value as FindFilters["level"])}
         />
+        <p className="pz-match" aria-live="polite">
+          <span className="pz-match-dot" aria-hidden="true" />
+          {t("{count} videos match your choices", { count: results.length })}
+        </p>
         {anyActive ? (
           <button type="button" className="btn btn-ghost find-clear" onClick={() => setFilters(ANY_FILTERS)}>
             {t("Clear all filters")}

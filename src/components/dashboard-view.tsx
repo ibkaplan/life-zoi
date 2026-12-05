@@ -22,6 +22,8 @@ import { DIGNITY_NOTE, purposeReflection } from "@/lib/purpose";
 import { ReviewInvitation } from "@/components/feedback/review-invitation";
 import { HabitChallenge } from "@/components/habit-challenge/habit-challenge";
 import { MiniCourses } from "@/components/courses/mini-courses";
+import { EditorialImg, PhotoTile, ProgressRing } from "@/components/premium/premium";
+import { wellnessScore } from "@/lib/wellness-score";
 
 type TodayKey = "movement" | "nutrition" | "hydration" | "sleep" | "breathing" | "brain" | "growth" | "recommendations";
 
@@ -53,14 +55,16 @@ export function DashboardView() {
   const done = monthCheckIns.filter((item) => item.done).length;
   const name = latest?.answers.displayName || session.draft.displayName;
   const first = sample ? undefined : firstNameOf(name);
+  const score = wellnessScore(session.history);
   const hello = first
     ? fmt(part === "morning" ? d.helloMorningName : part === "afternoon" ? d.helloAfternoonName : d.helloEveningName, { name: first })
     : part === "morning" ? d.helloMorning : part === "afternoon" ? d.helloAfternoon : d.helloEvening;
 
   return (
-    <div className="stack-lg dash">
+    <div className="stack-lg dash pz-dash">
       <section className="dash-welcome" aria-labelledby="dash-welcome-title">
         <div className="dash-welcome-copy">
+          <EditorialImg id="coupleLaugh" decorative className="pz-welcome-photo" sizes="40vw" />
           <p className="kicker">{d.kicker}</p>
           <h1 id="dash-welcome-title">{hello}</h1>
           <p className="dash-welcome-sub">{d.journeyLine}</p>
@@ -99,6 +103,44 @@ export function DashboardView() {
           ))}
         </ul>
       </section>
+      <section className="pz-pulse" aria-label={t("Your progress at a glance")}>
+        <article className="pz-cell pz-cell-lav">
+          <ProgressRing
+            value={score ? score.current.met.length : null}
+            max={score ? score.current.counted : 7}
+            label={score ? t("{met} of {counted} habit areas in line with guidance", { met: score.current.met.length, counted: score.current.counted }) : t("No score yet")}
+            empty="?"
+          />
+          <div>
+            <h2>{t("My Wellness Score")}</h2>
+            <p>{score ? t("{met} of {counted} habit areas in line with guidance", { met: score.current.met.length, counted: score.current.counted }) : t("Appears after your first lifestyle assessment.")}</p>
+            <Link className="pz-cell-link" href="#ws-title">{t("See details")} <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </article>
+        <article className="pz-cell pz-cell-gold">
+          <ProgressRing
+            tone="gold"
+            value={monthCheckIns.length ? done : null}
+            max={monthCheckIns.length || 1}
+            label={monthCheckIns.length ? fmt(d.monthCount, { count: monthCheckIns.length, done }) : d.monthEmpty}
+          />
+          <div>
+            <h2>{t("This month's check-ins")}</h2>
+            <p>{monthCheckIns.length ? fmt(d.monthCount, { count: monthCheckIns.length, done }) : d.monthEmpty}</p>
+            <Link className="pz-cell-link" href="/progress">{d.goProgress} <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </article>
+        <PhotoTile
+          linkAs={Link}
+          href="/outlook"
+          photo="valleyHike"
+          size="sm"
+          eyebrow={t("Life outlook")}
+          title={t("Healthy years, explained")}
+          text={t("Public population figures and the habits that shape them. Never a personal prediction.")}
+        />
+      </section>
+      {sample ? <p className="hint">{d.fromSample}</p> : null}
       <WellnessScoreCard history={session.history} monthCheckIns={monthCheckIns} sample={sample} />
       {sample ? null : <ReviewInvitation />}
       <section className="dash-tiles" aria-label={t("Main tools")}>
@@ -140,6 +182,7 @@ export function DashboardView() {
       <TopicGallery />
       <NewsSections />
       <article className="card stack dash-card dash-matters">
+        <EditorialImg id="family" decorative className="pz-matters-photo" sizes="(min-width: 1000px) 40vw, 100vw" />
         <p className="kicker">{d.mattersKicker}</p>
         <h2>{d.mattersTitle}</h2>
         <p>{d.mattersText}</p>
@@ -190,7 +233,7 @@ export function DashboardView() {
       </section>
       <section className="stack">
         <h2>{d.learn}</h2>
-        <div className="grid-2">
+        <div className="grid-2 pz-learn">
           {Object.entries(d.learnLinks).map(([href, { title, text }]) => (
             <Link key={href} className="card learn-link" href={href}>
               <h3>{title}</h3>
@@ -208,6 +251,10 @@ export function DashboardView() {
           <p>{fmt(d.monthCount, { count: monthCheckIns.length, done })}</p>
         )}
         <Link href="/progress">{d.goProgress}</Link>
+      </section>
+      <section className="pz-band pz-motivation" aria-label={t("A thought for today")}>
+        <p className="pz-eyebrow">{t("A thought for today")}</p>
+        <p className="pz-quote">{t("Small steps, taken often, are how lasting change begins. Choose one kind thing for your body or mind today.")}</p>
       </section>
       <div id="recommendations" className="dash-anchor">
         <RecommendationsPanel answers={latest?.answers ?? null} />

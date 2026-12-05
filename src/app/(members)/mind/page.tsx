@@ -5,6 +5,8 @@ import { MindShell } from "@/components/mind/shared";
 import { MIND_AREAS } from "@/lib/mind/areas";
 import { MindTalk } from "@/components/mind/mind-talk";
 
+import { MindCalmBand } from "@/components/premium/section-bands";
+
 export const metadata: Metadata = {
   title: "LifeZoi Mind",
   description: "LifeZoi Mind, your personal emotional wellness companion: talk by voice or text, optional self-assessments, guided exercises, a 7-day plan, and a psychology encyclopedia. Educational, not therapy.",
@@ -32,6 +34,7 @@ export default function MindPage() {
           ))}
         </div>
       </section>
+      <MindCalmBand />
     </MindShell>
   );
 }

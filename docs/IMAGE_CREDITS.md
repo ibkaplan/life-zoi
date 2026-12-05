@@ -50,3 +50,39 @@ Unchanged by this work. Landing-page images are in `public/home/`, and page phot
 2. Resize to at most 960 px wide, save as WebP under 200 KB in `public/imagery/`.
 3. Add an entry to `PHOTOS` in `src/lib/imagery/registry.ts` with `alt` text in `msg(...)`, the credit, and a rough `ages` band.
 4. Add a row here, add the `alt` text to the uk, ru and el catalogs (`node scripts/i18n-merge.mjs . pages <file>`), and run `npm test`.
+
+## Editorial photos (premium pass, 2026-12-05)
+
+Free Unsplash photos under the [Unsplash License](https://unsplash.com/license) (free to use, no permission needed). Each was downloaded once at 1200 px wide, saved as WebP, and stored as `public/editorial/<key>.webp`; nothing is loaded from Unsplash at run time. Listed in `src/lib/imagery/editorial.ts`; `editorial.test.ts` checks that none is listed twice and that every stored file exists, is WebP, is 1200 px wide, and is under 250 KB. Illustrative only: none shows a LifeZoi member or stands in for a named person.
+
+| Key | What it shows | Source |
+| --- | --- | --- |
+| `heroJoy` | An older woman with silver hair stretches her arms wide among tall trees, eyes closed. | [Unsplash](https://unsplash.com/photos/woman-spreading-arms-during-daytime-1nQwAqD0gAs) |
+| `friendsTalk` | Three older friends talk and laugh together. | [Unsplash](https://unsplash.com/photos/three-seniors-talking-and-smiling-together-GJaWV0YoBeU) |
+| `parkExercise` | A group of older adults exercises together in a leafy park. | [Unsplash](https://unsplash.com/photos/seniors-exercising-together-outdoors-in-a-park-f1VbC8-t37s) |
+| `coupleDance` | An older couple dances joyfully in their living room. | [Unsplash](https://unsplash.com/photos/elderly-couple-dancing-joyfully-in-a-living-room-VpGeuzRDYAo) |
+| `saladBowl` | A bowl of fresh greens, avocado, tomatoes, and red cabbage. | [Unsplash](https://unsplash.com/photos/bowl-of-vegetable-salads-IGfIGP5ONV0) |
+| `seaRest` | A smiling older woman rests on rocks by the sea. | [Unsplash](https://unsplash.com/photos/woman-sitting-on-seashore-jeEedhJXoR0) |
+| `gardenCalm` | A grey-haired woman sits in a garden with her hands together, looking up calmly. | [Unsplash](https://unsplash.com/photos/woman-in-blue-sleeveless-shirt-sitting-on-chair-mpFCdBq2vcE) |
+| `forestLight` | Sunbeams shine through a green forest. | [Unsplash](https://unsplash.com/photos/sunbeams-shining-through-a-lush-green-forest-ovPxIpIZotw) |
+| `gymStretch` | An older woman with short blonde hair stretches her arm in a gym. | [Unsplash](https://unsplash.com/photos/an-older-woman-with-short-blonde-hair-in-a-gym-qxoyXncsJUA) |
+| `valleyHike` | Hikers walk in a line through a green mountain valley. | [Unsplash](https://unsplash.com/photos/people-hiking-on-green-grass-field-during-daytime-Ms_p0I5DQSM) |
+| `pilatesStudio` | A woman exercises on a Pilates reformer in a bright studio. | [Unsplash](https://unsplash.com/photos/woman-does-pilates-on-a-machine-in-a-studio-5JQxj-zc5ng) |
+| `dumbbells` | A man in a blue shirt carries a pair of dumbbells. | [Unsplash](https://unsplash.com/photos/man-in-blue-shirt-carrying-black-dumbbells-cLWyv4YTbJw) |
+| `coupleLaugh` | An older man and woman laugh together outdoors. | [Unsplash](https://unsplash.com/photos/man-and-woman-laughing-outdoors-NynbwXAaJTc) |
+| `headphones` | Headphones on a warm yellow background. | [Unsplash](https://unsplash.com/photos/black-wireless-headphones-dBwadhWa-lI) |
+| `grainBowl` | A colourful grain bowl with vegetables on a wooden table. | [Unsplash](https://unsplash.com/photos/a-bowl-of-food-sitting-on-a-wooden-table-WA8g4G4Go8U) |
+| `breakfastTable` | A plate of greens, eggs, and avocado on a rustic table. | [Unsplash](https://unsplash.com/photos/poached-egg-with-vegetables-and-tomatoes-on-blue-plate-jUPOXXRNdcA) |
+| `womenTalk` | Three women of different ages talk and smile together. | [Unsplash](https://unsplash.com/photos/three-women-talking-and-smiling-in-a-room-4O7MT3s9ElY) |
+| `beachTaiChi` | An older woman practises tai chi on a quiet beach. | [Unsplash](https://unsplash.com/photos/woman-practices-tai-chi-on-the-beach-eVTv0dsBgt8) |
+| `family` | Three generations of a family sit together outdoors. | [Unsplash](https://unsplash.com/photos/a-multi-generational-family-poses-for-a-portrait-outdoors-2YVN8PeiNm4) |
+| `seatedBands` | Older adults exercise with resistance bands while seated. | [Unsplash](https://unsplash.com/photos/a-group-of-people-exercising-kB4FXX1KXhQ) |
+| `womenDanceClass` | A group of older women dances together in a bright room. | [Unsplash](https://unsplash.com/photos/a-group-of-older-women-dancing-in-a-room-XDH1y3RTYyI) |
+| `homeStretch` | A woman with grey hair stretches in a sunlit room. | [Unsplash](https://unsplash.com/photos/woman-with-grey-hair-stretching-in-a-sunlit-room-AQOwYlKAGrg) |
+| `wordGame` | A word game board with letter tiles. | [Unsplash](https://unsplash.com/photos/closeup-photo-of-scrabble-game-board-mmoyZb1cI0A) |
+| `yogaMat` | A woman sits on a yoga mat in a bright, quiet room. | [Unsplash](https://unsplash.com/photos/girl-in-white-long-sleeve-shirt-and-blue-pants-sitting-on-white-floor-8faYlfIB5bs) |
+| `parkMeditation` | A person sits cross-legged on a mat in a park with arms raised. | [Unsplash](https://unsplash.com/photos/woman-meditating-in-a-park-with-arms-raised-AvJpaoRuA80) |
+| `seatedTwist` | A woman does a gentle seated twist on a mat at home. | [Unsplash](https://unsplash.com/photos/woman-doing-a-seated-spinal-twist-yoga-pose-bJ8QfntS3Gc) |
+| `armsUp` | An older woman raises both hands in the air. | [Unsplash](https://unsplash.com/photos/a-woman-with-her-hands-up-in-the-air-0PAp9v-t7e4) |
+| `restfulSleep` | A woman sleeps peacefully under a blue blanket. | [Unsplash](https://unsplash.com/photos/a-woman-sleeping-on-a-bed-with-a-blue-blanket-6qxUg4jTWdE) |
+| `marketVeg` | Fresh cauliflower, broccoli, radishes, and onions on a market stall. | [Unsplash](https://unsplash.com/photos/fresh-vegetables-on-market-stall-Zaiuy5dKeCk) |

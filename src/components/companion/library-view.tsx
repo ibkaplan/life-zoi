@@ -1,5 +1,6 @@
 "use client";
 
+import { LibraryHero } from "@/components/premium/section-bands";
 import Link from "next/link";
 import { FavoriteButton, RatingControl, SaveNote, VideoPlayer } from "@/components/companion/shared";
 import { MovementPreferences } from "@/components/companion/movement-finder";
@@ -52,14 +53,16 @@ export function WellnessLibraryView() {
     .slice(0, 6);
   return (
     <div className="stack-lg">
-      <div className="lz-hello">
-        <p className="kicker">
-          {t("Movement")} · {t("Wellness Library")}
-        </p>
-        <h1>{t("Wellness Library")}</h1>
-        <p>{t("Choose an activity and how long you have. Your session plays right here.")}</p>
-        <p>{t("Every class is a real video with an instructor, played with YouTube's official player inside LifeZoi.")}</p>
-      </div>
+      <LibraryHero
+        kicker={`${t("Movement")} · ${t("Wellness Library")}`}
+        title={t("Wellness Library")}
+        text={
+          <>
+            <p>{t("Choose an activity and how long you have. Your session plays right here.")}</p>
+            <p className="pz-note">{t("Every class is a real video with an instructor, played with YouTube's official player inside LifeZoi.")}</p>
+          </>
+        }
+      />
       <SaveNote />
       <ChairYogaBanner />
       <VideoLibrary />

@@ -11,6 +11,8 @@ import { exerciseById } from "@/lib/mind/exercises";
 import { OUTSIDE_US_LINE, STANDING_SAFETY_LINE, US_CRISIS_ACTIONS } from "@/lib/mind/safety";
 import { bindMindOwner, getMindServerSnapshot, getMindSnapshot, subscribeMind } from "@/lib/mind/store";
 import "./mind.css";
+import { FloatCard, PremiumHero } from "@/components/premium/premium";
+import { HeartHandshake, Sparkles } from "lucide-react";
 
 const TABS = [
   { href: "/mind", label: "Talk" },
@@ -83,11 +85,34 @@ export function MindShell({
   const current = TABS.filter((tab) => pathname === tab.href || (tab.href !== "/mind" && pathname.startsWith(`${tab.href}/`))).pop()?.href ?? (pathname === "/mind" ? "/mind" : null);
   return (
     <div className="mind" lang={locale}>
-      <header className={hero ? "mind-hero" : "stack"}>
-        <p className="kicker">LifeZoi Mind</p>
-        <h1>{t(title)}</h1>
-        {intro ? <p className={hero ? "mind-hero-sub" : "lede"}>{t(intro)}</p> : null}
-      </header>
+      {hero ? (
+        <PremiumHero
+          as="header"
+          tone="night"
+          labelledBy="mind-title"
+          kicker="LifeZoi Mind"
+          title={t(title)}
+          text={intro ? <p>{t(intro)}</p> : undefined}
+          collage={
+            <div className="pz-mind-art">
+              <div className="pz-orb" aria-hidden="true">
+                <span />
+                <p className="pz-orb-label">{t("Breathe in… and out")}</p>
+              </div>
+              <div className="pz-mind-cards">
+                <FloatCard icon={HeartHandshake} title={t("Talk it through")} text={t("By voice or by typing")} tone="glass" />
+                <FloatCard icon={Sparkles} title={t("Calm exercises")} text={t("Breathing, grounding, and rest")} tone="ivory" />
+              </div>
+            </div>
+          }
+        />
+      ) : (
+        <header className="stack">
+          <p className="kicker">LifeZoi Mind</p>
+          <h1>{t(title)}</h1>
+          {intro ? <p className="lede">{t(intro)}</p> : null}
+        </header>
+      )}
       <nav className="mind-tabs" aria-label={t("LifeZoi Mind sections")}>
         {TABS.map((tab) => (
           <Link key={tab.href} href={tab.href} aria-current={current === tab.href ? "page" : undefined}>

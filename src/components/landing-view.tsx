@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { FreeCards } from "@/components/free/free-hub";
 import { useMessages, useT } from "@/components/locale-provider";
 import { PublicFooter, PublicHeader } from "@/components/public-shell";
+import { PhotoCollage, PhotoCredit, PremiumHero, PhotoTile } from "@/components/premium/premium";
+import { Leaf, Wind } from "lucide-react";
 import { hubGroup } from "@/lib/free/hub";
 import { inviteTokenFromInput } from "@/lib/invitations/link";
 
@@ -31,35 +32,47 @@ export function LandingView() {
     <div className="home landing">
       <PublicHeader />
       <main id="main">
-        <section className="page home-hero landing-hero">
-          <div className="home-copy">
-            <p className="home-kicker">{h.kicker}</p>
-            <p className="script brand-line">{h.brandLine}</p>
-            <h1>{a.landingTitle}</h1>
-            <p className="home-support">{a.landingText}</p>
-            <div className="home-actions">
-              <Link className="home-btn home-btn-primary" href="/sign-in">
-                <span>{a.logIn}</span>
-              </Link>
-              <a className="home-btn home-btn-secondary" href="#invitation">
-                <span>{a.haveInvitation}</span>
-              </a>
-            </div>
-            <p className="home-disclaimer" role="note">
+        <div className="page landing-hero">
+          <PremiumHero
+            labelledBy="landing-title"
+            kicker={h.kicker}
+            title={t("Live Better. Feel Better.")}
+            accent={t("Discover Your Potential.")}
+            text={
+              <>
+                <p>{t("Your personal companion for a healthier, happier, and more balanced life.")}</p>
+                <p className="pz-note">{a.landingText}</p>
+              </>
+            }
+            actions={
+              <>
+                <Link className="pz-btn pz-btn-gold" href="/sign-in">
+                  {a.logIn}
+                </Link>
+                <a className="pz-btn pz-btn-light" href="#invitation">
+                  {a.haveInvitation}
+                </a>
+              </>
+            }
+            collage={
+              <PhotoCollage
+                priority
+                main="heroJoy"
+                second="coupleLaugh"
+                third="saladBowl"
+                cards={[
+                  { icon: Leaf, title: t("Move every day"), text: t("Gentle classes for every level"), tone: "glass" },
+                  { icon: Wind, title: t("Calm mind"), text: t("Breathing and guided rest"), tone: "ivory" },
+                ]}
+              />
+            }
+          >
+            <p className="pz-hero-text pz-note" role="note">
               {a.membersOnly}
             </p>
-          </div>
-          <figure className="home-hero-photo">
-            <Image
-              src="/home/hero-meadow.webp"
-              width={1600}
-              height={1200}
-              priority
-              sizes="(min-width: 860px) 46vw, 100vw"
-              alt={h.heroAlt}
-            />
-          </figure>
-        </section>
+            <PhotoCredit />
+          </PremiumHero>
+        </div>
 
         <section className="page stack landing-free" aria-labelledby="landing-free-title">
           <div className="stack">
@@ -74,14 +87,18 @@ export function LandingView() {
         </section>
 
         <section className="page landing-tips" aria-labelledby="landing-tips-title">
-          <div className="card stack">
-            <h2 id="landing-tips-title">{t("Free health tips for everyone")}</h2>
-            <p>{t("Short articles about walking, sleep, water, food, stress, and staying in touch, each linked to public health guidance. No account needed.")}</p>
-            <div className="actions">
-              <Link className="btn btn-primary" href="/blog">
-                {t("Read health tips")}
-              </Link>
+          <div className="pz-band pz-split">
+            <div className="stack">
+              <p className="pz-eyebrow">{t("Free for everyone")}</p>
+              <h2 id="landing-tips-title">{t("Free health tips for everyone")}</h2>
+              <p>{t("Short articles about walking, sleep, water, food, stress, and staying in touch, each linked to public health guidance. No account needed.")}</p>
+              <div className="actions">
+                <Link className="pz-btn pz-btn-gold" href="/blog">
+                  {t("Read health tips")}
+                </Link>
+              </div>
             </div>
+            <PhotoTile linkAs={Link} href="/blog" photo="valleyHike" eyebrow={t("Health tips")} title={t("Walking, sleep, food, and calm")} size="tall" />
           </div>
         </section>
 
