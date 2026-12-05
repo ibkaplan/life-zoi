@@ -134,7 +134,7 @@ body {
 
 /* Header controls: soft glass pills. */
 .site-account :is(a, button) { border-radius: var(--radius-pill); }
-.site-header { backdrop-filter: saturate(140%) blur(14px); }
+/* No backdrop-filter on .site-header: it would become the containing block of the fixed phone tab bar inside it and pull the bar up to the top. */
 
 /* Phone tab bar: a floating glass dock. */
 @media (max-width: 999px) {
