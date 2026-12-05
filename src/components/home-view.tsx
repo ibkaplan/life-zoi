@@ -12,6 +12,8 @@ import { StorageNote } from "@/components/storage-note";
 import { InstallHint } from "@/components/pwa/install-hint";
 import { VoiceCompanion } from "@/components/voice-companion/voice-companion";
 import { useMessages, useT } from "@/components/locale-provider";
+import { HomeHeroPremium, HomePillars } from "@/components/premium/home-hero";
+import { PhotoCollage, Reveal } from "@/components/premium/premium";
 import { sources } from "@/lib/sources";
 
 const cards = [
@@ -86,6 +88,10 @@ export function HomeView() {
       <SiteNav />
       <main id="main">
         <InstallHint className="page home-install" />
+        {/* Premium pass 2026-12-05: the editorial hero opens the members' home; LifeZoi Daily follows at once. */}
+        <div className="page pz-home-hero">
+          <HomeHeroPremium />
+        </div>
         {/* LifeZoi Daily comes first after logging in. The rest of the homepage is unchanged below it. */}
         <div className="page home-daily">
           <LifeZoiDaily variant="home" />
@@ -118,17 +124,14 @@ export function HomeView() {
             </p>
             <p>{h.dignity}</p>
           </div>
-          <figure className="home-hero-photo">
-            <Image
-              src="/home/hero-meadow.webp"
-              width={1600}
-              height={1200}
-              priority
-              sizes="(min-width: 860px) 46vw, 100vw"
-              alt={h.heroAlt}
-            />
-          </figure>
+          <div className="pz-light home-hero-collage">
+            <PhotoCollage main="coupleDance" second="saladBowl" third="forestLight" />
+          </div>
         </section>
+
+        <Reveal className="page">
+          <HomePillars />
+        </Reveal>
 
         <section className="page home-companion" aria-labelledby="home-companion-title">
           <div className="home-section-head">

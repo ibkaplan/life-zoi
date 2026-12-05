@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Manrope, Noto_Serif_Display } from "next/font/google";
 import { AppearanceSync } from "@/components/appearance";
 import { DisplaySync } from "@/components/display-prefs";
 import { BackgroundMusicProvider } from "@/components/background-music/provider";
@@ -17,6 +17,7 @@ import { DISPLAY_BOOT_SCRIPT } from "@/lib/display-prefs";
 import { LOCALE_BOOT_SCRIPT } from "@/lib/i18n/boot-script";
 import { APP_NAME, THEME_COLOR } from "@/lib/pwa/config";
 import "./globals.css";
+import "./premium.css";
 
 /**
  * Design system 2026-12 (docs/claude-migration/DESIGN_SYSTEM.md): Manrope for headings and Inter
@@ -28,6 +29,18 @@ import "./globals.css";
 const display = Manrope({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"],
   variable: "--font-display-family",
+  preload: false,
+  display: "swap",
+});
+
+/**
+ * Premium pass (2026-12-05): an editorial serif for page and section headlines only. Noto Serif
+ * Display has Latin, Cyrillic, and Greek, so all four languages keep one look. Body text stays Inter.
+ */
+const serif = Noto_Serif_Display({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek"],
+  variable: "--font-serif-family",
+  style: ["normal", "italic"],
   preload: false,
   display: "swap",
 });
@@ -68,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable}`}
+      className={`${display.variable} ${serif.variable} ${sans.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOT_SCRIPT }} />

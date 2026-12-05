@@ -8,7 +8,8 @@ import { DidYouKnow } from "@/components/encyclopedia/facts-view";
 import { StoriesTeaser } from "@/components/encyclopedia/stories-view";
 import { Illustration } from "@/components/encyclopedia/illustrations";
 import "@/components/imagery/imagery.css";
-import { LzPhoto } from "@/components/imagery/lz-photo";
+import { PhotoCollage, PhotoCredit, PhotoTile, PremiumHero, Reveal, SectionHead } from "@/components/premium/premium";
+import { BookOpenCheck, Lightbulb } from "lucide-react";
 import { ArticleCard, Disclaimer, EnglishOnlyNote, EvidenceLegend } from "@/components/encyclopedia/parts";
 import { useArticles, useRecentArticles } from "@/components/encyclopedia/use-encyclopedia";
 import { featuredArticles, findArticle, inCategory, recentlyUpdated, searchArticles } from "@/lib/encyclopedia/catalog";
@@ -116,15 +117,38 @@ export function EncyclopediaLanding() {
 
   return (
     <div className="ency stack-lg">
-      <header className="ency-hero">
-        <div className="ency-hero-text">
-          <p className="ency-kicker">{t(ENCYCLOPEDIA_TAGLINE)}</p>
-          <h1>{t(ENCYCLOPEDIA_TITLE)}</h1>
-          <p className="ency-subtitle">{t(ENCYCLOPEDIA_SUBTITLE)}</p>
-          <p>{t(ENCYCLOPEDIA_INTRO)}</p>
-        </div>
-        <LzPhoto id="longevity" variant="inset" className="ency-hero-photo" />
-      </header>
+      <PremiumHero
+        as="header"
+        labelledBy="ency-title"
+        tone="night"
+        kicker={t(ENCYCLOPEDIA_TAGLINE)}
+        title={t(ENCYCLOPEDIA_TITLE)}
+        text={
+          <>
+            <p className="ency-subtitle">{t(ENCYCLOPEDIA_SUBTITLE)}</p>
+            <p>{t(ENCYCLOPEDIA_INTRO)}</p>
+          </>
+        }
+        actions={
+          <>
+            <Link className="pz-btn pz-btn-gold" href="#ency-browse">{t("Read the Encyclopedia")}</Link>
+            <Link className="pz-btn pz-btn-light" href="/lifezoi-ai">{t("Ask LifeZoi AI")}</Link>
+          </>
+        }
+        collage={
+          <PhotoCollage
+            main="valleyHike"
+            second="breakfastTable"
+            third="wordGame"
+            cards={[
+              { icon: BookOpenCheck, title: t("Evidence labels"), text: t("On every claim, with sources"), tone: "glass" },
+              { icon: Lightbulb, title: t("Did You Know?"), text: t("Short facts with a source"), tone: "ivory" },
+            ]}
+          />
+        }
+      >
+        <PhotoCredit />
+      </PremiumHero>
 
       <EncyclopediaSearch />
       <EnglishOnlyNote />
@@ -168,6 +192,22 @@ export function EncyclopediaLanding() {
           <span>{t("Eastern & Western Medicine")}</span>
         </Link>
       </nav>
+
+      <Reveal>
+        <section className="stack" aria-labelledby="ency-magazine-title">
+          <SectionHead id="ency-magazine-title" eyebrow={t("The LifeZoi health magazine")} title={t("Explore by theme")} text={t("Longevity, nutrition, the brain, sleep, and two traditions of medicine, each with sources and evidence labels.")} />
+          <div className="pz-mosaic">
+            <PhotoTile linkAs={Link} size="lg" href="/encyclopedia/categories/longevity" photo="coupleDance" eyebrow={t("Healthy aging")} title={t("Longevity & Healthy Aging")} text={t("Staying strong, independent, and connected as the years go by.")} />
+            <PhotoTile linkAs={Link} href="/encyclopedia/categories/nutrition" photo="saladBowl" eyebrow={t("Nutrition")} title={t("Nutrition & Healthy Eating")} />
+            <PhotoTile linkAs={Link} href="/encyclopedia/categories/brain" photo="wordGame" eyebrow={t("Brain health")} title={t("Brain Health & Memory")} />
+            <PhotoTile linkAs={Link} href="/encyclopedia/categories/sleep-stress" photo="restfulSleep" eyebrow={t("Sleep")} title={t("Sleep & Stress")} />
+            <PhotoTile linkAs={Link} size="wide" href="/encyclopedia/eastern-western" photo="beachTaiChi" eyebrow={t("Eastern & Western Medicine")} title={t("Two approaches to understanding health")} />
+            <PhotoTile linkAs={Link} href="/encyclopedia/categories/medical-discoveries" photo="forestLight" eyebrow={t("Medical Discoveries")} title={t("60 years of breakthroughs")} />
+            <PhotoTile linkAs={Link} href="/encyclopedia/stories" photo="valleyHike" eyebrow={t("Real People. Real Stories.")} title={t("Real health journeys")} text={t("Documented stories, told with their sources.")} />
+            <PhotoTile linkAs={Link} href="/encyclopedia/categories/heart" photo="parkExercise" eyebrow={t("Heart")} title={t("Heart Health & Circulation")} />
+          </div>
+        </section>
+      </Reveal>
 
       <DidYouKnow />
 

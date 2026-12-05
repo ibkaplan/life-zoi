@@ -1,7 +1,7 @@
 "use client";
 
+import { MusicHero } from "@/components/premium/section-bands";
 import { useEffect, useRef } from "react";
-import { Art } from "@/components/companion/art";
 import { useProfile } from "@/components/companion/use-profile";
 import { useLocale } from "@/components/locale-provider";
 import { isSounding, useBackgroundMusic, useMusicProgress } from "@/components/background-music/provider";
@@ -149,15 +149,7 @@ export function MusicView() {
 
   return (
     <div className="stack-lg">
-      <div className="lz-hero-row">
-        <div className="lz-hello">
-          <p className="kicker">{L.kicker}</p>
-          <h1>{L.title}</h1>
-          <p className="script brand-line">{L.brandLine}</p>
-          <p>{L.intro}</p>
-        </div>
-        <Art name="music" />
-      </div>
+      <MusicHero kicker={L.kicker} title={L.title} brandLine={L.brandLine} text={<p>{L.intro}</p>} />
       {sample ? <p className="hint">{L.sampleNote}</p> : null}
       {today?.listeningMinutes ? <p className="alert alert-ok">{fmt(L.listenedToday, { minutes: today.listeningMinutes })}</p> : null}
 

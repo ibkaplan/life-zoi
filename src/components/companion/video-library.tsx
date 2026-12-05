@@ -1,5 +1,7 @@
 "use client";
 
+import { EditorialImg } from "@/components/premium/premium";
+import { LIBRARY_PHOTOS } from "@/components/premium/section-bands";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Activity, Armchair, Brain, Dumbbell, Flame, Flower2, HeartPulse, Leaf, Music2, PersonStanding, Scale, StretchHorizontal, Waves, Wind, type LucideIcon } from "lucide-react";
 import { AudioFocusClaim } from "@/components/background-music/use-audio-focus";
@@ -381,13 +383,14 @@ export function VideoLibrary({ initialCategory = "pilates" }: { initialCategory?
             <button
               key={value}
               type="button"
-              className={`vl-category vl-cat-${value}`}
+              className={`vl-category vl-cat-${value} pz-vl-photo`}
               aria-pressed={value === category}
               onClick={() => {
                 setCategory(value);
                 window.requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
               }}
             >
+              <EditorialImg id={LIBRARY_PHOTOS[value]} decorative sizes="(min-width: 1000px) 16vw, 45vw" />
               <span className="vl-category-icon" aria-hidden="true">
                 {(() => {
                   const Icon = ICONS[value];
