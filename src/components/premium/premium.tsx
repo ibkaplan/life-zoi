@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { useT } from "@/components/locale-provider";
-import { EDITORIAL, editorialSrcSet, editorialUrl, type EditorialId } from "@/lib/imagery/editorial";
+import { EDITORIAL, editorialUrl, type EditorialId } from "@/lib/imagery/editorial";
 
 /**
  * Shared pieces of the 2026-12 premium design system (docs/claude-migration/DESIGN_SYSTEM.md):
@@ -40,12 +40,11 @@ export function EditorialImg({
   return (
     <span className={`pz-img${className ? ` ${className}` : ""}`} data-failed={failed || undefined}>
       {failed ? null : (
-        // A plain <img>: Unsplash resizes the photo for free, so Vercel's optimiser is not used.
+        // A plain <img> of the stored 1200-pixel WebP in public/editorial/; Vercel's optimiser is not used.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={imgRef}
-          src={editorialUrl(id, 1200)}
-          srcSet={editorialSrcSet(id)}
+          src={editorialUrl(id)}
           sizes={sizes}
           alt={decorative ? "" : t(photo.alt)}
           loading={priority ? "eager" : "lazy"}

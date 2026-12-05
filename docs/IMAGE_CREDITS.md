@@ -53,7 +53,7 @@ Unchanged by this work. Landing-page images are in `public/home/`, and page phot
 
 ## Editorial photos (premium pass, 2026-12-05)
 
-Served from Unsplash's free CDN under the [Unsplash License](https://unsplash.com/license) (free to use, no permission needed). Listed in `src/lib/imagery/editorial.ts`; `editorial.test.ts` checks that none is listed twice. Illustrative only: none shows a LifeZoi member or stands in for a named person.
+Free Unsplash photos under the [Unsplash License](https://unsplash.com/license) (free to use, no permission needed). Each was downloaded once at 1200 px wide, saved as WebP, and stored as `public/editorial/<key>.webp`; nothing is loaded from Unsplash at run time. Listed in `src/lib/imagery/editorial.ts`; `editorial.test.ts` checks that none is listed twice and that every stored file exists, is WebP, is 1200 px wide, and is under 250 KB. Illustrative only: none shows a LifeZoi member or stands in for a named person.
 
 | Key | What it shows | Source |
 | --- | --- | --- |

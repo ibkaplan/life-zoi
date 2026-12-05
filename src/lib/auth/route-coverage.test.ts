@@ -74,12 +74,12 @@ describe("every page and API is members-only unless it is on the public list", (
     const proxy = readFileSync(join(process.cwd(), "src", "proxy.ts"), "utf8");
     expect(proxy).toContain("export async function proxy");
     expect(proxy).toContain(
-      '"/((?!_next/static|_next/image|__nextjs|icon\\\\.svg|favicon\\\\.ico|home/|icons/|pages/|imagery/|nutrition/|voice/|sw\\\\.js$|manifest\\\\.webmanifest$|offline\\\\.html$).*)"',
+      '"/((?!_next/static|_next/image|__nextjs|icon\\\\.svg|favicon\\\\.ico|home/|icons/|pages/|imagery/|nutrition/|editorial/|voice/|sw\\\\.js$|manifest\\\\.webmanifest$|offline\\\\.html$).*)"',
     );
   });
 
   it("has no page under a folder the proxy skips", () => {
-    const skipped = ["home", "icons", "pages", "imagery", "nutrition", "voice"];
+    const skipped = ["home", "icons", "pages", "imagery", "nutrition", "editorial", "voice"];
     const app = join(process.cwd(), "src", "app");
     const groups = readdirSync(app, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && entry.name.startsWith("("))
@@ -104,7 +104,7 @@ describe("every page and API is members-only unless it is on the public list", (
     for (const path of ["/", "/home", "/dashboard", "/api/account", "/library/pdfs/guide.pdf", "/audio/library/a.mp3", "/sign-in", "/robots.txt"]) {
       expect(matcher.test(path), path).toBe(true);
     }
-    for (const path of ["/nutrition/oats.jpg", "/pages/nature.webp", "/imagery/sleep.webp", "/icons/icon-192.png", "/voice/piper-worker.js", "/sw.js", "/manifest.webmanifest", "/offline.html"]) {
+    for (const path of ["/nutrition/oats.jpg", "/pages/nature.webp", "/imagery/sleep.webp", "/editorial/heroJoy.webp", "/icons/icon-192.png", "/voice/piper-worker.js", "/sw.js", "/manifest.webmanifest", "/offline.html"]) {
       expect(matcher.test(path), path).toBe(false);
     }
   });

@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
       {
         // Stock photos and icons in public/: the same for everyone and rarely changed.
         // A week in the browser, so repeat visits do not ask the edge again.
-        source: "/:folder(home|icons|pages|imagery|nutrition)/:file*",
+        source: "/:folder(home|icons|pages|imagery|nutrition|editorial)/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
       },
       {

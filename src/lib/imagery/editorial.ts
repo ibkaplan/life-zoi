@@ -6,9 +6,9 @@ import { msg } from "@/lib/i18n/translate";
  * Every photo here is a free photo from Unsplash under the Unsplash License
  * (https://unsplash.com/license): free for commercial and non-commercial use, no
  * permission or payment needed, attribution appreciated. Only photos listed as free were
- * chosen (no Unsplash+ photos). They are served by Unsplash's own image CDN
- * (images.unsplash.com), which resizes them for free, so they add no Vercel image
- * optimisation or transfer (docs/claude-migration/CDN_USAGE.md).
+ * chosen (no Unsplash+ photos). Each one is stored in the repository as
+ * `public/editorial/<key>.webp` (1200 pixels wide, WebP), so the app loads nothing from
+ * Unsplash at run time. `id` and `page` stay as the source record for the credit.
  *
  * These are illustrative lifestyle photos. None of them shows a LifeZoi member, and no
  * photo here stands in for a real, named person: real people in the Health Encyclopedia's
@@ -188,12 +188,12 @@ export const EDITORIAL = {
 
 export type EditorialId = keyof typeof EDITORIAL;
 
-/** A resized copy from Unsplash's free CDN. */
-export function editorialUrl(id: EditorialId, width: number, quality = 72): string {
-  return `https://images.unsplash.com/${EDITORIAL[id].id}?auto=format&fit=crop&w=${width}&q=${quality}`;
+/** The stored copy in public/editorial/, 1200 pixels wide. */
+export function editorialUrl(key: EditorialId): string {
+  return `/editorial/${key}.webp`;
 }
 
-/** srcset for a responsive <img>. */
-export function editorialSrcSet(id: EditorialId, widths: readonly number[] = [480, 800, 1200, 1600]): string {
-  return widths.map((width) => `${editorialUrl(id, width)} ${width}w`).join(", ");
+/** The Unsplash address the stored copy was made from (fit=max, 1200 wide). */
+export function editorialSourceUrl(key: EditorialId): string {
+  return `https://images.unsplash.com/${EDITORIAL[key].id}?auto=format&fit=max&w=1200&q=80`;
 }
